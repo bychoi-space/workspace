@@ -148,8 +148,10 @@ window.v4ShortcutsScript = `
             return;
         }
 
+        const isReadOnlyIframe = (typeof window.isIframeReadOnly === 'function' && window.isIframeReadOnly());
+
         const isAlignKey = ['1','2','3','4','5','6'].includes(e.key) || ['Digit1','Digit2','Digit3','Digit4','Digit5','Digit6','Numpad1','Numpad2','Numpad3','Numpad4','Numpad5','Numpad6'].includes(e.code);
-        if ((e.altKey || e.ctrlKey || e.metaKey) && isAlignKey && !inInputEarly) {
+        if (!isReadOnlyIframe && (e.altKey || e.ctrlKey || e.metaKey) && isAlignKey && !inInputEarly) {
             e.preventDefault();
             const keyChar = (e.key && ['1','2','3','4','5','6'].includes(e.key)) ? e.key : (e.code ? e.code.replace('Digit', '').replace('Numpad', '') : '1');
             const typeMap = {
@@ -169,7 +171,7 @@ window.v4ShortcutsScript = `
             }
         }
 
-        if (e.key === 'F2' || e.code === 'F2') {
+        if (!isReadOnlyIframe && (e.key === 'F2' || e.code === 'F2')) {
             if (e.isComposing) return;
             e.preventDefault();
             const activeElement = document.activeElement;
@@ -256,6 +258,14 @@ window.v4ShortcutsScript = `
 
             // Tier 3: Nothing selected in iframe -> forward Escape to parent (exit fullscreen / dismiss open modals)
             notifyParent({ type: 'BYCHOI_WORKSPACE_SHORTCUT', action: 'escape_fallback' });
+            return;
+        }
+
+        if (isReadOnlyIframe) {
+            if (e.code === 'Space' && !inInputEarly) {
+                e.preventDefault();
+                notifyParent({ type: 'BYCHOI_SPACE_DOWN' });
+            }
             return;
         }
 

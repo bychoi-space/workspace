@@ -166,6 +166,7 @@ window.GroupingManager = (function() {
          // Keyboard Shortcuts
          window.addEventListener('keydown', (e) => {
              if (window.state && window.state.isReadOnly) return;
+             if (typeof window.isBlockingOverlayOpen === 'function' && window.isBlockingOverlayOpen()) return;
              const keyChar = (e.key || '').toLowerCase();
              const inInputEarly = e.target && (e.target.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target.tagName) || (e.target.closest && e.target.closest('.ql-editor, [contenteditable="true"]')));
              if ((e.ctrlKey || e.metaKey) && e.shiftKey && (keyChar === 'l' || e.code === 'KeyL') && !inInputEarly) {

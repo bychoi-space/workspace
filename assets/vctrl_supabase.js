@@ -670,7 +670,9 @@
         var el = document.getElementById('modal-auth-status');
         if (!el) return;
         el.textContent = msg || '';
-        el.style.color = isError ? '#f87171' : (isSuccess ? '#4ade80' : '');
+        el.style.color = isError
+            ? 'var(--ed-notice-danger, var(--dash-notice-danger, #dc2626))'
+            : (isSuccess ? 'var(--ed-notice-success, var(--dash-notice-success, #047857))' : '');
     }
 
     function _applyAuthTabView(tab) {

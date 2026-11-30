@@ -147,6 +147,13 @@ window.v4DesignSystemScript = `
                     svg.setAttribute('viewBox', '0 0 176 32');
                     const text = svg.querySelector('text');
                     if (text) text.setAttribute('y', '54%');
+                } else if (vb === '0 0 70 128') {
+                    const paths = svg.querySelectorAll('path');
+                    if (paths.length === 3 && paths[0].getAttribute('d') === 'M11 0H70V29A11 11 0 0 1 59 40H0V11A11 11 0 0 1 11 0Z') {
+                        paths[0].setAttribute('d', 'M10 0H70V26A10 10 0 0 1 60 36H0V10A10 10 0 0 1 10 0Z');
+                        paths[1].setAttribute('d', 'M0 46H60A10 10 0 0 1 70 56V82H10A10 10 0 0 1 0 72V46Z');
+                        paths[2].setAttribute('d', 'M10 92H70V118A10 10 0 0 1 60 128H0V102A10 10 0 0 1 10 92Z');
+                    }
                 }
             });
         } catch (e) {

@@ -33,6 +33,9 @@
                 selectionCountGroup.style.setProperty('display', effectiveCount >= 2 ? 'flex' : 'none', 'important');
             }
 
+            const groupCtaRow = document.querySelector('#selection-actions-bar .selection-group-cta-row');
+            const showGroupCtaRow = (selIds.length > 1) || isSingleGroup;
+            if (groupCtaRow) groupCtaRow.style.setProperty('display', showGroupCtaRow ? 'flex' : 'none', 'important');
             if (btnGroup) btnGroup.style.setProperty('display', (selIds.length > 1) ? 'flex' : 'none', 'important');
             if (btnUngroup) btnUngroup.style.setProperty('display', isSingleGroup ? 'flex' : 'none', 'important');
             if (btnAddToMolecules) btnAddToMolecules.style.setProperty('display', canAddMolecule ? 'flex' : 'none', 'important');
@@ -58,17 +61,23 @@
                 }
             }
             const styleActionRow = document.getElementById('selection-style-action-row');
-            if (styleActionRow) styleActionRow.style.setProperty('display', isSingleGroup ? 'none' : 'flex', 'important');
+            const showStyleRow = !isSingleGroup;
+            if (styleActionRow) styleActionRow.style.setProperty('display', showStyleRow ? 'flex' : 'none', 'important');
 
             // Synchronize Lock / Unlock Toggle Button (C-4)
             const lockRow = document.getElementById('selection-lock-action-row');
+            const utilityRow = document.getElementById('selection-utility-action-row');
             const btnLock = document.getElementById('btn-lock-object-action');
             const txtLock = document.getElementById('txt-lock-object-action');
             const iconLock = document.getElementById('icon-lock-object-action');
             const isConnectorOnly = !!(compStyles && (compStyles.isConnector || (compStyles.id && String(compStyles.id).indexOf('conn_') === 0))) ||
                 (selIds.length > 0 && selIds.every(id => typeof id === 'string' && id.indexOf('conn_') === 0));
+            const showLockRow = hasSelection && !isConnectorOnly;
             if (lockRow) {
-                lockRow.style.setProperty('display', (hasSelection && !isConnectorOnly) ? 'flex' : 'none', 'important');
+                lockRow.style.setProperty('display', showLockRow ? 'flex' : 'none', 'important');
+            }
+            if (utilityRow) {
+                utilityRow.style.setProperty('display', (showStyleRow || showLockRow) ? 'flex' : 'none', 'important');
             }
             const isLocked = !!(compStyles && compStyles.isLocked);
             if (btnLock) {

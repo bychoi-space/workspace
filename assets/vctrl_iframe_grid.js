@@ -891,14 +891,14 @@ window.v4GridScript = `
             th.style.setProperty("min-width", w, "important");
             th.style.setProperty("max-width", w, "important");
             th.style.borderRight = stdBorder;
-            th.style.setProperty("text-align", align, "important");
+            th.style.setProperty("text-align", "center", "important");
             th.style.setProperty("padding", col.type === "checkbox" ? "0" : "0 8px", "important");
             th.style.fontWeight = "500";
             th.style.color = stdHeadColor;
             th.style.setProperty("height", rowHeightVal, "important");
             th.style.setProperty("min-height", rowHeightVal, "important");
             th.style.setProperty("vertical-align", "middle", "important");
-            th.setAttribute("data-align", align);
+            th.setAttribute("data-align", "center");
 
             var hl = getResolvedHighlight(col);
             if (hl && hl.enabled) {
@@ -1006,7 +1006,7 @@ window.v4GridScript = `
                 td.style.setProperty("min-height", rowHeightVal, "important");
                 td.style.setProperty("vertical-align", "middle", "important");
                 td.style.setProperty("box-sizing", "border-box", "important");
-                var isZeroPad = (col.type === "checkbox" || col.type === "order" || col.type === "image" || col.type === "delete");
+                var isZeroPad = (col.type === "checkbox" || ((col.type === "order" || col.type === "image" || col.type === "delete") && align === "center"));
                 td.style.setProperty("padding", isZeroPad ? "0" : "0 8px", "important");
                 td.style.setProperty("text-align", align, "important");
                 td.setAttribute("data-align", align);
@@ -1161,9 +1161,9 @@ window.v4GridScript = `
             }
 
             if (col.type === "checkbox") {
-                headerHtml += '<th class="v4-grid-cell v4-grid-check-col' + hlClass + '" data-type="checkbox" data-align="center" style="display:table-cell; vertical-align:middle; text-align:center; height:' + rowHeightVal + ' !important;' + borderRight + hlShadow + ' box-sizing:border-box; padding:0; font-weight:normal; position:sticky; top:0; z-index:10; background:' + hlBg + ';"><input type="checkbox"></th>';
+                headerHtml += '<th class="v4-grid-cell v4-grid-check-col' + hlClass + '" data-type="checkbox" data-align="center" style="display:table-cell; vertical-align:middle; text-align:center !important; height:' + rowHeightVal + ' !important;' + borderRight + hlShadow + ' box-sizing:border-box; padding:0; font-weight:normal; position:sticky; top:0; z-index:10; background:' + hlBg + ';"><input type="checkbox"></th>';
             } else {
-                headerHtml += '<th class="v4-grid-cell v4-editable-cell' + hlClass + '" contenteditable="true" data-type="' + col.type + '" data-align="' + align + '" style="display:table-cell; vertical-align:middle; text-align:' + align + '; height:' + rowHeightVal + ' !important; padding:0 8px;' + borderRight + hlShadow + ' box-sizing:border-box; font-size:' + stdFontSize + '; font-weight:500; color:' + stdHeadColor + '; user-select:none; position:sticky; top:0; z-index:10; background:' + hlBg + ';">' + (col.name || "") + badgeHtml + "</th>";
+                headerHtml += '<th class="v4-grid-cell v4-editable-cell' + hlClass + '" contenteditable="true" data-type="' + col.type + '" data-align="center" style="display:table-cell; vertical-align:middle; text-align:center !important; height:' + rowHeightVal + ' !important; padding:0 8px;' + borderRight + hlShadow + ' box-sizing:border-box; font-size:' + stdFontSize + '; font-weight:500; color:' + stdHeadColor + '; user-select:none; position:sticky; top:0; z-index:10; background:' + hlBg + ';">' + (col.name || "") + badgeHtml + "</th>";
             }
         });
         headerHtml += "</tr>";
@@ -1198,13 +1198,14 @@ window.v4GridScript = `
                 }
                 
                 if (col.type === "checkbox") {
-                    bodyHtml += '<td class="v4-grid-cell' + hlClass + '" data-type="checkbox" data-align="center"' + clickableAttr + ' style="display:table-cell; vertical-align:middle; text-align:center;' + heightStyle + borderRight + hlBgStyle + hlShadowStyle + ' padding:0;"><input type="checkbox"></td>';
+                    bodyHtml += '<td class="v4-grid-cell' + hlClass + '" data-type="checkbox" data-align="center"' + clickableAttr + ' style="display:table-cell; vertical-align:middle; text-align:center !important;' + heightStyle + borderRight + hlBgStyle + hlShadowStyle + ' padding:0;"><input type="checkbox"></td>';
                 } else if (col.type === "order" || col.type === "image" || col.type === "delete") {
-                    bodyHtml += '<td class="v4-grid-cell' + hlClass + '" data-type="' + col.type + '" data-align="center"' + clickableAttr + ' style="display:table-cell; vertical-align:middle; text-align:center;' + heightStyle + borderRight + hlBgStyle + hlShadowStyle + ' padding:0;">' + cellContent + '</td>';
+                    var padZeroOr8 = (align === "center") ? "0" : "0 8px";
+                    bodyHtml += '<td class="v4-grid-cell' + hlClass + '" data-type="' + col.type + '" data-align="' + align + '"' + clickableAttr + ' style="display:table-cell; vertical-align:middle; text-align:' + align + ' !important;' + heightStyle + borderRight + hlBgStyle + hlShadowStyle + ' padding:' + padZeroOr8 + ';">' + cellContent + '</td>';
                 } else if (col.type === "action" || col.type === "input") {
-                    bodyHtml += '<td class="v4-grid-cell' + hlClass + '" data-type="' + col.type + '" data-align="center"' + clickableAttr + ' style="display:table-cell; vertical-align:middle; text-align:center;' + heightStyle + borderRight + hlBgStyle + hlShadowStyle + ' padding:0 8px;">' + cellContent + '</td>';
+                    bodyHtml += '<td class="v4-grid-cell' + hlClass + '" data-type="' + col.type + '" data-align="' + align + '"' + clickableAttr + ' style="display:table-cell; vertical-align:middle; text-align:' + align + ' !important;' + heightStyle + borderRight + hlBgStyle + hlShadowStyle + ' padding:0 8px;">' + cellContent + '</td>';
                 } else {
-                    bodyHtml += '<td class="v4-grid-cell v4-editable-cell' + clickableClass + hlClass + '" contenteditable="true" data-type="' + col.type + '" data-align="' + align + '"' + clickableAttr + ' style="display:table-cell; vertical-align:middle; text-align:' + align + ";" + heightStyle + " padding:0 8px;" + borderRight + hlBgStyle + hlShadowStyle + " font-size:" + stdFontSize + "; " + (isClickable ? clickableStyle : "color:" + stdBodyColor + "; font-weight:500;") + '">' + cellContent + '</td>';
+                    bodyHtml += '<td class="v4-grid-cell v4-editable-cell' + clickableClass + hlClass + '" contenteditable="true" data-type="' + col.type + '" data-align="' + align + '"' + clickableAttr + ' style="display:table-cell; vertical-align:middle; text-align:' + align + " !important;" + heightStyle + " padding:0 8px;" + borderRight + hlBgStyle + hlShadowStyle + " font-size:" + stdFontSize + "; " + (isClickable ? clickableStyle : "color:" + stdBodyColor + "; font-weight:500;") + '">' + cellContent + '</td>';
                 }
             });
             bodyHtml += "</tr>";
@@ -1362,12 +1363,17 @@ window.v4GridScript = `
 
     var initExistingGridEvents = function() {
         document.querySelectorAll(".v4-grid-container").forEach(function(container) {
+            var isStdV2 = !!(container.getAttribute("data-v4-std") === "2" || (container.closest && container.closest('[data-v4-std="2"]')));
             var table = container.querySelector("table");
             if (table) {
                 bindTableCheckboxInteractions(table);
                 bindGridInteractiveControls(table);
                 var allThs = Array.from(table.querySelectorAll("thead th"));
                 allThs.forEach(function(th, idx) {
+                    if (isStdV2) {
+                        th.style.setProperty("text-align", "center", "important");
+                        th.setAttribute("data-align", "center");
+                    }
                     bindGridCellEvents(th, true, idx);
                 });
                 var allTds = Array.from(table.querySelectorAll("tbody td"));

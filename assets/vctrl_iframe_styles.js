@@ -575,9 +575,12 @@ html, body { position: relative !important; min-height: 100vh; margin: 0; paddin
     pointer-events: none !important;
 }
 
-/* Checkbox / Radio Checked & Text Toggle styling */
-.v4-checkbox-container[data-checked="false"] svg { display: none !important; }
-.v4-radio-container[data-checked="false"] .v4-radio-dot { display: none !important; }
+/* Checkbox / Radio Checked & Text Toggle styling (Single + Multi-Option 10px Gap SSOT) */
+.v4-checkbox-container:not([data-item-count])[data-checked="false"] svg { display: none !important; }
+.v4-radio-container:not([data-item-count])[data-checked="false"] .v4-radio-dot { display: none !important; }
+.v4-choice-item { display: inline-flex; align-items: center; gap: 8px; flex-shrink: 0; }
+.v4-choice-item[data-checked="false"] svg { display: none !important; }
+.v4-choice-item[data-checked="false"] .v4-radio-dot { display: none !important; }
 .v4-checkbox-container[data-text-enabled="false"] .v4-checkbox-text { display: none !important; }
 .v4-radio-container[data-text-enabled="false"] .v4-radio-text { display: none !important; }
 .v4-checkbox-text, .v4-radio-text { color: var(--v4-text-color, #0f172a) !important; font-size: 12px !important; font-weight: 400 !important; font-family: inherit !important; }
@@ -586,8 +589,10 @@ html, body { position: relative !important; min-height: 100vh; margin: 0; paddin
     width: 100% !important;
     height: 100% !important;
 }
-.v4-checkbox-container[data-text-enabled="false"] .v4-checkbox,
-.v4-radio-container[data-text-enabled="false"] .v4-radio {
+.v4-checkbox-container:not([data-item-count])[data-text-enabled="false"] .v4-checkbox,
+.v4-checkbox-container[data-item-count="1"][data-text-enabled="false"] .v4-checkbox,
+.v4-radio-container:not([data-item-count])[data-text-enabled="false"] .v4-radio,
+.v4-radio-container[data-item-count="1"][data-text-enabled="false"] .v4-radio {
     width: 100% !important;
     height: 100% !important;
 }
@@ -938,9 +943,6 @@ tr.ia-hidden-g1, tr.ia-hidden-g2 { display: none !important; }
 }
 [data-v4-std="2"] .v4-grid-container table tr {
     border-bottom: 1.6px solid #c8c8c8 !important;
-}
-[data-v4-std="2"] .v4-grid-container table tbody tr:last-child {
-    border-bottom: none !important;
 }
 [data-v4-std="2"] .v4-grid-container td.v4-grid-cell {
     font-size: 13px !important;

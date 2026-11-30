@@ -39,7 +39,7 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
     <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
     <script src="https://cdn.jsdelivr.net/npm/flatpickr/dist/l10n/ko.js"></script>
-    <link rel="stylesheet" href="assets/viewer.css?v=V500_SUPABASE">
+    <link rel="stylesheet" href="assets/viewer.css?v=V510_WCAG_CONTRAST">
     <link rel="stylesheet" href="assets/ui_library.css?v=V504_MODAL_CONTRAST_FIX">
     <!-- PWA & Mobile Web App Meta Tags -->
     <script>
@@ -59,7 +59,7 @@
     <link rel="icon" type="image/png" sizes="512x512" href="assets/icon-512.png?v=V402_TRANSPARENT_FAVICON">
 
     <link rel="stylesheet" href="assets/responsive_workspace.css?v=V505_PHASE1_UX">
-    <link rel="stylesheet" href="assets/viewer_theme.css?v=V507_PHASE3_UX">
+    <link rel="stylesheet" href="assets/viewer_theme.css?v=V516_MULTI_CHOICE_ATOMS">
     <!-- Shared Utilities SSOT & PDF Exporter Libraries (html2canvas & jsPDF) -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
@@ -193,7 +193,8 @@
                     <button type="button" class="tool-btn" id="btn-toolbar-undo" title="실행 취소 (Ctrl + Z)">
                         <span class="material-icons-outlined" style="font-size: 16px;">undo</span>
                     </button>
-                    <button type="button" class="tool-btn" id="btn-toolbar-redo" title="다시 실행 (Ctrl + Y / Ctrl + Shift + Z)">
+                    <button type="button" class="tool-btn" id="btn-toolbar-redo"
+                        title="다시 실행 (Ctrl + Y / Ctrl + Shift + Z)">
                         <span class="material-icons-outlined" style="font-size: 16px;">redo</span>
                     </button>
                     <div class="toolbar-divider action-divider"></div>
@@ -226,12 +227,12 @@
                 </button>
 
                 <div class="shortcut-help-anchor" id="shortcut-help-anchor">
-                    <button type="button" class="tool-btn shortcut-help-btn" id="btn-shortcut-help"
-                        title="단축키 가이드 (?)" aria-expanded="false" aria-label="단축키 가이드">
+                    <button type="button" class="tool-btn shortcut-help-btn" id="btn-shortcut-help" title="단축키 가이드 (?)"
+                        aria-expanded="false" aria-label="단축키 가이드">
                         <span class="shortcut-qmark">?</span>
                     </button>
-                    <div id="shortcut-help-popover" class="shortcut-help-popover" role="dialog"
-                        aria-label="단축키 가이드" style="display: none;">
+                    <div id="shortcut-help-popover" class="shortcut-help-popover" role="dialog" aria-label="단축키 가이드"
+                        style="display: none;">
                         <div class="shortcut-popover-head">
                             <span class="shortcut-popover-title">키보드 단축키 가이드</span>
                             <span class="shortcut-popover-sub">? 또는 Esc로 닫기</span>
@@ -341,7 +342,8 @@
                 <span class="viewer-auth-label">로그인</span>
             </button>
             <div class="save-split-group" id="save-split-group">
-                <button id="btn-global-save" class="btn-accent btn-global-save" title="현재 화면 및 메타데이터 즉시 저장 (Ctrl + S)">저장</button>
+                <button id="btn-global-save" class="btn-accent btn-global-save"
+                    title="현재 화면 및 메타데이터 즉시 저장 (Ctrl + S)">저장</button>
                 <button id="btn-global-save-menu" type="button" class="btn-accent btn-global-save-split"
                     title="저장 옵션 (버전 이력 남기며 저장)" aria-expanded="false" aria-label="저장 옵션 메뉴">
                     <span class="material-icons-outlined" style="font-size: 15px;">arrow_drop_down</span>
@@ -510,8 +512,10 @@
                                 </div>
                             </div>
                             <!-- Scroll Pin Navigation Bar (Responsive Sticky/Fixed Pin) -->
-                            <div id="selection-scroll-pin-bar" class="selection-scroll-pin-bar is-collapsed" style="display: none;">
-                                <div class="scroll-pin-header" id="scroll-pin-toggle-header" title="클릭하여 스크롤 고정 옵션 펼치기/접기">
+                            <div id="selection-scroll-pin-bar" class="selection-scroll-pin-bar is-collapsed"
+                                style="display: none;">
+                                <div class="scroll-pin-header" id="scroll-pin-toggle-header"
+                                    title="클릭하여 스크롤 고정 옵션 펼치기/접기">
                                     <div class="scroll-pin-title-wrap">
                                         <svg class="bychoi-icon scroll-pin-title-icon" viewBox="0 0 24 24">
                                             <path d="M12 2v20M17 5H7M15 19H9" />
@@ -674,54 +678,62 @@
                                     </svg>
                                     ADD TO COMPONENTS
                                 </button>
-                                <!-- 1-Row Compact Quick Action Strip (Layer, Format Painter, Lock) -->
+                                <!-- 2-Row Compact Quick Action Strip (Row 1: Layer Order / Row 2: Format Painter & Lock) -->
                                 <div class="selection-quick-toolbar" id="selection-quick-toolbar">
-                                    <button id="btn-bring-front-action" class="v4-inspector-btn btn-secondary quick-icon-btn"
-                                        title="맨 앞으로 가져오기 (Ctrl + Shift + ])">
-                                        <svg class="bychoi-icon" viewBox="0 0 24 24">
-                                            <polyline points="17 11 12 6 7 11"></polyline>
-                                            <polyline points="17 18 12 13 7 18"></polyline>
-                                        </svg>
-                                        <span class="quick-btn-txt">맨앞</span>
-                                    </button>
-                                    <button id="btn-send-back-action" class="v4-inspector-btn btn-secondary quick-icon-btn"
-                                        title="맨 뒤로 보내기 (Ctrl + Shift + [)">
-                                        <svg class="bychoi-icon" viewBox="0 0 24 24">
-                                            <polyline points="17 13 12 18 7 13"></polyline>
-                                            <polyline points="17 6 12 11 7 6"></polyline>
-                                        </svg>
-                                        <span class="quick-btn-txt">맨뒤</span>
-                                    </button>
-                                    <div class="selection-inline-pair" id="selection-style-action-row">
-                                        <button id="btn-copy-format-action" class="v4-inspector-btn btn-secondary quick-icon-btn"
-                                            title="도형 서식 복사 (Ctrl + Shift + C)">
+                                    <div class="selection-quick-row selection-layer-row" id="selection-layer-action-row">
+                                        <button id="btn-bring-front-action"
+                                            class="v4-inspector-btn btn-secondary quick-icon-btn"
+                                            title="맨 앞으로 가져오기 (Ctrl + Shift + ])">
                                             <svg class="bychoi-icon" viewBox="0 0 24 24">
-                                                <path
-                                                    d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z" />
+                                                <polyline points="17 11 12 6 7 11"></polyline>
+                                                <polyline points="17 18 12 13 7 18"></polyline>
                                             </svg>
-                                            <span class="quick-btn-txt">서식복사</span>
+                                            <span class="quick-btn-txt">맨 앞으로</span>
                                         </button>
-                                        <button id="btn-paste-format-action" class="v4-inspector-btn btn-secondary quick-icon-btn"
-                                            title="도형 서식 붙여넣기 (Ctrl + Shift + V)">
+                                        <button id="btn-send-back-action"
+                                            class="v4-inspector-btn btn-secondary quick-icon-btn"
+                                            title="맨 뒤로 보내기 (Ctrl + Shift + [)">
                                             <svg class="bychoi-icon" viewBox="0 0 24 24">
-                                                <path
-                                                    d="M18 4V3c0-.55-.45-1-1-1H5c-.55 0-1 .45-1 1v4c0 .55.45 1 1 1h12c.55 0 1-.45 1-1V6h1v4H9v11c0 .55.45 1 1 1h2c.55 0 1-.45 1-1v-9h8V4h-3z" />
+                                                <polyline points="17 13 12 18 7 13"></polyline>
+                                                <polyline points="17 6 12 11 7 6"></polyline>
                                             </svg>
-                                            <span class="quick-btn-txt">적용</span>
+                                            <span class="quick-btn-txt">맨 뒤로</span>
                                         </button>
                                     </div>
-                                    <div class="selection-inline-pair" id="selection-lock-action-row">
-                                        <button id="btn-lock-object-action"
-                                            class="v4-inspector-btn btn-secondary v4-lock-toggle-btn quick-icon-btn"
-                                            title="오브젝트 위치·크기·삭제 잠금 토글 (Ctrl + Shift + L)">
-                                            <svg id="icon-lock-object-action" class="bychoi-icon" viewBox="0 0 24 24"
-                                                fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
-                                                stroke-linejoin="round">
-                                                <rect x="4" y="11" width="16" height="10" rx="2"></rect>
-                                                <path d="M8 11V7a4 4 0 0 1 7.8-1.2"></path>
-                                            </svg>
-                                            <span id="txt-lock-object-action" class="quick-btn-txt">잠금</span>
-                                        </button>
+                                    <div class="selection-quick-row selection-utility-row" id="selection-utility-action-row">
+                                        <div class="selection-inline-pair" id="selection-style-action-row">
+                                            <button id="btn-copy-format-action"
+                                                class="v4-inspector-btn btn-secondary quick-icon-btn"
+                                                title="도형 서식 복사 (Ctrl + Shift + C)">
+                                                <svg class="bychoi-icon" viewBox="0 0 24 24">
+                                                    <path
+                                                        d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z" />
+                                                </svg>
+                                                <span class="quick-btn-txt">서식복사</span>
+                                            </button>
+                                            <button id="btn-paste-format-action"
+                                                class="v4-inspector-btn btn-secondary quick-icon-btn"
+                                                title="도형 서식 붙여넣기 (Ctrl + Shift + V)">
+                                                <svg class="bychoi-icon" viewBox="0 0 24 24">
+                                                    <path
+                                                        d="M18 4V3c0-.55-.45-1-1-1H5c-.55 0-1 .45-1 1v4c0 .55.45 1 1 1h12c.55 0 1-.45 1-1V6h1v4H9v11c0 .55.45 1 1 1h2c.55 0 1-.45 1-1v-9h8V4h-3z" />
+                                                </svg>
+                                                <span class="quick-btn-txt">적용</span>
+                                            </button>
+                                        </div>
+                                        <div class="selection-inline-pair" id="selection-lock-action-row">
+                                            <button id="btn-lock-object-action"
+                                                class="v4-inspector-btn btn-secondary v4-lock-toggle-btn quick-icon-btn"
+                                                title="오브젝트 위치·크기·삭제 잠금 토글 (Ctrl + Shift + L)">
+                                                <svg id="icon-lock-object-action" class="bychoi-icon" viewBox="0 0 24 24"
+                                                    fill="none" stroke="currentColor" stroke-width="1.8"
+                                                    stroke-linecap="round" stroke-linejoin="round">
+                                                    <rect x="4" y="11" width="16" height="10" rx="2"></rect>
+                                                    <path d="M8 11V7a4 4 0 0 1 7.8-1.2"></path>
+                                                </svg>
+                                                <span id="txt-lock-object-action" class="quick-btn-txt">잠금</span>
+                                            </button>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
@@ -1061,7 +1073,7 @@
                     title="아이콘 라이브러리 접기/펼치기">
                     <div class="panel-header-left">
                         <span class="panel-header-title title-icon">ICON LIBRARY</span>
-                        <span class="section-count-badge badge-icon" id="icon-library-total-badge">36</span>
+                        <span class="section-count-badge badge-icon" id="icon-library-total-badge">37</span>
                     </div>
                     <span class="material-icons-outlined panel-header-chevron">expand_more</span>
                 </div>
@@ -1375,69 +1387,69 @@
     <script src="assets/vctrl_theme.js?v=V433_SHELL_CONTRAST"></script>
     <script src="assets/vctrl_typography.js?v=V432_VIEWER_DUAL_THEME"></script>
     <!-- Dynamic UI Library for Inspectors, Library Icons & Modals -->
-    <script src="assets/ui_library_fallback.js?v=V505_PHASE1_UX"></script>
-    <script src="assets/vctrl_ui_library.js?v=V505_PHASE1_UX"></script>
+    <script src="assets/ui_library_fallback.js?v=V516_MULTI_CHOICE_ATOMS"></script>
+    <script src="assets/vctrl_ui_library.js?v=V516_MULTI_CHOICE_ATOMS"></script>
     <script src="assets/templates.js?v=V432_VIEWER_DUAL_THEME"></script>
-    <script src="assets/vctrl_clipboard.js?v=V432_VIEWER_DUAL_THEME"></script>
-    <script src="assets/vctrl_supabase.js?v=V506_PHASE2_UX"></script>
+    <script src="assets/vctrl_clipboard.js?v=V508_STABILITY_GUARD"></script>
+    <script src="assets/vctrl_supabase.js?v=V510_WCAG_CONTRAST"></script>
     <script src="assets/app.js?v=V506_PHASE2_UX"></script>
 
     <!-- Modularized Engine -->
     <script src="assets/vctrl_undo.js?v=V432_VIEWER_DUAL_THEME"></script>
-    <script src="assets/vctrl_text_measurer.js?v=V432_VIEWER_DUAL_THEME"></script>
-    <script src="assets/vctrl_ui_atoms.js?v=V432_VIEWER_DUAL_THEME"></script>
+    <script src="assets/vctrl_text_measurer.js?v=V516_MULTI_CHOICE_ATOMS"></script>
+    <script src="assets/vctrl_ui_atoms.js?v=V516_MULTI_CHOICE_ATOMS"></script>
     <script src="assets/vctrl_ui_atoms_inputs.js?v=V432_VIEWER_DUAL_THEME"></script>
     <script src="assets/vctrl_ui_atoms_cursor.js?v=V432_VIEWER_DUAL_THEME"></script>
     <script src="assets/vctrl_design_system_atoms.js?v=V432_VIEWER_DUAL_THEME"></script>
     <script src="assets/vctrl_design_system_shapes_tables.js?v=V441_INSPECTOR_PART_C"></script>
-    <script src="assets/vctrl_design_system.js?v=V432_VIEWER_DUAL_THEME"></script>
+    <script src="assets/vctrl_design_system.js?v=V515_SISUN_SYMBOL_GAP"></script>
     <script src="assets/vctrl_clipboard_objects.js?v=V441_INSPECTOR_PART_C"></script>
     <script src="assets/vctrl_format_painter.js?v=V450_COMMON_SSOT"></script>
-    <script src="assets/vctrl_shortcuts.js?v=V507_PHASE3_UX"></script>
+    <script src="assets/vctrl_shortcuts.js?v=V508_STABILITY_GUARD"></script>
     <script src="assets/vctrl_object_shape.js?v=V441_INSPECTOR_PART_C"></script>
     <script src="assets/vctrl_object_connector.js?v=V441_INSPECTOR_PART_C"></script>
     <script src="assets/responsive_frame.js?v=V435_CLEAN_INPUTS"></script>
-    <script src="assets/vctrl_iframe_styles.js?v=V432_VIEWER_DUAL_THEME"></script>
-    <script src="assets/vctrl_iframe_style_extractor.js?v=V441_INSPECTOR_PART_C"></script>
+    <script src="assets/vctrl_iframe_styles.js?v=V516_MULTI_CHOICE_ATOMS"></script>
+    <script src="assets/vctrl_iframe_style_extractor.js?v=V516_MULTI_CHOICE_ATOMS"></script>
     <script src="assets/vctrl_iframe_dimmed_layer.js?v=V450_COMMON_SSOT"></script>
     <script src="assets/vctrl_iframe_layering.js?v=V432_VIEWER_DUAL_THEME"></script>
     <script src="assets/vctrl_iframe_inserter.js?v=V432_VIEWER_DUAL_THEME"></script>
     <script src="assets/vctrl_iframe_adorner.js?v=V441_INSPECTOR_PART_C"></script>
     <script src="assets/vctrl_iframe_image_crop.js?v=V432_VIEWER_DUAL_THEME"></script>
-    <script src="assets/vctrl_iframe_script.js?v=V441_INSPECTOR_PART_C"></script>
-    <script src="assets/vctrl_iframe_grid.js?v=V432_VIEWER_DUAL_THEME"></script>
+    <script src="assets/vctrl_iframe_script.js?v=V516_MULTI_CHOICE_ATOMS"></script>
+    <script src="assets/vctrl_iframe_grid.js?v=V512_GRID_HEADER_CENTER"></script>
     <script src="assets/vctrl_iframe_accordion.js?v=V432_VIEWER_DUAL_THEME"></script>
     <script src="assets/vctrl_iframe_tab.js?v=V432_VIEWER_DUAL_THEME"></script>
-    <script src="assets/vctrl_iframe_drag.js?v=V441_INSPECTOR_PART_C"></script>
+    <script src="assets/vctrl_iframe_drag.js?v=V516_MULTI_CHOICE_ATOMS"></script>
     <script src="assets/vctrl_iframe_ports.js?v=V432_VIEWER_DUAL_THEME"></script>
     <script src="assets/vctrl_presentation_pen.js?v=V432_VIEWER_DUAL_THEME"></script>
-    <script src="assets/vctrl_core.js?v=V507_PHASE3_UX"></script>
+    <script src="assets/vctrl_core.js?v=V513_LEFT_SIDEBAR_COLLAPSED"></script>
     <script src="assets/vctrl_storage.js?v=V507_PHASE3_UX"></script>
     <script src="assets/vctrl_autosave.js?v=V500_SUPABASE"></script>
-    <script src="assets/vctrl_core_router.js?v=V505_PHASE1_UX"></script>
-    <script src="assets/vctrl_parent_shortcuts.js?v=V507_PHASE3_UX"></script>
+    <script src="assets/vctrl_core_router.js?v=V508_STABILITY_GUARD"></script>
+    <script src="assets/vctrl_parent_shortcuts.js?v=V508_STABILITY_GUARD"></script>
     <script src="assets/vctrl_smartguide.js?v=V432_VIEWER_DUAL_THEME"></script>
     <script src="assets/vctrl_responsive_smartguide_math.js?v=V432_VIEWER_DUAL_THEME"></script>
     <script src="assets/vctrl_responsive_smartguide.js?v=V432_VIEWER_DUAL_THEME"></script>
     <script src="assets/vctrl_responsive_multiselect.js?v=V441_INSPECTOR_PART_C"></script>
     <script src="assets/vctrl_iframe_scroll_pin.js?v=V432_VIEWER_DUAL_THEME"></script>
     <script src="assets/vctrl_responsive_pins.js?v=V432_VIEWER_DUAL_THEME"></script>
-    <script src="assets/vctrl_grouping.js?v=V506_PHASE2_UX"></script>
+    <script src="assets/vctrl_grouping.js?v=V508_STABILITY_GUARD"></script>
     <script src="assets/vctrl_color_picker.js?v=V450_COMMON_SSOT"></script>
     <script src="assets/vctrl_component_atoms_data.js?v=V432_VIEWER_DUAL_THEME"></script>
     <script src="assets/vctrl_component_data.js?v=V432_VIEWER_DUAL_THEME"></script>
-    <script src="assets/vctrl_component_logos_templates.js?v=V432_VIEWER_DUAL_THEME"></script>
+    <script src="assets/vctrl_component_logos_templates.js?v=V515_SISUN_SYMBOL_GAP"></script>
     <script src="assets/vctrl_component_icons_data.js?v=V432_VIEWER_DUAL_THEME"></script>
     <script src="assets/vctrl_component_illustrations.js?v=V432_VIEWER_DUAL_THEME"></script>
-    <script src="assets/vctrl_component_library.js?v=V432_VIEWER_DUAL_THEME"></script>
+    <script src="assets/vctrl_component_library.js?v=V514_SISUN_SYMBOL"></script>
     <script src="assets/inspector/inspector_text_formatter.js?v=V432_VIEWER_DUAL_THEME"></script>
     <script src="assets/vctrl_system_modals.js?v=V500_SUPABASE"></script>
     <script src="assets/inspector/inspector_quill.js?v=V432_VIEWER_DUAL_THEME"></script>
     <script src="assets/inspector/inspector_scroll_pin.js?v=V507_PHASE3_UX"></script>
-    <script src="assets/vctrl_inspector_actionbar.js?v=V507_PHASE3_UX"></script>
-    <script src="assets/vctrl_inspector_sync.js?v=V441_INSPECTOR_PART_C"></script>
-    <script src="assets/vctrl_inspector.js?v=V507_PHASE3_UX"></script>
-    <script src="assets/vctrl_screen_manager.js?v=V505_PHASE1_UX"></script>
+    <script src="assets/vctrl_inspector_actionbar.js?v=V509_ACTIONBAR_LAYOUT"></script>
+    <script src="assets/vctrl_inspector_sync.js?v=V516_MULTI_CHOICE_ATOMS"></script>
+    <script src="assets/vctrl_inspector.js?v=V513_LEFT_SIDEBAR_COLLAPSED"></script>
+    <script src="assets/vctrl_screen_manager.js?v=V508_STABILITY_GUARD"></script>
     <script src="assets/vctrl_revision_history.js?v=V506_PHASE2_UX"></script>
     <script src="assets/vctrl_annotation_pins.js?v=V506_PHASE2_UX"></script>
     <script src="assets/vctrl_canvas_viewport.js?v=V507_PHASE3_UX"></script>
@@ -1446,15 +1458,15 @@
 
     <!-- V4 Premium Addons -->
     <script src="assets/vctrl_table.js?v=V506_PHASE2_UX"></script>
-    <script src="assets/vctrl_component_inserter.js?v=V429_BYCHOI_NAMESPACE"></script>
+    <script src="assets/vctrl_component_inserter.js?v=V515_SISUN_SYMBOL_GAP"></script>
     <script src="assets/vctrl_canvas_background.js?v=V429_BYCHOI_NAMESPACE"></script>
     <script src="assets/inspector/inspector_dimmed_layer.js?v=V429_BYCHOI_NAMESPACE"></script>
-    <script src="assets/inspector/inspector_grid.js?v=V506_PHASE2_UX"></script>
-    <script src="assets/inspector/inspector_accordion.js?v=V439_INSPECTOR_PART_A"></script>
-    <script src="assets/inspector/inspector_tab.js?v=V439_INSPECTOR_PART_A"></script>
+    <script src="assets/inspector/inspector_grid.js?v=V510_WCAG_CONTRAST"></script>
+    <script src="assets/inspector/inspector_accordion.js?v=V510_WCAG_CONTRAST"></script>
+    <script src="assets/inspector/inspector_tab.js?v=V510_WCAG_CONTRAST"></script>
     <script src="assets/inspector/inspector_shapes.js?v=V441_INSPECTOR_PART_C"></script>
     <script src="assets/inspector/inspector_atoms.js?v=V440_INSPECTOR_PART_B"></script>
-    <script src="assets/inspector/inspector_atoms_inputs.js?v=V429_BYCHOI_NAMESPACE"></script>
+    <script src="assets/inspector/inspector_atoms_inputs.js?v=V516_MULTI_CHOICE_ATOMS"></script>
     <script src="assets/inspector/inspector_atoms_advanced.js?v=V429_BYCHOI_NAMESPACE"></script>
     <script src="assets/inspector/inspector_admin_settings.js?v=V439_INSPECTOR_PART_A"></script>
     <script src="assets/inspector/inspector_table.js?v=V429_BYCHOI_NAMESPACE"></script>

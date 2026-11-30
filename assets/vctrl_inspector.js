@@ -248,10 +248,6 @@ window.toggleSidebar = function (side, forceOpen = null, skipPersist = false) {
     const isCollapsed = sidebar.classList.contains('collapsed');
     const shouldOpen = forceOpen !== null ? forceOpen : isCollapsed;
 
-    if (side === 'left' && !skipPersist && !document.body.classList.contains('res-narrow')) {
-        try { localStorage.setItem('bychoi_left_sidebar_open', shouldOpen ? 'true' : 'false'); } catch (_) { }
-    }
-
     // If state is already matching forceOpen, exit early to avoid redundant centerView calls
     if (forceOpen !== null && (!isCollapsed) === shouldOpen) {
         return;
@@ -475,6 +471,9 @@ const ProjectMetadataManager = {
             trigger.onclick = (e) => {
                 e.preventDefault();
                 e.stopPropagation();
+                if (typeof window.closeAllToolbarPopovers === 'function') {
+                    window.closeAllToolbarPopovers('meta');
+                }
                 const nextOpen = !popover.classList.contains('is-open');
                 popover.classList.toggle('is-open', nextOpen);
                 trigger.classList.toggle('active', nextOpen);
@@ -1050,6 +1049,20 @@ if (floatingInspectorCard) {
 
             window.addEventListener('mousemove', onCardMove);
             window.addEventListener('mouseup', onCardUp);
+        });
+
+        window.addEventListener('resize', () => {
+            if (!state.floatingCustomPos || floatingInspectorCard.style.display === 'none') return;
+            const canvasEl = document.getElementById('canvas');
+            if (!canvasEl) return;
+            const maxW = canvasEl.clientWidth || window.innerWidth;
+            const maxH = canvasEl.clientHeight || window.innerHeight;
+            const cardW = floatingInspectorCard.offsetWidth || 320;
+            const clampedL = Math.max(8, Math.min(state.floatingCustomPos.left, Math.max(8, maxW - cardW - 8)));
+            const clampedT = Math.max(8, Math.min(state.floatingCustomPos.top, Math.max(8, maxH - 60)));
+            state.floatingCustomPos = { left: Math.round(clampedL), top: Math.round(clampedT) };
+            floatingInspectorCard.style.left = state.floatingCustomPos.left + 'px';
+            floatingInspectorCard.style.top = state.floatingCustomPos.top + 'px';
         });
     }
 

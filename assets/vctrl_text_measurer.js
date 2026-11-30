@@ -1,5 +1,27 @@
 window.v4TextMeasurerScript = `
 (function() {
+    const _measureChoiceTextWidth = (textEl, doc) => {
+        if (!textEl) return 0;
+        const targetDoc = doc || textEl.ownerDocument || document;
+        const rawText = (textEl.innerText || textEl.textContent || '').replace(/[\\r\\n]+/g, ' ');
+        if (!rawText) return 12;
+        let measuredW = 0;
+        try {
+            const cs = window.getComputedStyle(textEl);
+            const span = targetDoc.createElement('span');
+            span.style.cssText = 'position:absolute;left:-9999px;top:-9999px;visibility:hidden;white-space:nowrap;pointer-events:none;';
+            span.style.fontSize = cs.fontSize || '13px';
+            span.style.fontWeight = cs.fontWeight || '400';
+            span.style.fontFamily = cs.fontFamily || 'inherit';
+            span.style.letterSpacing = cs.letterSpacing || 'normal';
+            span.textContent = rawText;
+            targetDoc.body.appendChild(span);
+            measuredW = Math.ceil(span.getBoundingClientRect().width);
+            targetDoc.body.removeChild(span);
+        } catch (e) {}
+        return Math.max(12, measuredW || textEl.scrollWidth || 35);
+    };
+
     const resizeAtomToFitText = (s) => {
         if (!s) return;
         // Skip resizing if the atom component is already grouped inside an 'bychoi-group' to prevent layout breakages.
@@ -13,12 +35,36 @@ window.v4TextMeasurerScript = `
         if (!boxEl) return;
 
         const textEnabled = container.getAttribute('data-text-enabled') !== 'false';
-        if (textEnabled) {
+        const choiceItems = Array.from(container.querySelectorAll(':scope > .v4-choice-item'));
+        const attrCount = parseInt(container.getAttribute('data-item-count'), 10) || choiceItems.length || 1;
+        const itemGap = parseInt(container.getAttribute('data-item-gap'), 10) || 10;
+        const targetDoc = s.ownerDocument || document;
+
+        if (choiceItems.length > 1 || (choiceItems.length === 1 && attrCount > 1)) {
+            let sumW = 0;
+            let maxBoxH = 20;
+            choiceItems.forEach((itemEl) => {
+                const bEl = itemEl.querySelector('.v4-checkbox, .v4-radio');
+                const bw = bEl ? (parseFloat(bEl.style.width) || 20) : 20;
+                const bh = bEl ? (parseFloat(bEl.style.height) || 20) : 20;
+                if (bh > maxBoxH) maxBoxH = bh;
+                if (textEnabled) {
+                    const tEl = itemEl.querySelector('.v4-checkbox-text, .v4-radio-text');
+                    const tw = tEl ? _measureChoiceTextWidth(tEl, targetDoc) : 12;
+                    sumW += bw + 8 + tw;
+                } else {
+                    sumW += bw;
+                }
+            });
+            sumW += Math.max(0, choiceItems.length - 1) * itemGap + (textEnabled ? 4 : 0);
+            s.style.width = Math.ceil(sumW) + 'px';
+            s.style.height = (textEnabled ? Math.max(30, maxBoxH + 6) : maxBoxH) + 'px';
+        } else if (textEnabled) {
             const textEl = container.querySelector('.v4-checkbox-text, .v4-radio-text');
             if (textEl) {
                 const boxW = parseFloat(boxEl.style.width) || 20;
                 const boxH = parseFloat(boxEl.style.height) || 20;
-                const textWidth = textEl.scrollWidth || 35;
+                const textWidth = _measureChoiceTextWidth(textEl, targetDoc);
                 const totalWidth = boxW + 8 + textWidth + 8;
                 s.style.width = totalWidth + 'px';
                 s.style.height = Math.max(30, boxH + 6) + 'px';

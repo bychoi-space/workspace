@@ -367,7 +367,7 @@
                 if (!isNarrow && typeof window.switchSidebarTab === 'function') window.switchSidebarTab('description');
                 return true;
             case 'tool_select':
-                if (!state.isReadOnly && typeof window.setTool === 'function') window.setTool('select');
+                if (typeof window.setTool === 'function') window.setTool('select');
                 return true;
             case 'tool_hand':
                 if (typeof window.setTool === 'function') window.setTool('hand');
@@ -440,16 +440,16 @@
             e.preventDefault();
             return executeWorkspaceShortcut('tool_hand');
         }
+        if (code === 'KeyV' || keyLower === 'v') {
+            e.preventDefault();
+            return executeWorkspaceShortcut('tool_select');
+        }
 
         if (state && state.isReadOnly) return false;
 
         if (code === 'KeyE' || keyLower === 'e') {
             e.preventDefault();
             return executeWorkspaceShortcut('tab_editor');
-        }
-        if (code === 'KeyV' || keyLower === 'v') {
-            e.preventDefault();
-            return executeWorkspaceShortcut('tool_select');
         }
         if (code === 'KeyT' || keyLower === 't') {
             e.preventDefault();

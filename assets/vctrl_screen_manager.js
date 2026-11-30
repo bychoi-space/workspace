@@ -568,6 +568,12 @@ window.handleEditScreen = async function(fileName) {
                     if (state.activeFile && state.activeFile.name === fileName) {
                         state.activeFile.meta = state.projectMetadata.screens[fileName];
                     }
+                    if (state.currentProject && window.AutoSaveEngine &&
+                        typeof window.AutoSaveEngine.computeMetadataSemanticSignature === 'function' &&
+                        typeof window.AutoSaveEngine.setLastSyncedMetaSig === 'function') {
+                        const syncedSig = window.AutoSaveEngine.computeMetadataSemanticSignature(state, fileName);
+                        window.AutoSaveEngine.setLastSyncedMetaSig(state.currentProject + '/' + fileName, syncedSig);
+                    }
                     if (typeof window.renderScreenList === 'function') {
                         window.renderScreenList(state.screens, state.activeFile?.name);
                     }
@@ -1010,6 +1016,15 @@ window.executeCopyScreen = async function(opts) {
     const isSameProject = sourceProject === targetProject;
 
     try {
+        // Stage any unsaved edits on the currently active screen before duplicating or switching
+        if (typeof window.checkUnsavedChanges === 'function' && !(await window.checkUnsavedChanges())) {
+            if (btnSubmit) {
+                btnSubmit.disabled = false;
+                btnSubmit.innerText = isMove ? '이동하기' : '복사하기';
+            }
+            return;
+        }
+
         if (typeof window.showLoading === 'function') {
             window.showLoading(isMove ? `화면 이동 중... (${newFilename})` : `화면 복사 중... (${newFilename})`);
         }

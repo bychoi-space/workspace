@@ -139,10 +139,10 @@
                     <button class="v4-btn-action-sm danger btn-delete-col" data-index="${index}" title="삭제" ${colsList.length <= 1 ? 'disabled' : ''}>&times;</button>
                 </div>
             </div>
-            <div style="display:grid; grid-template-columns: 1.15fr 1fr 1fr; gap:6px;">
-                <div style="display:flex; flex-direction:column; gap:2px;">
+            <div style="display:grid; grid-template-columns: 1.28fr 0.92fr 0.8fr; gap:5px;">
+                <div style="display:flex; flex-direction:column; gap:2px; min-width:0;">
                     <label class="v4-prop-label" style="font-size: 8.5px; margin-bottom: 2px; min-height: 18px; display: flex; align-items: flex-end;">항목 타입 (Type)</label>
-                    <select class="v4-prop-select grid-col-type-select" data-index="${index}" style="height: 24px; font-size: 10px; padding: 0 18px 0 6px;">
+                    <select class="v4-prop-select grid-col-type-select" data-index="${index}" style="height: 24px; min-height: 24px; font-size: 10px; padding: 0 17px 0 5px;">
                         <option value="checkbox" ${col.type === 'checkbox' ? 'selected' : ''}>체크박스</option>
                         <option value="number" ${col.type === 'number' ? 'selected' : ''}>번호/순번</option>
                         <option value="order" ${col.type === 'order' ? 'selected' : ''}>순서조절</option>
@@ -156,13 +156,13 @@
                         <option value="datetime" ${col.type === 'datetime' ? 'selected' : ''}>일시/날짜</option>
                     </select>
                 </div>
-                <div style="display:flex; flex-direction:column; gap:2px;">
+                <div style="display:flex; flex-direction:column; gap:2px; min-width:0;">
                     <label class="v4-prop-label" style="font-size: 8.5px; margin-bottom: 2px; min-height: 18px; display: flex; align-items: flex-end;">항목명 (Name)</label>
-                    <input type="text" class="v4-prop-input grid-col-name-input" data-index="${index}" value="${isCheckbox ? '' : (col.name || '')}" ${isCheckbox ? 'disabled' : ''} style="width:100%; height: 24px; box-sizing: border-box; background: ${isCheckbox ? 'rgba(0,0,0,0.15)' : 'rgba(0,0,0,0.3)'}; border: 1.6px solid ${isCheckbox ? 'rgba(255,255,255,0.05)' : 'rgba(255,255,255,0.12)'}; color: ${isCheckbox ? '#64748b' : '#fff'}; padding: 2px 6px; border-radius: 6px; font-size: 11px;">
+                    <input type="text" class="v4-prop-input v4-prop-input-base grid-col-name-input" data-index="${index}" value="${isCheckbox ? '' : (col.name || '')}" ${isCheckbox ? 'disabled' : ''} style="width:100%; height: 24px; box-sizing: border-box; padding: 2px 6px; border-radius: 6px; font-size: 11px;">
                 </div>
-                <div style="display:flex; flex-direction:column; gap:2px;">
+                <div style="display:flex; flex-direction:column; gap:2px; min-width:0;">
                     <label class="v4-prop-label" style="font-size: 8.5px; margin-bottom: 2px; min-height: 18px; display: flex; align-items: flex-end;">가로 크기 (Width)</label>
-                    <input type="number" min="10" max="1000" class="v4-prop-input grid-col-width-input" data-index="${index}" value="${numericWidth}" style="width:100%; height: 24px; box-sizing: border-box; background: rgba(0,0,0,0.3); border: 1.6px solid rgba(255,255,255,0.12); color: #fff; padding: 2px 6px; border-radius: 6px; font-size: 11px; text-align: right;">
+                    <input type="number" min="10" max="1000" class="v4-prop-input v4-prop-input-base grid-col-width-input" data-index="${index}" value="${numericWidth}" style="width:100%; height: 24px; box-sizing: border-box; padding: 2px 6px; border-radius: 6px; font-size: 11px; text-align: right;">
                 </div>
             </div>
 
@@ -337,56 +337,35 @@
                 if (t === 'checkbox') {
                     nameInp.value = '';
                     nameInp.disabled = true;
-                    nameInp.style.background = 'rgba(0,0,0,0.15)';
-                    nameInp.style.borderColor = 'rgba(255,255,255,0.05)';
-                    nameInp.style.color = '#64748b';
                     if (clickableWrap) clickableWrap.style.display = 'none';
                     div.setAttribute('data-clickable', 'false');
                 } else if (t === 'order') {
                     nameInp.disabled = false;
                     nameInp.value = nameInp.value || '순서';
-                    nameInp.style.background = 'rgba(0,0,0,0.3)';
-                    nameInp.style.borderColor = 'rgba(255,255,255,0.1)';
-                    nameInp.style.color = '#fff';
                     if (clickableWrap) clickableWrap.style.display = 'none';
                     div.setAttribute('data-clickable', 'false');
                 } else if (t === 'action') {
                     nameInp.disabled = false;
                     nameInp.value = nameInp.value || '관리';
-                    nameInp.style.background = 'rgba(0,0,0,0.3)';
-                    nameInp.style.borderColor = 'rgba(255,255,255,0.1)';
-                    nameInp.style.color = '#fff';
                     if (clickableWrap) clickableWrap.style.display = 'none';
                     div.setAttribute('data-clickable', 'false');
                 } else if (t === 'delete') {
                     nameInp.disabled = false;
                     nameInp.value = nameInp.value || '삭제';
-                    nameInp.style.background = 'rgba(0,0,0,0.3)';
-                    nameInp.style.borderColor = 'rgba(255,255,255,0.1)';
-                    nameInp.style.color = '#fff';
                     if (clickableWrap) clickableWrap.style.display = 'none';
                     div.setAttribute('data-clickable', 'false');
                 } else if (t === 'image') {
                     nameInp.disabled = false;
                     nameInp.value = nameInp.value || '이미지';
-                    nameInp.style.background = 'rgba(0,0,0,0.3)';
-                    nameInp.style.borderColor = 'rgba(255,255,255,0.1)';
-                    nameInp.style.color = '#fff';
                     if (clickableWrap) clickableWrap.style.display = 'none';
                     div.setAttribute('data-clickable', 'false');
                 } else if (t === 'input') {
                     nameInp.disabled = false;
                     nameInp.value = nameInp.value || '입력';
-                    nameInp.style.background = 'rgba(0,0,0,0.3)';
-                    nameInp.style.borderColor = 'rgba(255,255,255,0.1)';
-                    nameInp.style.color = '#fff';
                     if (clickableWrap) clickableWrap.style.display = 'none';
                     div.setAttribute('data-clickable', 'false');
                 } else {
                     nameInp.disabled = false;
-                    nameInp.style.background = 'rgba(0,0,0,0.3)';
-                    nameInp.style.borderColor = 'rgba(255,255,255,0.1)';
-                    nameInp.style.color = '#fff';
                     if (clickableWrap) clickableWrap.style.display = 'flex';
                 }
                 

@@ -400,3 +400,11 @@ description: Use when editing V4 components, .bychoi-icon SVG atoms, premium but
   - `contenteditable` 입력창 내부의 고아 `<br>`·개행·제로폭 공백을 `_isTextInputDomEmpty`로 판별 및 자동 정제하고, `input._v4UpdateTextInputUI()`를 통해 인스펙터에서 Placeholder 재입력 시 즉시 화면에 재노출되도록 보장한다.
 - **SelectionAdorner 그룹 드래그 실시간 추종 및 자식 반경 오염 차단 (`vctrl_iframe_adorner.js`, `vctrl_iframe_drag.js`)**:
   - 마우스 드래그 이동 중 매 프레임 `window.updateHandles(window.activeEl)`를 호출하여 아도너 오버레이 잔상을 차단하고, `.bychoi-group` 선택 시 내부 손자 뱃지/원형의 `border-radius`(예: `999px`)가 그룹 직사각형 외곽선으로 전염되지 않도록 `!isGroup` 가드로 격리한다.
+
+## ☑️ Check Box & Radio Button 다중 옵션 표준 규격 (Multi-Option Choice Atom Protocol)
+- **데이터 모델 및 역호환성 SSOT (`.v4-checkbox-container`, `.v4-radio-container`)**:
+  - 기존 단일 항목(`count = 1`) 스크린의 100% 무오염 역호환을 보장하며, 다중 옵션 설정 시 `data-item-count`(`1~20`), `data-item-gap="10"`(항목 간 고정 가로 간격 `10px`), `data-items`(`[{"text":"항목 1","checked":true}, ...]`) 속성과 직계 자식 `.v4-choice-item[data-index][data-checked]` 구조로 영속화된다.
+  - 다중 항목(`count >= 2`)일 때는 구형 템플릿 내장 스타일(`.v4-checkbox-container[data-checked="false"] svg { display: none !important; }`)과의 간섭을 차단하기 위해 루트 컨테이너는 `data-checked="true"`를 유지하고 각 `.v4-choice-item[data-checked="false"]` 단위로 체크마크(`svg`) 및 라디오 도트(`.v4-radio-dot`) 노출을 제어한다.
+- **인스펙터 제어 및 양방향 동기화 (`#checkbox-radio-inspector-section`, `inspector_atoms_inputs.js`, `vctrl_ui_atoms.js`)**:
+  - `항목 수량 (Option Count)` 스테퍼(`1~20개`, 가로 간격 `10px`)를 통해 수량을 변경하면 즉시 스크린에 N개 항목이 가로 배열 생성되며, 체크박스는 항목별 독립 활성/비활성 토글 및 `[전체선택]`/`[전체해제]`, 라디오버튼은 단일 활성 선택(활성 항목 재클릭 또는 `[전체해제]`로 전체 미선택 상태 포함)과 항목별 라벨 편집·개별 삭제(`×`)를 지원한다.
+  - 캔버스 인라인 텍스트 수정(`BYCHOI_CHOICE_ITEMS_SYNC`)과 인스펙터 입력(`BYCHOI_UPDATE_CHOICE_ITEMS`) 모두 `resizeAtomToFitText`(`vctrl_text_measurer.js`)를 통해 전체 가로 폭을 실시간 자동 피팅한다.

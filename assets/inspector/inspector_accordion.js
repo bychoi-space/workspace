@@ -89,9 +89,9 @@
             div.style.cssText = 'display: flex; align-items: center; gap: 8px; margin-bottom: 6px;';
             div.innerHTML = 
                 '<input type="radio" name="sidebar-accordion-active" class="sidebar-accordion-radio" ' + (index === activeIndex ? 'checked' : '') + ' style="accent-color: var(--accent, #6e56cf); cursor: pointer; flex-shrink: 0;">' +
-                '<span style="font-size: 11px; color: #94a3b8; width: 45px; flex-shrink: 0;">Sub ' + (index + 1) + '</span>' +
+                '<span class="v4-acc-sub-label" style="font-size: 11px; color: var(--ed-text-2, #94a3b8); width: 45px; flex-shrink: 0;">Sub ' + (index + 1) + '</span>' +
                 '<div style="flex: 1;">' +
-                    '<input type="text" class="v4-prop-input accordion-sub-input" data-index="' + index + '" value="' + (text || '') + '" style="width:100%; background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.1); color: #fff; padding: 4px 6px; border-radius: 4px; font-size: 11px; outline: none; box-sizing: border-box;">' +
+                    '<input type="text" class="v4-prop-input accordion-sub-input" data-index="' + index + '" value="' + (text || '') + '" style="width:100%; padding: 4px 6px; border-radius: 4px; font-size: 11px; outline: none; box-sizing: border-box;">' +
                 '</div>';
             
             const radio = div.querySelector('.sidebar-accordion-radio');
@@ -362,21 +362,21 @@
 
         container.innerHTML = '';
         if (!Array.isArray(hierarchy) || hierarchy.length === 0) {
-            container.innerHTML = '<div style="color: #64748b; font-size: 11px; padding: 8px; text-align: center;">항목이 없습니다. 상단 "+ 1티어 추가" 버튼을 눌러주세요.</div>';
+            container.innerHTML = '<div class="v4-acc-empty" style="color: var(--ed-text-2, #64748b); font-size: 11px; padding: 8px; text-align: center;">항목이 없습니다. 상단 "+ 1티어 추가" 버튼을 눌러주세요.</div>';
             return;
         }
 
         hierarchy.forEach((t1, i1) => {
             const t1Div = document.createElement('div');
             t1Div.className = 'v4-accordion-tier1-group';
-            t1Div.style.cssText = 'background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.08); border-radius: 6px; padding: 8px; margin-bottom: 8px;';
+            t1Div.style.cssText = 'border-radius: 6px; padding: 8px; margin-bottom: 8px;';
             
             const t1Header = document.createElement('div');
             t1Header.className = 'v4-accordion-t1-header-row';
             t1Header.style.cssText = 'display: flex; align-items: center; gap: 6px; margin-bottom: 6px;';
             t1Header.innerHTML = 
-                '<span style="font-size: 11px; font-weight: bold; color: var(--accent-light, #9e8cfc); width: 45px; flex-shrink: 0;">1T-' + (i1 + 1) + '</span>' +
-                '<input type="text" class="v4-prop-input accordion-h-input accordion-t1-input" value="' + (t1.title || t1.text || '') + '" style="flex:1; background: rgba(0,0,0,0.4); border: 1px solid rgba(255,255,255,0.15); color: #fff; padding: 4px 6px; border-radius: 4px; font-size: 11px; outline: none; box-sizing: border-box;">' +
+                '<span class="v4-acc-t1-label" style="font-size: 11px; font-weight: bold; color: var(--accent-light, #9e8cfc); width: 45px; flex-shrink: 0;">1T-' + (i1 + 1) + '</span>' +
+                '<input type="text" class="v4-prop-input accordion-h-input accordion-t1-input" value="' + (t1.title || t1.text || '') + '" style="flex:1; padding: 4px 6px; border-radius: 4px; font-size: 11px; outline: none; box-sizing: border-box;">' +
                 '<button class="v4-btn-action-sm danger btn-del-tier1" title="1티어 삭제">&times;</button>';
             
             const t1Input = t1Header.querySelector('.accordion-t1-input');
@@ -406,14 +406,14 @@
                 (t1.children || t1.items || []).forEach((t2, i2) => {
                     const t2Box = document.createElement('div');
                     t2Box.className = 'v4-accordion-tier2-group-box';
-                    t2Box.style.cssText = 'background: rgba(255,255,255,0.015); border: 1px dashed rgba(255,255,255,0.1); border-radius: 4px; padding: 6px; margin-bottom: 4px;';
+                    t2Box.style.cssText = 'border-radius: 4px; padding: 6px; margin-bottom: 4px;';
 
                     const t2Header = document.createElement('div');
                     t2Header.className = 'v4-accordion-t2-header-row';
                     t2Header.style.cssText = 'display: flex; align-items: center; gap: 6px; margin-bottom: 6px;';
                     t2Header.innerHTML = 
-                        '<span style="font-size: 10px; font-weight: 600; color: #38bdf8; width: 40px; flex-shrink: 0;">2T-' + (i2 + 1) + '</span>' +
-                        '<input type="text" class="v4-prop-input accordion-h-input accordion-t2-input" value="' + (t2.title || t2.text || '') + '" style="flex:1; background: rgba(0,0,0,0.3); border: 1px solid rgba(56, 189, 248, 0.25); color: #e0f2fe; padding: 3px 5px; border-radius: 3px; font-size: 10px; outline: none; box-sizing: border-box;">' +
+                        '<span class="v4-acc-t2-label" style="font-size: 10px; font-weight: 600; width: 40px; flex-shrink: 0;">2T-' + (i2 + 1) + '</span>' +
+                        '<input type="text" class="v4-prop-input accordion-h-input accordion-t2-input" value="' + (t2.title || t2.text || '') + '" style="flex:1; padding: 3px 5px; border-radius: 3px; font-size: 10px; outline: none; box-sizing: border-box;">' +
                         '<button class="v4-btn-action-sm danger btn-del-tier2" title="2티어 삭제">&times;</button>';
 
                     const t2Input = t2Header.querySelector('.accordion-t2-input');
@@ -444,8 +444,8 @@
                         t3Div.style.cssText = 'display: flex; align-items: center; gap: 6px;';
                         t3Div.innerHTML = 
                             '<input type="radio" name="sidebar-accordion-active" class="sidebar-accordion-radio" ' + (t3.active ? 'checked' : '') + ' style="accent-color: var(--accent, #6e56cf); cursor: pointer; flex-shrink: 0;">' +
-                            '<span style="font-size: 9px; color: #94a3b8; width: 35px; flex-shrink: 0;">3T-' + (i3 + 1) + '</span>' +
-                            '<input type="text" class="v4-prop-input accordion-h-input accordion-t3-input" value="' + (t3.text || '') + '" style="flex:1; background: rgba(0,0,0,0.25); border: 1px solid rgba(255,255,255,0.1); color: #cbd5e1; padding: 2px 4px; border-radius: 3px; font-size: 10px; outline: none; box-sizing: border-box;">' +
+                            '<span class="v4-acc-sub-label" style="font-size: 9px; color: var(--ed-text-2, #94a3b8); width: 35px; flex-shrink: 0;">3T-' + (i3 + 1) + '</span>' +
+                            '<input type="text" class="v4-prop-input accordion-h-input accordion-t3-input" value="' + (t3.text || '') + '" style="flex:1; padding: 2px 4px; border-radius: 3px; font-size: 10px; outline: none; box-sizing: border-box;">' +
                             '<button class="v4-btn-action-sm danger btn-del-tier3" title="3티어 삭제">&times;</button>';
 
                         const t3Radio = t3Div.querySelector('.sidebar-accordion-radio');
@@ -477,8 +477,8 @@
                     t2Box.appendChild(t3Container);
 
                     const addT3Btn = document.createElement('button');
-                    addT3Btn.className = 'btn-secondary';
-                    addT3Btn.style.cssText = 'font-size: 9px; padding: 2px 6px; border-radius: 3px; border: 1px solid rgba(56, 189, 248, 0.25); background: rgba(56, 189, 248, 0.05); color: #38bdf8; cursor: pointer; margin-left: 8px; margin-top: 2px;';
+                    addT3Btn.className = 'btn-secondary v4-acc-add-btn';
+                    addT3Btn.style.cssText = 'margin-left: 8px; margin-top: 2px;';
                     addT3Btn.textContent = '+ 3-Tier Item';
                     addT3Btn.addEventListener('click', () => {
                         if (!t2.children) t2.children = [];
@@ -493,8 +493,8 @@
                 });
 
                 const addT2GroupBtn = document.createElement('button');
-                addT2GroupBtn.className = 'btn-secondary';
-                addT2GroupBtn.style.cssText = 'font-size: 10px; padding: 3px 8px; border-radius: 4px; border: 1px solid rgba(110, 86, 207, 0.3); background: rgba(110, 86, 207, 0.1); color: #c4b5fd; cursor: pointer; margin-left: 8px; margin-top: 4px; font-weight: 600;';
+                addT2GroupBtn.className = 'btn-secondary v4-acc-add-group-btn';
+                addT2GroupBtn.style.cssText = 'margin-left: 8px; margin-top: 4px;';
                 addT2GroupBtn.textContent = '+ 2-Tier Group (중분류)';
                 addT2GroupBtn.addEventListener('click', () => {
                     if (!t1.children) t1.children = [];
@@ -519,8 +519,8 @@
                     t2Div.style.cssText = 'display: flex; align-items: center; gap: 6px;';
                     t2Div.innerHTML = 
                         '<input type="radio" name="sidebar-accordion-active" class="sidebar-accordion-radio" ' + (t2.active ? 'checked' : '') + ' style="accent-color: var(--accent, #6e56cf); cursor: pointer; flex-shrink: 0;">' +
-                        '<span style="font-size: 10px; color: #94a3b8; width: 35px; flex-shrink: 0;">2T-' + (i2 + 1) + '</span>' +
-                        '<input type="text" class="v4-prop-input accordion-h-input accordion-t2-input" value="' + (t2.text || '') + '" style="flex:1; background: rgba(0,0,0,0.25); border: 1px solid rgba(255,255,255,0.1); color: #cbd5e1; padding: 3px 5px; border-radius: 3px; font-size: 10px; outline: none; box-sizing: border-box;">' +
+                        '<span class="v4-acc-sub-label" style="font-size: 10px; color: var(--ed-text-2, #94a3b8); width: 35px; flex-shrink: 0;">2T-' + (i2 + 1) + '</span>' +
+                        '<input type="text" class="v4-prop-input accordion-h-input accordion-t2-input" value="' + (t2.text || '') + '" style="flex:1; padding: 3px 5px; border-radius: 3px; font-size: 10px; outline: none; box-sizing: border-box;">' +
                         '<button class="v4-btn-action-sm danger btn-del-tier2" title="2티어 삭제">&times;</button>';
                     
                     const t2Radio = t2Div.querySelector('.sidebar-accordion-radio');
@@ -532,7 +532,7 @@
                             commitHierarchy();
                         });
                     }
-                    const t2Input = t2Div.querySelector('.accordion-t2-input');
+                    const t2Input = t2Div.querySelector('.accordion-h-input');
                     if (t2Input) {
                         t2Input.addEventListener('input', () => {
                             t2.text = t2Input.value;
@@ -552,8 +552,8 @@
                 t1Div.appendChild(t2Container);
 
                 const addT2Btn = document.createElement('button');
-                addT2Btn.className = 'btn-secondary';
-                addT2Btn.style.cssText = 'font-size: 10px; padding: 2px 8px; border-radius: 4px; border: 1px solid rgba(255,255,255,0.15); background: rgba(255,255,255,0.05); color: #cbd5e1; cursor: pointer; margin-left: 12px; margin-top: 2px;';
+                addT2Btn.className = 'btn-secondary v4-acc-add-btn';
+                addT2Btn.style.cssText = 'margin-left: 12px; margin-top: 2px;';
                 addT2Btn.textContent = '+ 2-Tier Item';
                 addT2Btn.addEventListener('click', () => {
                     if (!t1.children) t1.children = [];

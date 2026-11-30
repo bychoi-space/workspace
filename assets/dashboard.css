@@ -20,11 +20,13 @@ html[data-theme="dark"] {
     --dash-border-hover: rgba(255, 255, 255, 0.16);
     --dash-text-1: #f1f5f9;
     --dash-text-2: #94a3b8;
-    --dash-text-3: #64748b;
+    --dash-text-3: #7e8da4;
     --dash-accent: #8b78e6;
     --dash-accent-solid: #6e56cf;
     --dash-accent-hover: #5e43c8;
     --dash-accent-subtle: rgba(110, 86, 207, 0.18);
+    --dash-notice-success: #34d399;
+    --dash-notice-danger: #f87171;
     --dash-card-shadow: 0 1px 2px rgba(0, 0, 0, 0.38), 0 8px 24px -8px rgba(0, 0, 0, 0.42);
     --dash-card-shadow-hover: 0 14px 32px -10px rgba(0, 0, 0, 0.65), 0 2px 8px rgba(0, 0, 0, 0.4);
     --dash-modal-overlay: rgba(6, 8, 13, 0.76);
@@ -55,11 +57,13 @@ html[data-theme="light"] {
     --dash-border-hover: rgba(15, 23, 42, 0.2);
     --dash-text-1: #0f172a;
     --dash-text-2: #475569;
-    --dash-text-3: #64748b;
+    --dash-text-3: #526277;
     --dash-accent: #5b46c6;
     --dash-accent-solid: #5b46c6;
     --dash-accent-hover: #4c38b0;
     --dash-accent-subtle: rgba(91, 70, 198, 0.11);
+    --dash-notice-success: #047857;
+    --dash-notice-danger: #dc2626;
     --dash-card-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 6px 18px -6px rgba(15, 23, 42, 0.05);
     --dash-card-shadow-hover: 0 12px 28px -8px rgba(15, 23, 42, 0.11), 0 2px 6px rgba(15, 23, 42, 0.04);
     --dash-modal-overlay: rgba(15, 23, 42, 0.42);
@@ -341,7 +345,11 @@ body.dashboard-page .toolbar .actions {
 }
 
 .toolbar-icon-btn.auth-header-btn.is-authenticated svg {
-    color: #10b981;
+    color: #34d399;
+}
+
+html[data-theme="light"] .toolbar-icon-btn.auth-header-btn.is-authenticated svg {
+    color: #059669;
 }
 
 /* Auth Modal Account & Password Change Panel */
@@ -421,9 +429,21 @@ body.dashboard-page .auth-account-role-badge {
     letter-spacing: 0.04em;
     padding: 3px 8px;
     border-radius: 999px;
-    background: rgba(16, 185, 129, 0.14);
-    border: 1px solid rgba(16, 185, 129, 0.35);
-    color: #10b981;
+    background: rgba(16, 185, 129, 0.16);
+    border: 1px solid rgba(52, 211, 153, 0.38);
+    color: #34d399;
+}
+
+html[data-theme="light"] body.dashboard-page .auth-account-role-badge {
+    background: #ecfdf5;
+    border-color: #6ee7b7;
+    color: #047857;
+}
+
+html[data-theme="light"] body.dashboard-page .auth-account-role-badge[data-role="editor"] {
+    background: #eef2ff;
+    border-color: #c7d2fe;
+    color: #4338ca;
 }
 
 body.dashboard-page .auth-account-role-badge[data-role="editor"] {
@@ -1530,16 +1550,47 @@ html[data-theme="light"] body.dashboard-page .flatpickr-time {
     color: #0f172a !important;
 }
 
-html[data-theme="light"] body.dashboard-page .flatpickr-day.selected,
-html[data-theme="light"] body.dashboard-page .flatpickr-day.startRange,
-html[data-theme="light"] body.dashboard-page .flatpickr-day.endRange {
+body.dashboard-page .flatpickr-day.selected,
+body.dashboard-page .flatpickr-day.startRange,
+body.dashboard-page .flatpickr-day.endRange {
+    background: var(--dash-accent-solid) !important;
+    border-color: var(--dash-accent-solid) !important;
     color: #ffffff !important;
 }
 
 html[data-theme="light"] body.dashboard-page .flatpickr-day.prevMonthDay,
 html[data-theme="light"] body.dashboard-page .flatpickr-day.nextMonthDay {
-    color: #cbd5e1 !important;
+    color: #94a3b8 !important;
 }
+
+html[data-theme="light"] body.dashboard-page .dialog-icon.success {
+    background: #ecfdf5 !important;
+    border-color: #6ee7b7 !important;
+    color: #047857 !important;
+}
+
+html[data-theme="light"] body.dashboard-page .dialog-icon.warning {
+    background: #fffbeb !important;
+    border-color: #fcd34d !important;
+    color: #b45309 !important;
+}
+
+html[data-theme="light"] body.dashboard-page .dialog-icon.info {
+    background: #eef2ff !important;
+    border-color: #c7d2fe !important;
+    color: #4338ca !important;
+}
+
+html[data-theme="light"] body.dashboard-page .dialog-icon.error {
+    background: #fef2f2 !important;
+    border-color: #fecaca !important;
+    color: #dc2626 !important;
+}
+
+html[data-theme="light"] body.dashboard-page .v4-toast.success .v4-toast-icon { color: #047857 !important; }
+html[data-theme="light"] body.dashboard-page .v4-toast.warning .v4-toast-icon { color: #b45309 !important; }
+html[data-theme="light"] body.dashboard-page .v4-toast.info .v4-toast-icon { color: #4338ca !important; }
+html[data-theme="light"] body.dashboard-page .v4-toast.error .v4-toast-icon { color: #dc2626 !important; }
 
 /* Global Toast Dual-Theme Adaptation on Dashboard */
 html[data-theme="light"] body.dashboard-page .v4-toast {

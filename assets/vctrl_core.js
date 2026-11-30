@@ -285,10 +285,13 @@ function _mountScreenIframe(iframe, finalContent, isResponsive, DOM) {
             const curTheme = (window.ThemeManager && typeof window.ThemeManager.getEffectiveTheme === 'function')
                 ? window.ThemeManager.getEffectiveTheme()
                 : (document.documentElement.getAttribute('data-theme') || 'dark');
+            const roFlag = Boolean(state.isReadOnly);
             if (window.MessageHub) {
                 MessageHub.send(iframe.contentWindow, 'BYCHOI_SYNC_SHELL_THEME', { theme: curTheme });
+                MessageHub.send(iframe.contentWindow, 'BYCHOI_SYNC_READONLY_STATE', { isReadOnly: roFlag });
             } else {
                 iframe.contentWindow.postMessage({ type: 'BYCHOI_SYNC_SHELL_THEME', theme: curTheme }, '*');
+                iframe.contentWindow.postMessage({ type: 'BYCHOI_SYNC_READONLY_STATE', isReadOnly: roFlag }, '*');
             }
             if (typeof window.syncFullscreenStateToIframe === 'function') {
                 window.syncFullscreenStateToIframe();
@@ -739,12 +742,56 @@ function _startBackgroundScreenSync(project, order, currentFileName) {
     }).catch(err => console.warn("[V4 Core] Background listContents failed:", err));
 }
 
+window.closeAllToolbarPopovers = function (exceptKey) {
+    if (exceptKey !== 'url') {
+        const copyMenu = document.getElementById('url-copy-menu');
+        const copyBtn = document.getElementById('btn-copy-project-url');
+        if (copyMenu && copyMenu.style.display !== 'none') copyMenu.style.display = 'none';
+        if (copyBtn) copyBtn.classList.remove('active');
+    }
+    if (exceptKey !== 'save') {
+        const saveDropdown = document.getElementById('global-save-dropdown');
+        const splitBtn = document.getElementById('btn-global-save-menu');
+        if (saveDropdown && saveDropdown.style.display !== 'none') saveDropdown.style.display = 'none';
+        if (splitBtn) splitBtn.setAttribute('aria-expanded', 'false');
+    }
+    if (exceptKey !== 'shortcut') {
+        const shortcutPopover = document.getElementById('shortcut-help-popover');
+        if (shortcutPopover && shortcutPopover.style.display === 'block') {
+            window.toggleShortcutHelpPopover(false);
+        }
+    }
+    if (exceptKey !== 'meta') {
+        const metaPop = document.getElementById('project-meta-popover-card');
+        const metaTrg = document.getElementById('btn-project-meta-popover');
+        if (metaPop && metaPop.classList.contains('is-open')) {
+            metaPop.classList.remove('is-open');
+            if (metaTrg) {
+                metaTrg.classList.remove('active');
+                metaTrg.setAttribute('aria-expanded', 'false');
+            }
+        }
+    }
+};
+
 /**
  * Phase 2 Decomposition: Attaches global click delegation handlers for modals, templates, export, and save
  */
 function _bindGlobalClickDelegates() {
     console.log("[INIT] Attaching global listeners...");
     document.addEventListener('click', async (e) => {
+        // Close floating toolbar popovers when clicking outside their respective anchors (runs BEFORE early-return handlers)
+        const saveDropdown = document.getElementById('global-save-dropdown');
+        const saveSplitGroup = document.getElementById('save-split-group');
+        if (saveDropdown && saveDropdown.style.display === 'block' && (!saveSplitGroup || !saveSplitGroup.contains(e.target))) {
+            window.closeAllToolbarPopovers('url');
+        }
+        const shortcutPopover = document.getElementById('shortcut-help-popover');
+        const shortcutAnchor = document.getElementById('shortcut-help-anchor');
+        if (shortcutPopover && shortcutPopover.style.display === 'block' && (!shortcutAnchor || !shortcutAnchor.contains(e.target))) {
+            window.toggleShortcutHelpPopover(false);
+        }
+
         // 0-1. URL Copy Dropdown & Action Handlers (Delegated to vctrl_clipboard.js)
         if (window.ClipboardManager && typeof window.ClipboardManager.handleUrlCopyClick === 'function') {
             if (window.ClipboardManager.handleUrlCopyClick(e)) return;
@@ -767,20 +814,6 @@ function _bindGlobalClickDelegates() {
             return;
         }
 
-        // Close floating toolbar popovers when clicking outside
-        const saveDropdown = document.getElementById('global-save-dropdown');
-        const saveSplitGroup = document.getElementById('save-split-group');
-        if (saveDropdown && saveDropdown.style.display === 'block' && (!saveSplitGroup || !saveSplitGroup.contains(e.target))) {
-            saveDropdown.style.display = 'none';
-            const splitBtn = document.getElementById('btn-global-save-menu');
-            if (splitBtn) splitBtn.setAttribute('aria-expanded', 'false');
-        }
-        const shortcutPopover = document.getElementById('shortcut-help-popover');
-        const shortcutAnchor = document.getElementById('shortcut-help-anchor');
-        if (shortcutPopover && shortcutPopover.style.display === 'block' && (!shortcutAnchor || !shortcutAnchor.contains(e.target))) {
-            window.toggleShortcutHelpPopover(false);
-        }
-
         // 0-3. Toolbar Undo / Redo / Shortcut Guide
         if (e.target && e.target.closest('#btn-toolbar-undo')) {
             e.preventDefault();
@@ -795,6 +828,7 @@ function _bindGlobalClickDelegates() {
         if (e.target && e.target.closest('#btn-shortcut-help')) {
             e.preventDefault();
             e.stopPropagation();
+            window.closeAllToolbarPopovers('shortcut');
             window.toggleShortcutHelpPopover();
             return;
         }
@@ -803,6 +837,7 @@ function _bindGlobalClickDelegates() {
         if (e.target && e.target.closest('#btn-global-save-menu')) {
             e.preventDefault();
             e.stopPropagation();
+            window.closeAllToolbarPopovers('save');
             if (saveDropdown) {
                 const nextOpen = saveDropdown.style.display !== 'block';
                 saveDropdown.style.display = nextOpen ? 'block' : 'none';
@@ -862,6 +897,11 @@ function _bindGlobalClickDelegates() {
             }
 
             const finalDisplayTitle = displayTitle || screenName.replace(/\.html$/i, '');
+
+            // Stage any unsaved edits on the outgoing screen before creating & switching in-place
+            if (typeof window.checkUnsavedChanges === 'function' && !(await window.checkUnsavedChanges())) {
+                return;
+            }
 
             btnSubmit.disabled = true;
             btnSubmit.innerText = "생성 중...";
@@ -1093,6 +1133,25 @@ function _bindCoreToolbarAndSidebarEvents(DOM) {
     if (window.ParentShortcuts && typeof window.ParentShortcuts.init === 'function') {
         window.ParentShortcuts.init();
     }
+
+    // Browser Back / Forward Navigation Sync for In-Place history.pushState Routing
+    if (!window._bychoiPopstateBound) {
+        window._bychoiPopstateBound = true;
+        window.addEventListener('popstate', async () => {
+            const params = new URLSearchParams(window.location.search);
+            const targetFile = params.get('file') || params.get('screen') || (Array.isArray(state.screens) && state.screens[0] ? state.screens[0].name : '');
+            if (!targetFile || (state.activeFile && state.activeFile.name === targetFile)) return;
+            if (!state.isReadOnly && window.AutoSaveEngine && typeof window.AutoSaveEngine.stageOutgoingScreenBeforeSwitch === 'function') {
+                await window.AutoSaveEngine.stageOutgoingScreenBeforeSwitch();
+            }
+            if (typeof window.updateActiveScreenInUI === 'function') {
+                window.updateActiveScreenInUI(targetFile);
+            }
+            if (typeof window.loadScreen === 'function') {
+                await window.loadScreen(targetFile);
+            }
+        });
+    }
 }
 
 window.init = async function () {
@@ -1143,12 +1202,10 @@ window.init = async function () {
         _bindGlobalClickDelegates();
         _bindCoreToolbarAndSidebarEvents(DOM);
 
-        // Restore Desktop Left Sidebar State (Default expanded on wide >=1440px monitors unless user collapsed it)
-        if (!document.body.classList.contains('res-narrow') && window.innerWidth >= 1280 && typeof window.toggleSidebar === 'function') {
-            let savedLeftOpen = null;
-            try { savedLeftOpen = localStorage.getItem('bychoi_left_sidebar_open'); } catch (_) { }
-            const shouldOpenLeft = savedLeftOpen !== null ? (savedLeftOpen === 'true') : (window.innerWidth >= 1440);
-            window.toggleSidebar('left', shouldOpenLeft, true);
+        // Default Left Sidebar State: Always start collapsed on initial entry
+        try { localStorage.removeItem('bychoi_left_sidebar_open'); } catch (_) { }
+        if (typeof window.toggleSidebar === 'function') {
+            window.toggleSidebar('left', false, true);
         }
 
     } catch (err) {

@@ -466,8 +466,10 @@ window.v4DragResizeScript = `
                         // Rescale inner elements inside grouped atoms
                         const innerBox = child.el.querySelector('.v4-checkbox, .v4-radio');
                         if (innerBox) {
-                            const isTextEnabled = child.el.querySelector('.v4-checkbox-container, .v4-radio-container')?.getAttribute('data-text-enabled') !== 'false';
-                            if (!isTextEnabled) {
+                            const choiceContainer = child.el.querySelector('.v4-checkbox-container, .v4-radio-container');
+                            const isTextEnabled = choiceContainer?.getAttribute('data-text-enabled') !== 'false';
+                            const choiceItemCount = parseInt(choiceContainer?.getAttribute('data-item-count'), 10) || (choiceContainer ? choiceContainer.querySelectorAll(':scope > .v4-choice-item').length : 0) || 1;
+                            if (!isTextEnabled && choiceItemCount <= 1) {
                                 innerBox.style.width = newW + 'px';
                                 innerBox.style.height = newH + 'px';
                             }

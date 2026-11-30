@@ -83,8 +83,8 @@ window.V4SidebarAccordion = {
         const iconBadge = document.getElementById('icon-library-total-badge');
         if (iconBadge) {
             const iconContainer = document.getElementById('icon-library-container');
-            const totalIcons = iconContainer ? iconContainer.querySelectorAll('.component-item').length : 36;
-            iconBadge.textContent = totalIcons || 36;
+            const totalIcons = iconContainer ? iconContainer.querySelectorAll('.component-item').length : 37;
+            iconBadge.textContent = totalIcons || 37;
         }
 
         const illBadge = document.getElementById('illustration-library-total-badge');

@@ -74,6 +74,9 @@
         if (copyUrlBtn) {
             e.preventDefault();
             e.stopPropagation();
+            if (typeof window.closeAllToolbarPopovers === 'function') {
+                window.closeAllToolbarPopovers('url');
+            }
             if (copyMenu) {
                 const isVisible = copyMenu.style.display === 'flex';
                 if (isVisible) {

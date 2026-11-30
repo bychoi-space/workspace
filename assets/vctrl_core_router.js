@@ -83,6 +83,7 @@
             }
         },
         'BYCHOI_UPDATE_PIN_POS': function (data) {
+            if (window.state && window.state.isReadOnly) return;
             if (window.state && window.state.activeFile && window.state.activeFile.meta.description) {
                 const pin = window.state.activeFile.meta.description[data.index];
                 if (pin) {
@@ -200,6 +201,7 @@
             if (typeof window.markAsDirty === 'function') window.markAsDirty();
         },
         'BYCHOI_DELETE_PIN': function (data) {
+            if (window.state && window.state.isReadOnly) return;
             if (window.state && window.state.activeFile && window.state.activeFile.meta.description) {
                 window.state.activeFile.meta.description.splice(data.index, 1);
                 if (typeof window.renderDescriptionList === 'function') {
@@ -213,6 +215,7 @@
             }
         },
         'BYCHOI_TABLE_SIZE_CHANGED': function () {
+            if (window.state && window.state.isReadOnly) return;
             if (typeof window.markAsDirty === 'function') window.markAsDirty();
         },
         'BYCHOI_GRID_COL_FOCUSED': function (data) {
@@ -273,6 +276,7 @@
                     try { DOM.iframe.contentWindow.focus(); } catch (err) { }
                 }
             } else {
+                if (state.isReadOnly) return;
                 state.isEditing = true;
                 state.editingIndex = data.id;
                 if (window.state) {

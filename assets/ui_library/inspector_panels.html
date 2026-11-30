@@ -666,6 +666,7 @@
         <div class="v4-card-section mt-12" id="checkbox-radio-inspector-section" style="display: none;">
             <div class="v4-section-header">
                 <span class="v4-section-header-title">CHECKBOX / RADIO PROPERTIES</span>
+                <span class="v4-tag-badge" id="choice-count-badge">1 ITEM</span>
             </div>
             <!-- Unified Dimensions (Top) -->
             <div class="v4-dimensions-group prop-group v4-prop-group-divider">
@@ -686,26 +687,52 @@
                     </div>
                 </div>
             </div>
-            <!-- Checked/Unchecked Toggle -->
-            <div class="prop-group v4-section-header mb-8">
-                <label class="v4-prop-label mb-0">활성화 상태 (Active)</label>
-                <div class="v4-flex-gap-4 w-84">
-                    <button id="btn-atom-active-y" class="v4-inspector-btn v4-inspector-toggle-btn">Y</button>
-                    <button id="btn-atom-active-n" class="v4-inspector-btn v4-inspector-toggle-btn">N</button>
+            <!-- Option Count Stepper (Min 1 ~ Max 20, Gap 10px) -->
+            <div class="prop-group mb-10">
+                <div class="v4-section-header mb-6">
+                    <label class="v4-prop-label mb-0">항목 수량 (Option Count)</label>
+                    <span class="v4-prop-micro-label">가로 간격 10px</span>
+                </div>
+                <div class="v4-prop-flex-gap-6">
+                    <button id="btn-choice-count-dec" type="button" class="v4-inspector-btn v4-inspector-toggle-btn bold flex-1" title="항목 수량 감소">-</button>
+                    <input class="v4-prop-input-num-sm" type="number" id="prop-choice-item-count" min="1" max="20" value="1">
+                    <button id="btn-choice-count-inc" type="button" class="v4-inspector-btn v4-inspector-toggle-btn bold flex-1" title="항목 수량 증가">+</button>
                 </div>
             </div>
             <!-- Text Enabled Toggle -->
-            <div class="prop-group v4-section-header mb-8">
+            <div class="prop-group v4-section-header mb-8 top-divider-sm">
                 <label class="v4-prop-label mb-0">텍스트 표시 (Text)</label>
                 <div class="v4-flex-gap-4 w-84">
                     <button id="btn-atom-text-y" class="v4-inspector-btn v4-inspector-toggle-btn">Y</button>
                     <button id="btn-atom-text-n" class="v4-inspector-btn v4-inspector-toggle-btn">N</button>
                 </div>
             </div>
-            <!-- Label Text Input -->
-            <div class="prop-group mb-12 top-divider" id="atom-text-content-group">
-                <label class="v4-prop-label">라벨 텍스트 (Label Text)</label>
-                <input class="v4-prop-input-base pad-6-10" type="text" id="prop-atom-text-content">
+            <!-- Single Option Mode Controls (Count = 1) -->
+            <div id="choice-single-controls">
+                <div class="prop-group v4-section-header mb-8">
+                    <label class="v4-prop-label mb-0">활성화 상태 (Active)</label>
+                    <div class="v4-flex-gap-4 w-84">
+                        <button id="btn-atom-active-y" class="v4-inspector-btn v4-inspector-toggle-btn">Y</button>
+                        <button id="btn-atom-active-n" class="v4-inspector-btn v4-inspector-toggle-btn">N</button>
+                    </div>
+                </div>
+                <div class="prop-group mb-12 top-divider" id="atom-text-content-group">
+                    <label class="v4-prop-label">라벨 텍스트 (Label Text)</label>
+                    <input class="v4-prop-input-base pad-6-10" type="text" id="prop-atom-text-content">
+                </div>
+            </div>
+            <!-- Multi-Option Mode Controls (Count >= 2) -->
+            <div id="choice-multi-controls" class="prop-group mb-12 top-divider" style="display: none;">
+                <div class="v4-section-header mb-6">
+                    <label class="v4-prop-label mb-0" id="lbl-choice-multi-title">옵션 항목 설정 (체크 &amp; 명칭)</label>
+                    <div class="v4-flex-gap-4" id="choice-batch-actions">
+                        <button id="btn-choice-check-all" type="button" class="v4-choice-batch-btn" title="전체 항목 활성화">전체선택</button>
+                        <button id="btn-choice-uncheck-all" type="button" class="v4-choice-batch-btn" title="전체 항목 비활성화">전체해제</button>
+                    </div>
+                </div>
+                <div class="v4-choice-items-list" id="choice-items-list-container">
+                    <!-- Dynamically populated choice rows -->
+                </div>
             </div>
             <div class="v4-prop-grid-2 gap-12 top-divider">
                 <!-- Background Color -->
@@ -788,14 +815,14 @@
                 <label class="v4-prop-label">글자 크기 (Font Size)</label>
                 <div class="v4-prop-grid-2">
                     <div class="prop-subgroup">
-                        <label class="v4-prop-label" style="font-size: 10px; color: #94a3b8;">헤더 크기 (Header)</label>
+                        <label class="v4-prop-label">헤더 크기 (Header)</label>
                         <div class="v4-prop-input-wrap">
                             <input type="number" id="prop-accordion-header-font-size" class="v4-prop-input v4-prop-input-styled" value="12" min="8" max="72" placeholder="12">
                             <span class="v4-prop-unit">px</span>
                         </div>
                     </div>
                     <div class="prop-subgroup">
-                        <label class="v4-prop-label" style="font-size: 10px; color: #94a3b8;">하위 티어 크기 (Sub)</label>
+                        <label class="v4-prop-label">하위 티어 크기 (Sub)</label>
                         <div class="v4-prop-input-wrap">
                             <input type="number" id="prop-accordion-sub-font-size" class="v4-prop-input v4-prop-input-styled" value="12" min="8" max="72" placeholder="12">
                             <span class="v4-prop-unit">px</span>

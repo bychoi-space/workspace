@@ -151,12 +151,22 @@
         }
     }
 
+    function _isTypingInCheckboxRadioInspector() {
+        const activeEl = document.activeElement;
+        if (!activeEl) return false;
+        return !!(
+            activeEl.id === 'prop-atom-text-content' ||
+            activeEl.id === 'prop-choice-item-count' ||
+            (activeEl.classList && activeEl.classList.contains('choice-item-label-input'))
+        );
+    }
+
     function _syncIconTypeProps(compStyles) {
         const DOM = window.DOM || {};
         if (DOM.iconPropSection) DOM.iconPropSection.style.display = 'block';
         if (compStyles.isCheckbox || compStyles.isRadio) {
             if (DOM.checkboxRadioPropSection) DOM.checkboxRadioPropSection.style.display = 'block';
-            if (typeof _syncCheckboxRadioProps === 'function') {
+            if (!_isTypingInCheckboxRadioInspector() && typeof _syncCheckboxRadioProps === 'function') {
                 _syncCheckboxRadioProps(compStyles);
             }
         }
@@ -247,10 +257,8 @@
 
     function _syncCheckboxRadioTypeProps(compStyles) {
         const DOM = window.DOM || {};
-        const activeEl = document.activeElement;
-        const isTypingCheckboxLabel = activeEl && activeEl.id === 'prop-atom-text-content';
-        if (!isTypingCheckboxLabel) {
-            if (DOM.checkboxRadioPropSection) DOM.checkboxRadioPropSection.style.display = 'block';
+        if (DOM.checkboxRadioPropSection) DOM.checkboxRadioPropSection.style.display = 'block';
+        if (!_isTypingInCheckboxRadioInspector()) {
             if (typeof _syncCheckboxRadioProps === 'function') {
                 _syncCheckboxRadioProps(compStyles);
             }

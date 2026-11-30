@@ -35,12 +35,51 @@ if (!window.v4IframeStyleExtractorScript) {
     };
     window._getAlphaPercent = _getAlphaPercent;
 
+    const _extractChoiceItems = (container) => {
+        if (!container) return { choiceItems: [{ text: "TEXT", checked: true }], choiceCount: 1, choiceGap: 10 };
+        const itemEls = Array.from(container.querySelectorAll(':scope > .v4-choice-item'));
+        const choiceGap = parseInt(container.getAttribute('data-item-gap'), 10) || 10;
+        if (itemEls.length > 0) {
+            const choiceItems = itemEls.map((el, idx) => {
+                const tEl = el.querySelector('.v4-checkbox-text, .v4-radio-text');
+                const txt = tEl ? (tEl.innerText || tEl.textContent || '').replace(/[\\r\\n]+/g, ' ') : ('\uD56D\uBAA9 ' + (idx + 1));
+                return {
+                    text: txt,
+                    checked: el.getAttribute('data-checked') !== 'false'
+                };
+            });
+            return { choiceItems: choiceItems, choiceCount: choiceItems.length, choiceGap: choiceGap };
+        }
+        const rawItems = container.getAttribute('data-items');
+        if (rawItems) {
+            try {
+                const parsed = JSON.parse(rawItems);
+                if (Array.isArray(parsed) && parsed.length > 0) {
+                    const norm = parsed.map((it, idx) => ({
+                        text: (it && it.text !== undefined) ? String(it.text) : ('\uD56D\uBAA9 ' + (idx + 1)),
+                        checked: !!(it && it.checked !== false)
+                    }));
+                    return { choiceItems: norm, choiceCount: norm.length, choiceGap: choiceGap };
+                }
+            } catch (e) {}
+        }
+        const singleTextEl = container.querySelector('.v4-checkbox-text, .v4-radio-text');
+        const singleText = singleTextEl ? (singleTextEl.innerText || singleTextEl.textContent || 'TEXT').replace(/[\\r\\n]+/g, ' ') : 'TEXT';
+        const singleChecked = container.getAttribute('data-checked') !== 'false';
+        return {
+            choiceItems: [{ text: singleText, checked: singleChecked }],
+            choiceCount: 1,
+            choiceGap: choiceGap
+        };
+    };
+
     const _extractInputAtomDescriptors = (c, isGroup) => {
         // Checkbox / Radio Atom Detection
         const isCheckbox = isGroup ? false : (!!c.querySelector('.v4-checkbox') || c.classList.contains('v4-checkbox') || !!c.querySelector('.v4-checkbox-container') || c.classList.contains('v4-checkbox-container'));
         const isRadio = isGroup ? false : (!!c.querySelector('.v4-radio') || c.classList.contains('v4-radio') || !!c.querySelector('.v4-radio-container') || c.classList.contains('v4-radio-container'));
         const container = isGroup ? null : (c.querySelector('.v4-checkbox-container, .v4-radio-container') || (c.classList.contains('v4-checkbox-container') || c.classList.contains('v4-radio-container') ? c : null));
-        const checked = container ? container.getAttribute('data-checked') !== 'false' : true;
+        const choiceMeta = _extractChoiceItems(container);
+        const checked = container ? (choiceMeta.choiceItems[0] ? choiceMeta.choiceItems[0].checked : (container.getAttribute('data-checked') !== 'false')) : true;
         const textEnabled = container ? container.getAttribute('data-text-enabled') !== 'false' : false;
         
         // Textbox / Textarea Atom Detection
@@ -141,7 +180,10 @@ if (!window.v4IframeStyleExtractorScript) {
             },
             props: {
                 isCheckbox, isRadio, checked, textEnabled,
-                checkboxText: container ? (container.querySelector('.v4-checkbox-text, .v4-radio-text')?.innerText || "TEXT") : "TEXT",
+                checkboxText: container ? (choiceMeta.choiceItems[0] ? choiceMeta.choiceItems[0].text : (container.querySelector('.v4-checkbox-text, .v4-radio-text')?.innerText || "TEXT")) : "TEXT",
+                choiceCount: choiceMeta.choiceCount,
+                choiceGap: choiceMeta.choiceGap,
+                choiceItems: choiceMeta.choiceItems,
                 isTextbox, isTextarea, placeholderText,
                 maxLength: isWebEditor ? webeditorMaxLength : maxLength,
                 showCounter: isWebEditor ? webeditorShowCounter : showCounter,
@@ -178,6 +220,7 @@ if (!window.v4IframeStyleExtractorScript) {
         } else {
             var tableCols = Array.from(gridContainer.querySelectorAll('colgroup col'));
             var tableHeaders = Array.from(gridContainer.querySelectorAll('thead th'));
+            var firstBodyRow = gridContainer.querySelector('tbody tr');
             if (tableHeaders.length > 0) {
                 gridColumns = tableHeaders.map(function(cell, index) {
                     var name = cell.innerText.replace(' ⇅', '').replace('\u21C5', '').replace('⇅', '').trim();
@@ -209,7 +252,8 @@ if (!window.v4IframeStyleExtractorScript) {
                             type = 'action';
                         }
                     }
-                    var align = cell.getAttribute('data-align') || cell.style.textAlign || ((type === 'number' || type === 'currency') ? 'right' : ((type === 'checkbox' || type === 'order' || type === 'image' || type === 'input' || type === 'action' || type === 'delete' || type === 'status') ? 'center' : 'left'));
+                    var bodyCell = firstBodyRow && firstBodyRow.children ? firstBodyRow.children[index] : null;
+                    var align = (bodyCell && (bodyCell.getAttribute('data-align') || bodyCell.style.textAlign)) || cell.getAttribute('data-align') || cell.style.textAlign || ((type === 'number' || type === 'currency') ? 'right' : ((type === 'checkbox' || type === 'order' || type === 'image' || type === 'input' || type === 'action' || type === 'delete' || type === 'status') ? 'center' : 'left'));
                     return { name: name, type: type, width: width, align: align };
                 });
             } else {
@@ -814,7 +858,7 @@ if (!window.v4IframeStyleExtractorScript) {
             alertContainer, accordionContainer, gridContainer, isGrid
         } = widgetAtoms.refs;
 
-        const boxEl = isGroup ? null : c.querySelector('.v4-checkbox, .v4-radio');
+        const boxEl = isGroup ? null : (c.querySelector('.v4-choice-item[data-checked="true"] .v4-checkbox, .v4-choice-item[data-checked="true"] .v4-radio') || c.querySelector('.v4-checkbox, .v4-radio'));
         const buttonEl = isGroup ? null : c.querySelector('.v4-custom-btn');
 
         const getShapeColor = (prop) => {

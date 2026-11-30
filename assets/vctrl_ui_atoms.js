@@ -69,6 +69,222 @@ window.v4UIAtomsScript = `
     // --- Registered Modular Message Handlers for UI Atoms & Widgets ---
     window.v4MessageHandlers = window.v4MessageHandlers || {};
 
+    // --- Multi-Option Checkbox & Radio SSOT Helpers ---
+    const _readChoiceContainerMeta = function(s, container) {
+        const isStdV2 = !!(s.getAttribute('data-v4-std') === '2' || (s.closest && s.closest('[data-v4-std="2"]')) || container.getAttribute('data-v4-std') === '2' || s.querySelector('[data-v4-std="2"]'));
+        const isRadio = container.classList.contains('v4-radio-container') || !!container.querySelector('.v4-radio');
+        const itemEls = Array.from(container.querySelectorAll(':scope > .v4-choice-item'));
+        let items = [];
+        if (itemEls.length > 0) {
+            items = itemEls.map(function(el, idx) {
+                const tEl = el.querySelector('.v4-checkbox-text, .v4-radio-text');
+                return {
+                    text: tEl ? (tEl.innerText || tEl.textContent || '').replace(/[\\r\\n]+/g, ' ') : ('\uD56D\uBAA9 ' + (idx + 1)),
+                    checked: el.getAttribute('data-checked') !== 'false'
+                };
+            });
+        } else {
+            const singleTextEl = container.querySelector('.v4-checkbox-text, .v4-radio-text');
+            items = [{
+                text: singleTextEl ? (singleTextEl.innerText || singleTextEl.textContent || 'TEXT').replace(/[\\r\\n]+/g, ' ') : 'TEXT',
+                checked: container.getAttribute('data-checked') !== 'false'
+            }];
+        }
+
+        const anyBox = container.querySelector('.v4-choice-item[data-checked="true"] .v4-checkbox, .v4-choice-item[data-checked="true"] .v4-radio') || container.querySelector('.v4-checkbox, .v4-radio');
+        const boxW = anyBox ? (parseFloat(anyBox.style.width) || 20) : 20;
+        const boxH = anyBox ? (parseFloat(anyBox.style.height) || 20) : 20;
+
+        let activeBg = container.getAttribute('data-active-bg') || '';
+        let activeBorder = container.getAttribute('data-active-border') || '';
+        const checkedBox = container.querySelector('.v4-choice-item[data-checked="true"] .v4-checkbox, .v4-choice-item[data-checked="true"] .v4-radio') ||
+            ((itemEls.length === 0 && container.getAttribute('data-checked') !== 'false') ? container.querySelector('.v4-checkbox, .v4-radio') : null);
+        if (!activeBg && checkedBox && checkedBox.style.backgroundColor) {
+            activeBg = checkedBox.style.backgroundColor;
+        }
+        if (!activeBorder && checkedBox && checkedBox.style.borderColor) {
+            activeBorder = checkedBox.style.borderColor;
+        }
+        if (!activeBg) activeBg = '#323232';
+        if (!activeBorder) activeBorder = isStdV2 ? '#323232' : '#ffffff';
+
+        let iconColor = container.getAttribute('data-icon-color') || '';
+        if (!iconColor) {
+            const poly = container.querySelector('svg polyline, svg path');
+            const dot = container.querySelector('.v4-radio-dot');
+            if (poly) iconColor = poly.style.stroke || poly.getAttribute('stroke') || '#ffffff';
+            else if (dot) iconColor = dot.style.backgroundColor || '#ffffff';
+            else iconColor = '#ffffff';
+        }
+
+        const firstTextEl = container.querySelector('.v4-checkbox-text, .v4-radio-text');
+        const textColor = firstTextEl && firstTextEl.style.color ? firstTextEl.style.color : (isStdV2 ? '#050505' : '#0f172a');
+        const fontSize = firstTextEl && firstTextEl.style.fontSize ? firstTextEl.style.fontSize : (isStdV2 ? '13px' : '12px');
+        const fontWeight = firstTextEl && firstTextEl.style.fontWeight ? firstTextEl.style.fontWeight : '400';
+        const fontFamily = firstTextEl && firstTextEl.style.fontFamily ? firstTextEl.style.fontFamily : 'inherit';
+        const itemGap = parseInt(container.getAttribute('data-item-gap'), 10) || 10;
+
+        return {
+            isStdV2: isStdV2,
+            isRadio: isRadio,
+            items: items,
+            boxW: boxW,
+            boxH: boxH,
+            activeBg: activeBg,
+            activeBorder: activeBorder,
+            iconColor: iconColor,
+            textColor: textColor,
+            fontSize: fontSize,
+            fontWeight: fontWeight,
+            fontFamily: fontFamily,
+            itemGap: itemGap
+        };
+    };
+
+    const _renderChoiceContainerItems = function(s, container, items, gapPx) {
+        if (!s || !container || !Array.isArray(items) || items.length === 0) return;
+        const meta = _readChoiceContainerMeta(s, container);
+        const finalGap = (gapPx !== undefined && !isNaN(parseInt(gapPx, 10))) ? parseInt(gapPx, 10) : (meta.itemGap || 10);
+        const normItems = items.map(function(it, idx) {
+            return {
+                text: (it && it.text !== undefined) ? String(it.text) : ('\uD56D\uBAA9 ' + (idx + 1)),
+                checked: !!(it && it.checked !== false)
+            };
+        });
+
+        container.setAttribute('data-item-count', String(normItems.length));
+        container.setAttribute('data-item-gap', String(finalGap));
+        container.setAttribute('data-items', JSON.stringify(normItems));
+        // Keep outer data-checked='true' when multi-item so legacy embedded template CSS never hides inner checked marks
+        if (normItems.length > 1) {
+            container.setAttribute('data-checked', 'true');
+        } else {
+            container.setAttribute('data-checked', normItems[0].checked ? 'true' : 'false');
+        }
+
+        container.style.display = 'inline-flex';
+        container.style.alignItems = 'center';
+        container.style.gap = finalGap + 'px';
+        container.style.width = '100%';
+        container.style.height = '100%';
+        container.style.boxSizing = 'border-box';
+
+        const offBg = meta.isStdV2 ? '#ffffff' : 'rgb(250, 250, 250)';
+        const offBorder = meta.isStdV2 ? '#c8c8c8' : 'rgb(150, 150, 150)';
+
+        container.innerHTML = '';
+        normItems.forEach(function(it, idx) {
+            const itemWrap = document.createElement('div');
+            itemWrap.className = 'v4-choice-item';
+            itemWrap.setAttribute('data-index', String(idx));
+            itemWrap.setAttribute('data-checked', it.checked ? 'true' : 'false');
+            itemWrap.style.cssText = 'display:inline-flex;align-items:center;gap:8px;flex-shrink:0;';
+
+            const bgCol = it.checked ? meta.activeBg : offBg;
+            const bdCol = it.checked ? meta.activeBorder : offBorder;
+
+            const boxDiv = document.createElement('div');
+            boxDiv.className = (meta.isRadio ? 'v4-radio' : 'v4-checkbox') + ' bychoi-icon';
+            boxDiv.style.cssText = 'width:' + meta.boxW + 'px;height:' + meta.boxH + 'px;background:' + bgCol + ';border:1.6px solid ' + bdCol + ';border-radius:' + (meta.isRadio ? '50%' : '6px') + ';display:flex;align-items:center;justify-content:center;box-sizing:border-box;flex-shrink:0;';
+
+            if (meta.isRadio) {
+                const dot = document.createElement('div');
+                dot.className = 'v4-radio-dot';
+                dot.style.cssText = 'width:45%;height:45%;background:' + meta.iconColor + ';border-radius:50%;pointer-events:none;' + (it.checked ? '' : 'display:none;');
+                boxDiv.appendChild(dot);
+            } else {
+                boxDiv.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="' + meta.iconColor + '" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="width:70%;height:70%;pointer-events:none;' + (it.checked ? '' : 'display:none;') + '"><polyline points="20 6 9 17 4 12"></polyline></svg>';
+            }
+
+            const textDiv = document.createElement('div');
+            textDiv.className = (meta.isRadio ? 'v4-radio-text' : 'v4-checkbox-text') + ' v4-editable-cell';
+            textDiv.setAttribute('contenteditable', 'true');
+            textDiv.setAttribute('data-choice-index', String(idx));
+            textDiv.style.cssText = 'color:' + meta.textColor + ';font-size:' + meta.fontSize + ';font-weight:' + meta.fontWeight + ';font-family:' + meta.fontFamily + ';white-space:nowrap;outline:none;-webkit-user-select:text;user-select:text;';
+            textDiv.textContent = it.text;
+
+            itemWrap.appendChild(boxDiv);
+            itemWrap.appendChild(textDiv);
+            container.appendChild(itemWrap);
+        });
+
+        s.removeAttribute('data-resized');
+        if (typeof window.resizeAtomToFitText === 'function') {
+            window.resizeAtomToFitText(s);
+        }
+        if (typeof window.updateHandles === 'function') {
+            window.updateHandles(s);
+        }
+    };
+
+    window.v4MessageHandlers['BYCHOI_UPDATE_CHOICE_ITEMS'] = function(d) {
+        const targets = window._getTargetComponents(d);
+        if (targets.length === 0) return;
+        if (!d.skipUndo && window.V4UndoManager) window.V4UndoManager.saveState();
+
+        targets.forEach(function(s) {
+            const container = s.querySelector('.v4-checkbox-container, .v4-radio-container') || (s.classList.contains('v4-checkbox-container') || s.classList.contains('v4-radio-container') ? s : null);
+            if (!container) return;
+            const meta = _readChoiceContainerMeta(s, container);
+            let nextItems = meta.items.map(function(it) { return { text: it.text, checked: it.checked }; });
+
+            if (Array.isArray(d.items) && d.items.length > 0) {
+                nextItems = d.items.slice(0, 20).map(function(it, idx) {
+                    return {
+                        text: (it && it.text !== undefined) ? String(it.text) : ('\uD56D\uBAA9 ' + (idx + 1)),
+                        checked: !!(it && it.checked !== false)
+                    };
+                });
+            } else if (d.itemCount !== undefined) {
+                const targetCount = Math.max(1, Math.min(20, parseInt(d.itemCount, 10) || 1));
+                if (targetCount > 1 && nextItems.length === 1 && nextItems[0].text === 'TEXT') {
+                    nextItems[0].text = '\uD56D\uBAA9 1';
+                }
+                while (nextItems.length < targetCount) {
+                    nextItems.push({
+                        text: '\uD56D\uBAA9 ' + (nextItems.length + 1),
+                        checked: false
+                    });
+                }
+                if (nextItems.length > targetCount) {
+                    nextItems.length = targetCount;
+                }
+                if (meta.isRadio) {
+                    let foundChecked = false;
+                    nextItems.forEach(function(it) {
+                        if (it.checked) {
+                            if (!foundChecked) foundChecked = true;
+                            else it.checked = false;
+                        }
+                    });
+                }
+            }
+
+            const gapVal = (d.itemGap !== undefined) ? d.itemGap : 10;
+            _renderChoiceContainerItems(s, container, nextItems, gapVal);
+        });
+
+        markDirty();
+
+        if (typeof window._getCompStyles === 'function' && window.parent) {
+            const first = targets[0];
+            const compStyles = window._getCompStyles(first);
+            if (!d.silentSelection) {
+                window.parent.postMessage(Object.assign({
+                    type: 'BYCHOI_COMP_SELECTED'
+                }, compStyles), '*');
+            }
+            window.parent.postMessage({
+                type: 'BYCHOI_COMP_RESIZED',
+                id: first.id,
+                w: compStyles.w,
+                h: compStyles.h,
+                boxW: compStyles.boxW,
+                boxH: compStyles.boxH
+            }, '*');
+        }
+    };
+
     window.v4MessageHandlers['BYCHOI_UPDATE_ATOM_STATE'] = function(d) {
         const targets = window._getTargetComponents(d);
         if (targets.length === 0) return;
@@ -78,15 +294,29 @@ window.v4UIAtomsScript = `
             const isStdV2 = !!(s.getAttribute('data-v4-std') === '2' || (s.closest && s.closest('[data-v4-std="2"]')) || s.querySelector('[data-v4-std="2"]'));
             const container = s.querySelector('.v4-checkbox-container, .v4-radio-container') || (s.classList.contains('v4-checkbox-container') || s.classList.contains('v4-radio-container') ? s : null);
             if (container) {
-                container.setAttribute('data-checked', d.checked ? 'true' : 'false');
-                const inner = container.querySelector('.v4-checkbox, .v4-radio');
-                if (inner) {
-                    if (d.checked) {
-                        inner.style.backgroundColor = 'rgb(50, 50, 50)';
-                        inner.style.borderColor = isStdV2 ? 'rgb(50, 50, 50)' : 'rgb(255, 255, 255)';
-                    } else {
-                        inner.style.backgroundColor = isStdV2 ? 'rgb(255, 255, 255)' : 'rgb(250, 250, 250)';
-                        inner.style.borderColor = isStdV2 ? 'rgb(200, 200, 200)' : 'rgb(150, 150, 150)';
+                const choiceItems = Array.from(container.querySelectorAll(':scope > .v4-choice-item'));
+                if (choiceItems.length > 0) {
+                    const meta = _readChoiceContainerMeta(s, container);
+                    const updated = meta.items.map(function(it, idx) {
+                        if (meta.isRadio) {
+                            return { text: it.text, checked: d.checked ? (idx === 0) : false };
+                        }
+                        return { text: it.text, checked: !!d.checked };
+                    });
+                    _renderChoiceContainerItems(s, container, updated, meta.itemGap);
+                } else {
+                    container.setAttribute('data-checked', d.checked ? 'true' : 'false');
+                    const inner = container.querySelector('.v4-checkbox, .v4-radio');
+                    if (inner) {
+                        if (d.checked) {
+                            const customBg = container.getAttribute('data-active-bg');
+                            const customBd = container.getAttribute('data-active-border');
+                            inner.style.backgroundColor = customBg || 'rgb(50, 50, 50)';
+                            inner.style.borderColor = customBd || (isStdV2 ? 'rgb(50, 50, 50)' : 'rgb(255, 255, 255)');
+                        } else {
+                            inner.style.backgroundColor = isStdV2 ? 'rgb(255, 255, 255)' : 'rgb(250, 250, 250)';
+                            inner.style.borderColor = isStdV2 ? 'rgb(200, 200, 200)' : 'rgb(150, 150, 150)';
+                        }
                     }
                 }
             }
@@ -108,16 +338,18 @@ window.v4UIAtomsScript = `
 
         targets.forEach(s => {
             const container = s.querySelector('.v4-checkbox-container, .v4-radio-container') || (s.classList.contains('v4-checkbox-container') || s.classList.contains('v4-radio-container') ? s : null);
-            const boxEl = container ? container.querySelector('.v4-checkbox, .v4-radio') : s.querySelector('.v4-checkbox, .v4-radio');
-            if (boxEl) {
-                if (d.width !== undefined && d.width !== null) {
-                    const wPx = typeof d.width === 'number' ? d.width + 'px' : d.width;
-                    boxEl.style.width = wPx;
-                }
-                if (d.height !== undefined && d.height !== null) {
-                    const hPx = typeof d.height === 'number' ? d.height + 'px' : d.height;
-                    boxEl.style.height = hPx;
-                }
+            const boxes = container ? Array.from(container.querySelectorAll('.v4-checkbox, .v4-radio')) : Array.from(s.querySelectorAll('.v4-checkbox, .v4-radio'));
+            if (boxes.length > 0) {
+                boxes.forEach(function(boxEl) {
+                    if (d.width !== undefined && d.width !== null) {
+                        const wPx = typeof d.width === 'number' ? d.width + 'px' : d.width;
+                        boxEl.style.width = wPx;
+                    }
+                    if (d.height !== undefined && d.height !== null) {
+                        const hPx = typeof d.height === 'number' ? d.height + 'px' : d.height;
+                        boxEl.style.height = hPx;
+                    }
+                });
                 if (typeof window.resizeAtomToFitText === 'function') {
                     window.resizeAtomToFitText(s);
                 }
@@ -159,9 +391,18 @@ window.v4UIAtomsScript = `
         markDirty();
 
         if (typeof window._getCompStyles === 'function') {
+            const firstStyles = window._getCompStyles(targets[0]);
             window.parent.postMessage({
                 type: 'BYCHOI_COMP_SELECTED',
-                ...window._getCompStyles(targets[0])
+                ...firstStyles
+            }, '*');
+            window.parent.postMessage({
+                type: 'BYCHOI_COMP_RESIZED',
+                id: targets[0].id,
+                w: firstStyles.w,
+                h: firstStyles.h,
+                boxW: firstStyles.boxW,
+                boxH: firstStyles.boxH
             }, '*');
         }
     };
@@ -177,6 +418,17 @@ window.v4UIAtomsScript = `
                 const textEl = container.querySelector('.v4-checkbox-text, .v4-radio-text');
                 if (textEl) {
                     textEl.innerText = d.text;
+                    const choiceItems = Array.from(container.querySelectorAll(':scope > .v4-choice-item'));
+                    if (choiceItems.length > 0) {
+                        const synced = choiceItems.map(function(el, idx) {
+                            const tEl = el.querySelector('.v4-checkbox-text, .v4-radio-text');
+                            return {
+                                text: tEl ? (tEl.innerText || '') : ('\uD56D\uBAA9 ' + (idx + 1)),
+                                checked: el.getAttribute('data-checked') !== 'false'
+                            };
+                        });
+                        container.setAttribute('data-items', JSON.stringify(synced));
+                    }
                     if (typeof resizeAtomToFitText === 'function') resizeAtomToFitText(s);
                 }
             }
@@ -184,9 +436,14 @@ window.v4UIAtomsScript = `
         markDirty();
 
         if (typeof window._getCompStyles === 'function') {
+            const firstStyles = window._getCompStyles(targets[0]);
             window.parent.postMessage({
-                type: 'BYCHOI_COMP_SELECTED',
-                ...window._getCompStyles(targets[0])
+                type: 'BYCHOI_COMP_RESIZED',
+                id: targets[0].id,
+                w: firstStyles.w,
+                h: firstStyles.h,
+                boxW: firstStyles.boxW,
+                boxH: firstStyles.boxH
             }, '*');
         }
     };

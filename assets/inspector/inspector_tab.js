@@ -88,18 +88,18 @@
 
             const tag = document.createElement('span');
             tag.innerText = (i + 1);
-            tag.style.cssText = 'font-size: 10px; font-weight: bold; color: ' + (isChecked ? 'var(--accent-light, #9e8cfc)' : '#64748b') + '; width: 14px; text-align: center; flex-shrink: 0;';
+            tag.style.cssText = 'font-size: 10px; font-weight: bold; color: ' + (isChecked ? 'var(--ed-accent, var(--accent-light, #9e8cfc))' : 'var(--ed-text-3, #64748b)') + '; width: 14px; text-align: center; flex-shrink: 0;';
 
             const inputWrap = document.createElement('div');
             inputWrap.style.cssText = 'flex: 1;';
 
             const input = document.createElement('input');
             input.type = 'text';
-            input.className = 'v4-prop-input tab-label-input';
+            input.className = 'v4-prop-input v4-prop-input-base tab-label-input';
             input.dataset.index = i;
             input.value = tabName;
             input.placeholder = 'Tab ' + (i + 1);
-            input.style.cssText = 'width: 100%; background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.1); color: #fff; padding: 4px 6px; border-radius: 4px; font-size: 11px; outline: none; box-sizing: border-box;';
+            input.style.cssText = 'width: 100%; padding: 4px 6px; border-radius: 4px; font-size: 11px; outline: none; box-sizing: border-box;';
 
             input.addEventListener('input', function() {
                 const allInputs = Array.from(container.querySelectorAll('.tab-label-input'));

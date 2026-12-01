@@ -936,5 +936,33 @@ window.V4_COMPONENT_LIBRARY.illustrations = [
             thumb: 'assets/illustrations/geo_wide_kpi_analytics.png',
             previewHtml: `<img src="assets/illustrations/geo_wide_kpi_analytics.png" style="width: 100%; height: 100%; object-fit: cover; border-radius: 6px;">`,
             html: `<div class="v4-illustration-container" style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; overflow: hidden; border-radius: 12px; pointer-events: auto;"><img src="assets/illustrations/geo_wide_kpi_analytics.png" alt="3D 와이드 GEO KPI 및 인용 성과 분석" style="width: 100%; height: 100%; object-fit: cover; border-radius: 12px; pointer-events: none; user-select: none;"></div>`
+        },
+        {
+            id: 'v4-ill-geo-wide-tech-tasks',
+            name: '[와이드] GEO 기술·후기 과제',
+            title: '3D 와이드 배너 - AI 출입문 개방 · 디지털 상품표 · 실착 후기 및 매장 지도화 (Wide)',
+            koName: '3d 와이드 배너 geo 기술 데이터 크롤링 상품표 크리마 후기 매장 지도 task wide',
+            group: '3d_admin',
+            groupTitle: '🏢 3D Admin 시스템',
+            category: 'Illustration',
+            width: '620px',
+            height: '200px',
+            thumb: 'assets/illustrations/geo_wide_tech_infra_tasks.png',
+            previewHtml: `<img src="assets/illustrations/geo_wide_tech_infra_tasks.png" style="width: 100%; height: 100%; object-fit: cover; border-radius: 6px;">`,
+            html: `<div class="v4-illustration-container" style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; overflow: hidden; border-radius: 12px; pointer-events: auto;"><img src="assets/illustrations/geo_wide_tech_infra_tasks.png" alt="3D 와이드 GEO 기술·후기·매장 실행 과제" style="width: 100%; height: 100%; object-fit: cover; border-radius: 12px; pointer-events: none; user-select: none;"></div>`
+        },
+        {
+            id: 'v4-ill-geo-wide-brand-governance',
+            name: '[와이드] GEO 브랜드·거버넌스',
+            title: '3D 와이드 배너 - 여성복 브랜드 정체성 보호 · 스타일 가이드 · 글로벌 거버넌스 (Wide)',
+            koName: '3d 와이드 배너 geo 브랜드 정체성 미샤 오인식 차단 스타일가이드 다국어 거버넌스 r&r wide',
+            group: '3d_admin',
+            groupTitle: '🏢 3D Admin 시스템',
+            category: 'Illustration',
+            width: '480px',
+            height: '220px',
+            thumb: 'assets/illustrations/geo_wide_brand_governance.png',
+            previewHtml: `<img src="assets/illustrations/geo_wide_brand_governance.png" style="width: 100%; height: 100%; object-fit: cover; border-radius: 6px;">`,
+            html: `<div class="v4-illustration-container" style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; overflow: hidden; border-radius: 12px; pointer-events: auto;"><img src="assets/illustrations/geo_wide_brand_governance.png" alt="3D 와이드 GEO 브랜드 정체성 및 전사 거버넌스" style="width: 100%; height: 100%; object-fit: cover; border-radius: 12px; pointer-events: none; user-select: none;"></div>`
         }
 ];

@@ -964,5 +964,33 @@ window.V4_COMPONENT_LIBRARY.illustrations = [
             thumb: 'assets/illustrations/geo_wide_brand_governance.png',
             previewHtml: `<img src="assets/illustrations/geo_wide_brand_governance.png" style="width: 100%; height: 100%; object-fit: cover; border-radius: 6px;">`,
             html: `<div class="v4-illustration-container" style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; overflow: hidden; border-radius: 12px; pointer-events: auto;"><img src="assets/illustrations/geo_wide_brand_governance.png" alt="3D 와이드 GEO 브랜드 정체성 및 전사 거버넌스" style="width: 100%; height: 100%; object-fit: cover; border-radius: 12px; pointer-events: none; user-select: none;"></div>`
+        },
+        {
+            id: 'v4-ill-geo-wide-ai-autotagging',
+            name: '[와이드] AI 상품 자동태깅',
+            title: '3D 와이드 배너 - 멀티모달 AI 기반 패션 상품 속성(TPO·핏·소재) 자동 추출 (Wide)',
+            koName: '3d 와이드 배너 geo ai 자동태깅 상품속성 tpo 핏 소재 요약문 vision llm wide',
+            group: '3d_admin',
+            groupTitle: '🏢 3D Admin 시스템',
+            category: 'Illustration',
+            width: '730px',
+            height: '200px',
+            thumb: 'assets/illustrations/geo_wide_ai_autotagging.png',
+            previewHtml: `<img src="assets/illustrations/geo_wide_ai_autotagging.png" style="width: 100%; height: 100%; object-fit: cover; border-radius: 6px;">`,
+            html: `<div class="v4-illustration-container" style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; overflow: hidden; border-radius: 12px; pointer-events: auto;"><img src="assets/illustrations/geo_wide_ai_autotagging.png" alt="3D 와이드 AI 상품 속성 자동 태깅" style="width: 100%; height: 100%; object-fit: cover; border-radius: 12px; pointer-events: none; user-select: none;"></div>`
+        },
+        {
+            id: 'v4-ill-geo-wide-chatgpt-app',
+            name: '[와이드] ChatGPT 쇼핑앱 입점',
+            title: '3D 와이드 배너 - ChatGPT 전용 쇼핑 앱(Apps in ChatGPT) 큐레이션 및 자사몰 연결 (Wide)',
+            koName: '3d 와이드 배너 geo chatgpt 전용앱 입점 apps in chatgpt lf몰 벤치마크 큐레이션 wide',
+            group: '3d_admin',
+            groupTitle: '🏢 3D Admin 시스템',
+            category: 'Illustration',
+            width: '730px',
+            height: '200px',
+            thumb: 'assets/illustrations/geo_wide_chatgpt_store_app.png',
+            previewHtml: `<img src="assets/illustrations/geo_wide_chatgpt_store_app.png" style="width: 100%; height: 100%; object-fit: cover; border-radius: 6px;">`,
+            html: `<div class="v4-illustration-container" style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; overflow: hidden; border-radius: 12px; pointer-events: auto;"><img src="assets/illustrations/geo_wide_chatgpt_store_app.png" alt="3D 와이드 ChatGPT 전용 쇼핑 앱 입점" style="width: 100%; height: 100%; object-fit: cover; border-radius: 12px; pointer-events: none; user-select: none;"></div>`
         }
 ];

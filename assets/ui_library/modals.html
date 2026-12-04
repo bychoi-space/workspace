@@ -92,26 +92,39 @@
 </div>
 
 <!-- Add Screen Modal -->
-<div id="add-screen-modal" class="modal-overlay">
+<div id="add-screen-modal" class="modal-overlay" data-add-mode="template">
     <div class="modal-card modal-card-large">
         <div class="modal-header">
             <h3 class="modal-title">새 화면 추가</h3>
-            <p class="modal-subtitle">프로젝트에 새로운 화면을 추가합니다.</p>
+            <p class="modal-subtitle">빈 레이아웃 템플릿으로 시작하거나 표준 화면 라이브러리의 최신 화면을 불러옵니다.</p>
         </div>
         <div class="modal-body">
             <div class="form-row-2col">
                 <div class="form-group">
                     <label class="form-label">화면 명칭 (표시 제목)</label>
-                    <input type="text" id="new-screen-title" class="form-input" placeholder="예: 상품 상세 개편안">
+                    <input type="text" id="new-screen-title" class="form-input" placeholder="예: 장바구니 개편안">
                 </div>
                 <div class="form-group">
                     <label class="form-label">화면 파일명 (영문)</label>
-                    <input type="text" id="new-screen-name" class="form-input" placeholder="예: 01_Project_Summary">
+                    <input type="text" id="new-screen-name" class="form-input" placeholder="예: 01_Cart_Renewal">
                 </div>
             </div>
 
-            <div class="modal-section-title">에셋 템플릿 선택</div>
-            <div class="template-grid" id="template-list">
+            <div class="add-screen-mode-tabs" role="tablist" aria-label="화면 추가 방식 선택">
+                <button type="button" class="add-mode-tab-btn active" data-add-mode-tab="template" role="tab" aria-selected="true">
+                    <span class="material-icons-outlined">grid_view</span>
+                    <span>기본 레이아웃 템플릿</span>
+                </button>
+                <button type="button" class="add-mode-tab-btn" data-add-mode-tab="library" role="tab" aria-selected="false">
+                    <span class="material-icons-outlined">bookmarks</span>
+                    <span>표준 화면 라이브러리 (Live)</span>
+                    <span class="add-mode-count-badge" id="add-screen-lib-count">0</span>
+                </button>
+            </div>
+
+            <div id="add-screen-template-pane">
+                <div class="modal-section-title">에셋 템플릿 선택</div>
+                <div class="template-grid" id="template-list">
                 <div class="template-card" data-template="template_cover.html" data-default-name="00_Cover">
                     <div class="template-thumb">
                         <span class="material-icons-outlined template-thumb-icon">auto_stories</span>
@@ -251,11 +264,102 @@
                     <div class="template-name">빈 화면</div>
                     <div class="template-badge">Blank</div>
                 </div>
+                </div>
+            </div>
+
+            <div id="add-screen-library-pane" style="display: none;">
+                <div class="screen-lib-toolbar">
+                    <div class="screen-lib-cat-pills" role="group" aria-label="카테고리 필터">
+                        <button type="button" class="screen-lib-pill active" data-lib-cat-filter="all">전체</button>
+                        <button type="button" class="screen-lib-pill" data-lib-cat-filter="front">Front 화면</button>
+                        <button type="button" class="screen-lib-pill" data-lib-cat-filter="admin">Admin 화면</button>
+                        <button type="button" class="screen-lib-pill" data-lib-cat-filter="common">공통 / 기타</button>
+                    </div>
+                    <div class="screen-lib-toolbar-right">
+                        <div class="screen-lib-search-wrap">
+                            <span class="material-icons-outlined screen-lib-search-icon">search</span>
+                            <input type="text" id="screen-library-search" class="screen-lib-search-input" placeholder="장바구니, 주문서, 프로젝트 검색...">
+                        </div>
+                        <button type="button" id="btn-lib-register-current" class="btn-secondary screen-lib-reg-btn" title="현재 열려 있는 화면을 표준 라이브러리에 실시간 연결합니다">
+                            <span class="material-icons-outlined">bookmark_add</span>
+                            <span>현재 화면 연결</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="screen-lib-import-opts">
+                    <label class="screen-lib-opt-label">
+                        <input type="checkbox" id="lib-import-exclude-pins" checked>
+                        <span>화면 UI만 깔끔하게 불러오기 (기존 번호 핀 제외)</span>
+                    </label>
+                    <span id="lib-import-pin-hint" class="screen-lib-opt-hint">번호 핀 없이 깨끗한 화면 UI 레이아웃만 가져옵니다.</span>
+                </div>
+
+                <div id="screen-library-grid" class="screen-library-grid"></div>
             </div>
         </div>
         <div class="modal-footer">
             <button id="btn-add-screen-cancel" class="btn-secondary">취소</button>
             <button id="btn-add-screen-submit" class="btn-primary">화면 생성하기</button>
+        </div>
+    </div>
+</div>
+
+<!-- Screen Library Live Link Register / Edit Modal -->
+<div id="screen-library-register-modal" class="modal-overlay" data-selected-category="front">
+    <div class="modal-card modal-card-screen">
+        <div class="modal-header modal-header-between">
+            <div>
+                <h3 class="modal-title" id="lib-reg-modal-title">표준 화면 라이브러리에 연결</h3>
+                <p class="modal-subtitle">원본 화면을 수정·저장하면 라이브러리에서 항상 최신 화면이 자동으로 불려옵니다.</p>
+            </div>
+            <button type="button" class="modal-close-btn" id="btn-lib-reg-close" title="닫기">&times;</button>
+        </div>
+        <div class="modal-body">
+            <div class="lib-reg-source-box">
+                <span class="material-icons-outlined lib-reg-source-icon">link</span>
+                <div class="lib-reg-source-texts">
+                    <span class="lib-reg-source-caption">실시간 연결 원본 (Live Source)</span>
+                    <span class="lib-reg-source-val" id="lib-reg-source-info">-</span>
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="form-label">라이브러리 표시 명칭</label>
+                <input type="text" id="lib-reg-title" class="form-input" placeholder="예: 장바구니, 주문서, 어드민 상품목록">
+            </div>
+            <div class="form-group">
+                <label class="form-label">분류 카테고리</label>
+                <div class="lib-reg-cat-group" role="group" aria-label="분류 카테고리 선택">
+                    <button type="button" class="lib-reg-cat-btn active" data-lib-reg-cat="front">
+                        <span class="material-icons-outlined">devices</span>
+                        <span>Front 화면</span>
+                    </button>
+                    <button type="button" class="lib-reg-cat-btn" data-lib-reg-cat="admin">
+                        <span class="material-icons-outlined">admin_panel_settings</span>
+                        <span>Admin 화면</span>
+                    </button>
+                    <button type="button" class="lib-reg-cat-btn" data-lib-reg-cat="common">
+                        <span class="material-icons-outlined">dashboard_customize</span>
+                        <span>공통 / 기타</span>
+                    </button>
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="form-label">간단 메모 (선택)</label>
+                <input type="text" id="lib-reg-note" class="form-input" placeholder="예: 일반/예약배송 통합 PC+Mobile 표준 화면">
+            </div>
+        </div>
+        <div class="modal-footer modal-footer-between">
+            <div>
+                <button type="button" id="btn-lib-reg-unlink" class="btn-danger-outline" style="display: none;">
+                    <span class="material-icons-outlined">link_off</span>
+                    <span>연결 해제</span>
+                </button>
+            </div>
+            <div class="modal-footer-right">
+                <button type="button" id="btn-lib-reg-cancel" class="btn-secondary">취소</button>
+                <button type="button" id="btn-lib-reg-submit" class="btn-primary">라이브러리 연결 저장</button>
+            </div>
         </div>
     </div>
 </div>

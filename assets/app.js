@@ -90,21 +90,23 @@ const ghConfig = {
 window.ghConfig = ghConfig;
 
 async function fetchAllProjectsSummary() {
+    let lastSupabaseErr = null;
     if (window.WorkspaceSupabase && typeof window.WorkspaceSupabase.listDashboardProjects === 'function') {
         try {
             return await window.WorkspaceSupabase.listDashboardProjects();
         } catch (err) {
+            lastSupabaseErr = err;
             console.warn('[API] fetchAllProjectsSummary failed:', err);
         }
     }
-    if (window.location.protocol === 'file:' && window.PROJECT_METADATA_STORE) {
+    if (window.location.protocol === 'file:' && window.PROJECT_METADATA_STORE && Object.keys(window.PROJECT_METADATA_STORE).length > 0) {
         return Object.keys(window.PROJECT_METADATA_STORE).map(slug => {
             const meta = window.PROJECT_METADATA_STORE[slug] || {};
             const screensObj = meta.screens || meta.files || {};
             return { name: slug, screensCount: Object.keys(screensObj).length, meta };
         });
     }
-    throw new Error('Supabase 프로젝트 목록을 불러오지 못했습니다.');
+    throw new Error(lastSupabaseErr && lastSupabaseErr.message ? lastSupabaseErr.message : 'Supabase 프로젝트 목록을 불러오지 못했습니다.');
 }
 window.fetchAllProjectsSummary = fetchAllProjectsSummary;
 

@@ -83,6 +83,8 @@
     - **역할**: 부모 창의 전역 키보드 핫키(편집·발표 모드 공통 `PageUp`/`PageDown` 및 `[전체보기]` 모드 전용 `ArrowUp`/`ArrowDown` 이전·다음 스크린 전환, 최우선 순위 `Ctrl+S`, `F2` 모드 스왑, `Shift+G` 반응형 그리드 토글, `Escape` 모달 닫기) 가드 및 캔버스 단축키(`Arrow`, `Delete`, `Space`, `Ctrl+C/V/X/G`)의 활성 iframe 프록시 토스를 전담합니다 (`window.ParentShortcuts`).
   - **`vctrl_screen_manager.js` (Screen Manager - Parent Side)**:
     - **역할**: 화면 순서 변경(`screenOrder`), 화면 추가(`+`), 복제, 삭제, 활성 스크린 전환(`navigateScreenByOffset`, 첫/마지막 화면 경계 정지 및 중복 방지 토스트 피드백 포함), `_normalizeScreenDescString` 타입 가드(화면 수정·복제 시 핀 어노테이션 배열 `meta.description`이 `meta.screenDesc`에 `"[object Object]"` 문자열로 강제 형변환·오염되는 현상 원천 차단) 및 메타데이터 저장 동기화를 전담합니다.
+  - **`vctrl_screen_library.js` (Live Source Screen Library Engine - Parent Side)**:
+    - **역할**: 자주 재활용하는 Front/Admin/공통 표준 화면을 `(sourceProjectSlug, sourceFilename)` 실시간 포인터로 연결(`workspace.screen_library`)하여 원본 수정 시 별도 재등록 없이 항상 최신 상태를 추종하고, 새 화면 추가 모달(`#add-screen-modal` 내 `표준 화면 라이브러리 (Live)` 탭)에서 번호 핀 제외 클린 UI 복제 또는 전체 복제 방식으로 즉시 독립 스크린으로 불러오는(`Pull & Fork`) 라이프사이클을 전담합니다 (`window.ScreenLibraryManager`).
   - **`vctrl_revision_history.js` (Project Revision History Engine - Parent Side)**:
     - **역할**: 프로젝트 재개정 이력 전용 도메인 모듈. 재개정 이력 팝업 모달(`#history-modal`), 버전/일자/작성자/개발자/변경내용 인라인 추가/수정/삭제 렌더링(`window.renderHistoryPopup`) 및 메타데이터 동기화를 전담합니다.
   - **`vctrl_clipboard.js` (Clipboard & URL Manager - Parent Side)**:

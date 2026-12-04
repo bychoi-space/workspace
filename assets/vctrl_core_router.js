@@ -161,45 +161,6 @@
                 }
             }
         },
-        'BYCHOI_CREATE_GROUND_PIN': function (data) {
-            const state = window.state || {};
-            if (state.isReadOnly) return;
-            if (!state.activeFile) return;
-            if (!state.activeFile.meta.description) {
-                state.activeFile.meta.description = [];
-            }
-            const newIdx = state.activeFile.meta.description.length;
-            const posX = Math.round(data.x || 800);
-            const posY = Math.round(data.y || 450);
-
-            state.activeFile.meta.description.push({
-                type: "pin",
-                target: "canvas",
-                text: "Edit Text",
-                html: '<div class="v4-editable-cell" contenteditable="true" style="outline:none; color:var(--v4-text-color, #0f172a); font-size:12px; font-weight:400; font-family:inherit; padding:2px 4px; display:block; text-align:left; line-height:1.5;">Edit Text</div>',
-                x: posX,
-                y: posY,
-                pins: {
-                    canvas: { x: posX, y: posY, active: true }
-                },
-                standardized: true
-            });
-
-            if (typeof window.renderDescriptionList === 'function') {
-                window.renderDescriptionList();
-            }
-
-            const DOM = window.DOM || {};
-            if (DOM.iframe && DOM.iframe.contentWindow && window.MessageHub) {
-                window.MessageHub.send(DOM.iframe.contentWindow, 'BYCHOI_INSERT_GROUND_PIN', {
-                    index: newIdx,
-                    number: newIdx + 1,
-                    x: posX,
-                    y: posY
-                });
-            }
-            if (typeof window.markAsDirty === 'function') window.markAsDirty();
-        },
         'BYCHOI_DELETE_PIN': function (data) {
             if (window.state && window.state.isReadOnly) return;
             if (window.state && window.state.activeFile && window.state.activeFile.meta.description) {

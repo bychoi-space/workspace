@@ -59,7 +59,7 @@
     <link rel="icon" type="image/png" sizes="512x512" href="assets/icon-512.png?v=V402_TRANSPARENT_FAVICON">
 
     <link rel="stylesheet" href="assets/responsive_workspace.css?v=V505_PHASE1_UX">
-    <link rel="stylesheet" href="assets/viewer_theme.css?v=V516_MULTI_CHOICE_ATOMS">
+    <link rel="stylesheet" href="assets/viewer_theme.css?v=V517_SCREEN_LIBRARY">
     <!-- Shared Utilities SSOT & PDF Exporter Libraries (html2canvas & jsPDF) -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
@@ -387,9 +387,16 @@
                     </button>
                     <span class="panel-title-txt">PROJECT SCREENS</span>
                 </div>
-                <button class="btn-add-action" id="btn-add-screen" title="새 화면 추가">
-                    <span class="material-icons-outlined">add</span>
-                </button>
+                <div class="panel-header-right-group">
+                    <button class="btn-add-action btn-open-lib-action" id="btn-open-screen-library"
+                        onclick="if (typeof window.openAddScreenModal === 'function') window.openAddScreenModal('library');"
+                        title="표준 화면 라이브러리에서 최신 화면 불러오기">
+                        <span class="material-icons-outlined">bookmarks</span>
+                    </button>
+                    <button class="btn-add-action" id="btn-add-screen" title="새 화면 추가">
+                        <span class="material-icons-outlined">add</span>
+                    </button>
+                </div>
             </div>
             <div id="screens-list">
                 <div class="empty-text">Loading screens...</div>
@@ -1154,17 +1161,21 @@
         <div class="flyout-title" id="flyout-title">과제 커버</div>
         <div class="flyout-filename" id="flyout-filename">00_Cover_802.html</div>
         <div class="flyout-actions">
+            <button class="flyout-btn flyout-btn-lib" id="flyout-btn-lib" title="표준 화면 라이브러리에 연결">
+                <span class="material-icons-outlined" id="flyout-btn-lib-icon">bookmark_add</span>
+                <span id="flyout-btn-lib-txt">라이브러리</span>
+            </button>
             <button class="flyout-btn flyout-btn-edit" id="flyout-btn-edit" title="속성 편집">
                 <span class="material-icons-outlined">edit</span>
-                <span>속성 편집</span>
+                <span>편집</span>
             </button>
             <button class="flyout-btn flyout-btn-copy" id="flyout-btn-copy" title="화면 복사">
                 <span class="material-icons-outlined">content_copy</span>
-                <span>화면 복사</span>
+                <span>복사</span>
             </button>
             <button class="flyout-btn flyout-btn-delete" id="flyout-btn-delete" title="화면 삭제">
                 <span class="material-icons-outlined">delete</span>
-                <span>화면 삭제</span>
+                <span>삭제</span>
             </button>
         </div>
     </div>
@@ -1387,12 +1398,12 @@
     <script src="assets/vctrl_theme.js?v=V433_SHELL_CONTRAST"></script>
     <script src="assets/vctrl_typography.js?v=V432_VIEWER_DUAL_THEME"></script>
     <!-- Dynamic UI Library for Inspectors, Library Icons & Modals -->
-    <script src="assets/ui_library_fallback.js?v=V516_MULTI_CHOICE_ATOMS"></script>
+    <script src="assets/ui_library_fallback.js?v=V517_SCREEN_LIBRARY"></script>
     <script src="assets/vctrl_ui_library.js?v=V516_MULTI_CHOICE_ATOMS"></script>
     <script src="assets/templates.js?v=V432_VIEWER_DUAL_THEME"></script>
     <script src="assets/vctrl_clipboard.js?v=V508_STABILITY_GUARD"></script>
-    <script src="assets/vctrl_supabase.js?v=V510_WCAG_CONTRAST"></script>
-    <script src="assets/app.js?v=V506_PHASE2_UX"></script>
+    <script src="assets/vctrl_supabase.js?v=V517_SCREEN_LIBRARY"></script>
+    <script src="assets/app.js?v=V516_EMPTY_FALLBACK_GUARD"></script>
 
     <!-- Modularized Engine -->
     <script src="assets/vctrl_undo.js?v=V432_VIEWER_DUAL_THEME"></script>
@@ -1423,17 +1434,17 @@
     <script src="assets/vctrl_iframe_drag.js?v=V516_MULTI_CHOICE_ATOMS"></script>
     <script src="assets/vctrl_iframe_ports.js?v=V432_VIEWER_DUAL_THEME"></script>
     <script src="assets/vctrl_presentation_pen.js?v=V432_VIEWER_DUAL_THEME"></script>
-    <script src="assets/vctrl_core.js?v=V513_LEFT_SIDEBAR_COLLAPSED"></script>
+    <script src="assets/vctrl_core.js?v=V517_SCREEN_LIBRARY"></script>
     <script src="assets/vctrl_storage.js?v=V507_PHASE3_UX"></script>
     <script src="assets/vctrl_autosave.js?v=V500_SUPABASE"></script>
-    <script src="assets/vctrl_core_router.js?v=V508_STABILITY_GUARD"></script>
+    <script src="assets/vctrl_core_router.js?v=V517_SCREEN_LIBRARY"></script>
     <script src="assets/vctrl_parent_shortcuts.js?v=V508_STABILITY_GUARD"></script>
     <script src="assets/vctrl_smartguide.js?v=V432_VIEWER_DUAL_THEME"></script>
     <script src="assets/vctrl_responsive_smartguide_math.js?v=V432_VIEWER_DUAL_THEME"></script>
     <script src="assets/vctrl_responsive_smartguide.js?v=V432_VIEWER_DUAL_THEME"></script>
     <script src="assets/vctrl_responsive_multiselect.js?v=V441_INSPECTOR_PART_C"></script>
     <script src="assets/vctrl_iframe_scroll_pin.js?v=V432_VIEWER_DUAL_THEME"></script>
-    <script src="assets/vctrl_responsive_pins.js?v=V432_VIEWER_DUAL_THEME"></script>
+    <script src="assets/vctrl_responsive_pins.js?v=V517_SCREEN_LIBRARY"></script>
     <script src="assets/vctrl_grouping.js?v=V508_STABILITY_GUARD"></script>
     <script src="assets/vctrl_color_picker.js?v=V450_COMMON_SSOT"></script>
     <script src="assets/vctrl_component_atoms_data.js?v=V432_VIEWER_DUAL_THEME"></script>
@@ -1449,7 +1460,8 @@
     <script src="assets/vctrl_inspector_actionbar.js?v=V509_ACTIONBAR_LAYOUT"></script>
     <script src="assets/vctrl_inspector_sync.js?v=V516_MULTI_CHOICE_ATOMS"></script>
     <script src="assets/vctrl_inspector.js?v=V513_LEFT_SIDEBAR_COLLAPSED"></script>
-    <script src="assets/vctrl_screen_manager.js?v=V508_STABILITY_GUARD"></script>
+    <script src="assets/vctrl_screen_manager.js?v=V517_SCREEN_LIBRARY"></script>
+    <script src="assets/vctrl_screen_library.js?v=V517_SCREEN_LIBRARY"></script>
     <script src="assets/vctrl_revision_history.js?v=V506_PHASE2_UX"></script>
     <script src="assets/vctrl_annotation_pins.js?v=V506_PHASE2_UX"></script>
     <script src="assets/vctrl_canvas_viewport.js?v=V507_PHASE3_UX"></script>

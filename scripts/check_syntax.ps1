@@ -61,6 +61,7 @@ $files = @(
     "c:\Users\sisun\ai_work\assets\vctrl_design_system.js",
     "c:\Users\sisun\ai_work\assets\vctrl_color_picker.js",
     "c:\Users\sisun\ai_work\assets\vctrl_screen_manager.js",
+    "c:\Users\sisun\ai_work\assets\vctrl_screen_library.js",
     "c:\Users\sisun\ai_work\assets\vctrl_revision_history.js",
     "c:\Users\sisun\ai_work\assets\vctrl_connectors.js",
     "c:\Users\sisun\ai_work\assets\inspector\inspector_admin_settings.js",

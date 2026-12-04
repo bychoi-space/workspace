@@ -661,6 +661,41 @@
         return Boolean(res);
     }
 
+    // --- Live Source Screen Library Persistence Methods ---
+
+    async function listScreenLibrary() {
+        var res = await rpc('ws_list_screen_library', {}, false);
+        return Array.isArray(res) ? res : [];
+    }
+
+    async function upsertScreenLibraryItem(params) {
+        var p = params || {};
+        return await rpc('ws_upsert_screen_library_item', {
+            p_source_slug: String(p.sourceSlug || '').trim(),
+            p_source_filename: String(p.sourceFilename || '').trim(),
+            p_library_title: String(p.libraryTitle || '').trim(),
+            p_category: String(p.category || 'front').trim(),
+            p_note: String(p.note || '').trim()
+        }, true);
+    }
+
+    async function removeScreenLibraryItem(id) {
+        if (!id) return false;
+        var res = await rpc('ws_remove_screen_library_item', { p_id: id }, true);
+        return Boolean(res);
+    }
+
+    async function fetchLiveLibraryScreenBundle(sourceSlug, sourceFilename) {
+        var res = await rpc('ws_fetch_live_library_screen_bundle', {
+            p_source_slug: String(sourceSlug || '').trim(),
+            p_source_filename: String(sourceFilename || '').trim()
+        }, false);
+        if (!res || res.__not_found__) {
+            return { __not_found__: true };
+        }
+        return res;
+    }
+
     // --- Unified Auth Modal & Header UI Controller ---
 
     var SVG_USER_CHECK = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><polyline points="16 11 18 13 22 9"></polyline></svg>';
@@ -1152,6 +1187,10 @@
         saveProjectHistory: saveProjectHistory,
         getGlobalComponents: getGlobalComponents,
         saveGlobalComponents: saveGlobalComponents,
+        listScreenLibrary: listScreenLibrary,
+        upsertScreenLibraryItem: upsertScreenLibraryItem,
+        removeScreenLibraryItem: removeScreenLibraryItem,
+        fetchLiveLibraryScreenBundle: fetchLiveLibraryScreenBundle,
         openAuthModal: openAuthModal,
         closeAuthModal: closeAuthModal,
         syncAuthUI: syncAuthUI,

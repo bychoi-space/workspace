@@ -337,53 +337,6 @@ window.v4ResponsivePinsScript = `
         }
     };
 
-    window.spawnGroundPin = function(index, number, posX, posY) {
-        if (!isResponsiveScreen()) return;
-        var ctx = getResponsiveContext();
-        var ground = ctx.ground || document.body;
-
-        if (window.V4UndoManager) {
-            window.V4UndoManager.saveState();
-        }
-
-        var pin = createSinglePinElement('canvas', index, number, posX, posY);
-        var groundLayer = ensurePinLayer(ground);
-        if (groundLayer) groundLayer.appendChild(pin);
-        else ground.appendChild(pin);
-
-        if (typeof window.notifyParent === 'function') {
-            window.notifyParent({
-                type: 'BYCHOI_UPDATE_PIN_POS',
-                index: index,
-                frame: 'canvas',
-                x: parseFloat(pin.style.left) || 0,
-                y: parseFloat(pin.style.top) || 0,
-                standardized: true
-            });
-        }
-
-        document.querySelectorAll('.bychoi-component').forEach(function(c) {
-            c.classList.remove('selected');
-        });
-
-        pin.classList.add('selected');
-        window.activeEl = pin;
-        window.lastActiveFrame = 'canvas';
-
-        if (typeof window.notifyParent === 'function') {
-            window.notifyParent({
-                type: 'BYCHOI_COMP_SELECTED',
-                id: pin.id,
-                isTable: false,
-                isShape: false,
-                isPin: true,
-                isDescriptionPin: true,
-                pinIndex: index,
-                frame: 'canvas'
-            });
-        }
-    };
-
     function getPinIdx(pin) {
         if (!pin) return 999999;
         var idx = parseInt(pin.getAttribute('data-index'));
@@ -393,13 +346,19 @@ window.v4ResponsivePinsScript = `
         return isNaN(idx) ? 999999 : idx;
     }
 
-    window.reorderResponsivePins = function(deletedIndex) {
+    window.reorderResponsivePins = function(deletedIndex, passedPins) {
         if (!isResponsiveScreen()) return;
 
         try {
-            var descList = (window.parent && window.parent.state && window.parent.state.activeFile && window.parent.state.activeFile.meta && window.parent.state.activeFile.meta.description)
-                ? window.parent.state.activeFile.meta.description
-                : [];
+            var descList = null;
+            try {
+                if (window.parent && window.parent.state && window.parent.state.activeFile && window.parent.state.activeFile.meta && Array.isArray(window.parent.state.activeFile.meta.description)) {
+                    descList = window.parent.state.activeFile.meta.description;
+                }
+            } catch (errParent) {}
+            if (!descList) {
+                descList = Array.isArray(passedPins) ? passedPins : [];
+            }
 
             var maxIndex = descList.length;
 
@@ -426,105 +385,149 @@ window.v4ResponsivePinsScript = `
             var frame2Pins = Array.from(document.querySelectorAll(frame2Selector));
             var canvasPins = Array.from(document.querySelectorAll(canvasSelector));
 
-            frame1Pins.sort(function(a, b) { return getPinIdx(a) - getPinIdx(b); });
-            frame2Pins.sort(function(a, b) { return getPinIdx(a) - getPinIdx(b); });
-            canvasPins.sort(function(a, b) { return getPinIdx(a) - getPinIdx(b); });
+            // Group remaining frame & legacy canvas pins by logical index so mixed pin types never collide on 0..maxIndex-1
+            var pinGroupsMap = {};
+            var fallbackKeySeq = 1000000;
+            function resolveGroupKey(pin) {
+                var parsed = getPinIdx(pin);
+                if (parsed === 999999) {
+                    fallbackKeySeq += 1;
+                    return fallbackKeySeq;
+                }
+                return parsed;
+            }
+            function ensureGroup(idxKey) {
+                if (!pinGroupsMap[idxKey]) {
+                    pinGroupsMap[idxKey] = { oldIdx: idxKey, frame1: null, frame2: null, canvas: null };
+                }
+                return pinGroupsMap[idxKey];
+            }
 
-            // Step 2: Re-index remaining pins in sequence 0..maxIndex-1
-            frame1Pins.forEach(function(pin, i) {
-                if (i < maxIndex) {
-                    pin.id = 'v4-pin-' + ctx.frame1Type + '-' + i;
-                    pin.setAttribute('data-frame', ctx.frame1Type);
-                    pin.setAttribute('data-index', String(i));
-                    pin.setAttribute('data-pin-num', String(i + 1));
-                    var badge = pin.querySelector('.pin-number-badge');
-                    if (badge) badge.innerText = String(i + 1);
+            frame1Pins.forEach(function(pin) {
+                var grp = ensureGroup(resolveGroupKey(pin));
+                if (!grp.frame1) grp.frame1 = pin;
+                else pin.remove();
+            });
+            frame2Pins.forEach(function(pin) {
+                var grp = ensureGroup(resolveGroupKey(pin));
+                if (!grp.frame2) grp.frame2 = pin;
+                else pin.remove();
+            });
+            canvasPins.forEach(function(pin) {
+                var grp = ensureGroup(resolveGroupKey(pin));
+                if (!grp.canvas) grp.canvas = pin;
+                else pin.remove();
+            });
+
+            var sortedGroups = Object.keys(pinGroupsMap)
+                .map(function(k) { return pinGroupsMap[k]; })
+                .sort(function(a, b) { return a.oldIdx - b.oldIdx; });
+
+            // Step 2: Re-index remaining pin groups in unified sequence 0..maxIndex-1
+            sortedGroups.forEach(function(grp, i) {
+                if (i >= maxIndex) {
+                    if (grp.frame1) grp.frame1.remove();
+                    if (grp.frame2) grp.frame2.remove();
+                    if (grp.canvas) grp.canvas.remove();
+                    return;
+                }
+
+                var isCanvasOnly = !!(grp.canvas && !grp.frame1 && !grp.frame2);
+                if (isCanvasOnly) {
+                    var cPin = grp.canvas;
+                    cPin.id = 'v4-pin-canvas-' + i;
+                    cPin.setAttribute('data-frame', 'canvas');
+                    cPin.setAttribute('data-index', String(i));
+                    cPin.setAttribute('data-pin-num', String(i + 1));
+                    var cBadge = cPin.querySelector('.pin-number-badge');
+                    if (cBadge) cBadge.innerText = String(i + 1);
+
+                    if (descList[i]) {
+                        if (!descList[i].pins) descList[i].pins = {};
+                        descList[i].pins.canvas = {
+                            x: parseFloat(cPin.style.left) || 0,
+                            y: parseFloat(cPin.style.top) || 0,
+                            active: true
+                        };
+                        descList[i].target = 'canvas';
+                        descList[i].x = parseFloat(cPin.style.left) || 0;
+                        descList[i].y = parseFloat(cPin.style.top) || 0;
+                        descList[i].standardized = true;
+                        descList[i].type = 'pin';
+                    }
+                    return;
+                }
+
+                if (grp.canvas) {
+                    grp.canvas.remove();
+                }
+
+                if (grp.frame1) {
+                    var f1Pin = grp.frame1;
+                    f1Pin.id = 'v4-pin-' + ctx.frame1Type + '-' + i;
+                    f1Pin.setAttribute('data-frame', ctx.frame1Type);
+                    f1Pin.setAttribute('data-index', String(i));
+                    f1Pin.setAttribute('data-pin-num', String(i + 1));
+                    var badge1 = f1Pin.querySelector('.pin-number-badge');
+                    if (badge1) badge1.innerText = String(i + 1);
 
                     if (descList[i]) {
                         if (!descList[i].pins) descList[i].pins = {};
                         var f1Entry = {
-                            x: parseFloat(pin.style.left) || 0,
-                            y: parseFloat(pin.style.top) || 0,
+                            x: parseFloat(f1Pin.style.left) || 0,
+                            y: parseFloat(f1Pin.style.top) || 0,
                             active: true,
-                            scrollFixed: pin.getAttribute('data-scroll-fixed') || 'none'
+                            scrollFixed: f1Pin.getAttribute('data-scroll-fixed') || 'none'
                         };
-                        if (pin.hasAttribute('data-fixed-host')) {
-                            f1Entry.fixedHost = pin.getAttribute('data-fixed-host');
+                        if (f1Pin.hasAttribute('data-fixed-host')) {
+                            f1Entry.fixedHost = f1Pin.getAttribute('data-fixed-host');
                         }
                         descList[i].pins[ctx.frame1Type] = f1Entry;
                         if (ctx.isMobileCompare) {
                             descList[i].pins.pc = descList[i].pins.left;
                         }
-                        descList[i].x = parseFloat(pin.style.left) || 0;
-                        descList[i].y = parseFloat(pin.style.top) || 0;
+                        descList[i].target = 'frame';
+                        descList[i].x = parseFloat(f1Pin.style.left) || 0;
+                        descList[i].y = parseFloat(f1Pin.style.top) || 0;
                         descList[i].standardized = true;
                         descList[i].type = 'pin';
                     }
-                } else {
-                    pin.remove();
                 }
-            });
 
-            frame2Pins.forEach(function(pin, i) {
-                if (i < maxIndex) {
-                    pin.id = 'v4-pin-' + ctx.frame2Type + '-' + i;
-                    pin.setAttribute('data-frame', ctx.frame2Type);
-                    pin.setAttribute('data-index', String(i));
-                    pin.setAttribute('data-pin-num', String(i + 1));
-                    var badge = pin.querySelector('.pin-number-badge');
-                    if (badge) badge.innerText = String(i + 1);
+                if (grp.frame2) {
+                    var f2Pin = grp.frame2;
+                    f2Pin.id = 'v4-pin-' + ctx.frame2Type + '-' + i;
+                    f2Pin.setAttribute('data-frame', ctx.frame2Type);
+                    f2Pin.setAttribute('data-index', String(i));
+                    f2Pin.setAttribute('data-pin-num', String(i + 1));
+                    var badge2 = f2Pin.querySelector('.pin-number-badge');
+                    if (badge2) badge2.innerText = String(i + 1);
 
                     if (descList[i]) {
                         if (!descList[i].pins) descList[i].pins = {};
                         var f2Entry = {
-                            x: parseFloat(pin.style.left) || 0,
-                            y: parseFloat(pin.style.top) || 0,
+                            x: parseFloat(f2Pin.style.left) || 0,
+                            y: parseFloat(f2Pin.style.top) || 0,
                             active: true,
-                            scrollFixed: pin.getAttribute('data-scroll-fixed') || 'none'
+                            scrollFixed: f2Pin.getAttribute('data-scroll-fixed') || 'none'
                         };
-                        if (pin.hasAttribute('data-fixed-host')) {
-                            f2Entry.fixedHost = pin.getAttribute('data-fixed-host');
+                        if (f2Pin.hasAttribute('data-fixed-host')) {
+                            f2Entry.fixedHost = f2Pin.getAttribute('data-fixed-host');
                         }
                         descList[i].pins[ctx.frame2Type] = f2Entry;
                         if (ctx.isMobileCompare) {
                             descList[i].pins.mobile = descList[i].pins.right;
                         }
+                        descList[i].target = 'frame';
                     }
-                } else {
-                    pin.remove();
                 }
             });
 
-            canvasPins.forEach(function(pin, i) {
-                if (i < maxIndex) {
-                    pin.id = 'v4-pin-canvas-' + i;
-                    pin.setAttribute('data-frame', 'canvas');
-                    pin.setAttribute('data-index', String(i));
-                    pin.setAttribute('data-pin-num', String(i + 1));
-                    var badge = pin.querySelector('.pin-number-badge');
-                    if (badge) badge.innerText = String(i + 1);
-
-                    if (descList[i]) {
-                        if (!descList[i].pins) descList[i].pins = {};
-                        descList[i].pins.canvas = {
-                            x: parseFloat(pin.style.left) || 0,
-                            y: parseFloat(pin.style.top) || 0,
-                            active: true
-                        };
-                        descList[i].target = 'canvas';
-                        descList[i].x = parseFloat(pin.style.left) || 0;
-                        descList[i].y = parseFloat(pin.style.top) || 0;
-                        descList[i].standardized = true;
-                        descList[i].type = 'pin';
-                    }
-                } else {
-                    pin.remove();
+            try {
+                if (window.parent && typeof window.parent.renderDescriptionList === 'function') {
+                    window.parent.renderDescriptionList();
                 }
-            });
-
-            if (window.parent && typeof window.parent.renderDescriptionList === 'function') {
-                window.parent.renderDescriptionList();
-            }
+            } catch (errRender) {}
         } catch (e) {
             console.warn("[ResponsivePins] reorderResponsivePins error:", e);
         }
@@ -853,7 +856,7 @@ window.v4ResponsivePinsScript = `
 
     window.v4MessageHandlers['BYCHOI_REORDER_PINS'] = function(d) {
         if (isResponsiveScreen()) {
-            window.reorderResponsivePins(d ? d.deletedIndex : undefined);
+            window.reorderResponsivePins(d ? d.deletedIndex : undefined, d ? d.pins : undefined);
             return;
         }
         document.querySelectorAll('.pin-marker, .text-marker').forEach(function(el) { el.remove(); });
@@ -937,8 +940,6 @@ window.v4ResponsivePinsScript = `
 
         if (d.type === 'BYCHOI_INSERT_RESPONSIVE_PINS') {
             window.spawnResponsiveDualPins(d.index, d.number, d.pcPos || d.pos1, d.mobilePos || d.pos2);
-        } else if (d.type === 'BYCHOI_INSERT_GROUND_PIN') {
-            window.spawnGroundPin(d.index, d.number, d.x, d.y);
         } else if (d.type === 'BYCHOI_FOCUS_PIN') {
             window.focusResponsivePin(d.index, d.scroll !== false);
         } else if (d.type === 'BYCHOI_HIGHLIGHT_PIN') {
@@ -946,40 +947,15 @@ window.v4ResponsivePinsScript = `
         } else if (d.type === 'BYCHOI_IMPORT_RESPONSIVE_PINS') {
             window.importResponsivePins(d.pins);
         } else if (d.type === 'BYCHOI_REORDER_RESPONSIVE_PINS') {
-            window.reorderResponsivePins(d ? d.deletedIndex : undefined);
-        } else if (d.type === 'BYCHOI_REORDER_PINS') {
-            window.reorderAllPins(d ? d.deletedIndex : undefined);
-        }
-    });
-
-    document.addEventListener('dblclick', function(e) {
-        if (!isResponsiveScreen()) return;
-        var target = e.target;
-        if (!target) return;
-
-        if ((window.ResponsiveFrameUtils && window.ResponsiveFrameUtils.getContainer(target)) || target.closest('.mobile-content-inner, .pc-content-inner, .mobile-content-area, .pc-content-area, .bychoi-component, .v4-editable-cell, input, textarea, button')) {
-            return;
-        }
-
-        var page = document.querySelector('.mobile-compare-page, .page, #canvas-page');
-        if (page && (page.contains(target) || target === document.body || target === document.documentElement)) {
-            var groundX = Math.round(e.pageX);
-            var groundY = Math.round(e.pageY);
-            if (typeof window.notifyParent === 'function') {
-                window.notifyParent({
-                    type: 'BYCHOI_CREATE_GROUND_PIN',
-                    x: groundX,
-                    y: groundY
-                });
-            }
+            window.reorderResponsivePins(d ? d.deletedIndex : undefined, d ? d.pins : undefined);
         }
     });
 
     // Universal Pin Reorder Engine (Standard & Responsive SSOT)
-    window.reorderAllPins = function(deletedIndex) {
+    window.reorderAllPins = function(deletedIndex, passedPins) {
         if (typeof window.isResponsiveScreen === 'function' && window.isResponsiveScreen()) {
             if (typeof window.reorderResponsivePins === 'function') {
-                return window.reorderResponsivePins(deletedIndex);
+                return window.reorderResponsivePins(deletedIndex, passedPins);
             }
         }
         

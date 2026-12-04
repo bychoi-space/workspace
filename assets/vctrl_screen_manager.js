@@ -31,6 +31,9 @@ window.showScreenFlyout = function(item, screenData) {
     const resEl = document.getElementById('flyout-res');
     const titleEl = document.getElementById('flyout-title');
     const filenameEl = document.getElementById('flyout-filename');
+    const btnLib = document.getElementById('flyout-btn-lib');
+    const btnLibIcon = document.getElementById('flyout-btn-lib-icon');
+    const btnLibTxt = document.getElementById('flyout-btn-lib-txt');
     const btnEdit = document.getElementById('flyout-btn-edit');
     const btnCopy = document.getElementById('flyout-btn-copy');
     const btnDelete = document.getElementById('flyout-btn-delete');
@@ -51,6 +54,24 @@ window.showScreenFlyout = function(item, screenData) {
 
     if (titleEl) titleEl.innerText = screenData.title || screenData.name;
     if (filenameEl) filenameEl.innerText = screenData.name;
+
+    if (btnLib) {
+        const isLinked = Boolean(window.ScreenLibraryManager && typeof window.ScreenLibraryManager.isScreenLinked === 'function' && window.ScreenLibraryManager.isScreenLinked(state.currentProject, screenData.name));
+        btnLib.classList.toggle('is-linked', isLinked);
+        btnLib.title = isLinked ? '표준 화면 라이브러리 연결됨 (클릭하여 설정/해제)' : '표준 화면 라이브러리에 연결';
+        if (btnLibIcon) btnLibIcon.innerText = isLinked ? 'bookmark_added' : 'bookmark_add';
+        if (btnLibTxt) btnLibTxt.innerText = isLinked ? '연결됨' : '라이브러리';
+        btnLib.onclick = (e) => {
+            e.stopPropagation();
+            window.hideScreenFlyout(0);
+            if (window.ScreenLibraryManager && typeof window.ScreenLibraryManager.openRegisterModal === 'function') {
+                window.ScreenLibraryManager.openRegisterModal({
+                    projectSlug: state.currentProject,
+                    filename: screenData.name
+                });
+            }
+        };
+    }
 
     if (btnEdit) {
         btnEdit.onclick = (e) => {
@@ -156,6 +177,11 @@ window.renderScreenList = function(screens, activeName) {
         const paddedIndex = String(itemIndex).padStart(2, '0');
         item.title = `${itemIndex}. [${cat.code}] ${displayTitle} (${s.name})`;
 
+        const isLibLinked = Boolean(window.ScreenLibraryManager && typeof window.ScreenLibraryManager.isScreenLinked === 'function' && window.ScreenLibraryManager.isScreenLinked(state.currentProject, s.name));
+        const libBtnTitle = isLibLinked ? '표준 화면 라이브러리 연결됨 (설정/해제)' : '표준 화면 라이브러리에 연결';
+        const libBtnIcon = isLibLinked ? 'bookmark_added' : 'bookmark_add';
+        const libDotHtml = isLibLinked ? '<span class="screen-lib-linked-dot" title="표준 화면 라이브러리에 실시간 연결된 마스터 화면"></span>' : '';
+
         item.innerHTML = `
             <div style="display:flex; align-items:center; flex:1; overflow:hidden;">
                 <!-- Collapsed Mode Single Crisp Chip: e.g. [01], [02] -->
@@ -167,8 +193,10 @@ window.renderScreenList = function(screens, activeName) {
                 <!-- Expanded Mode: Normal Full Badge + Title -->
                 ${badgeHtml}
                 <span class="screen-name" title="${displayTitle} (${s.name})">${displayTitle}</span>
+                ${libDotHtml}
             </div>
             <div class="screen-actions" style="display:flex; gap:4px;">
+                <button class="screen-lib-btn ${isLibLinked ? 'is-linked' : ''}" title="${libBtnTitle}"><span class="material-icons-outlined" style="font-size:15px;">${libBtnIcon}</span></button>
                 <button class="screen-edit-btn" title="속성 편집"><span class="material-icons-outlined" style="font-size:16px;">edit</span></button>
                 <button class="screen-copy-btn" title="화면 복사"><span class="material-icons-outlined" style="font-size:16px;">content_copy</span></button>
                 <button class="screen-delete-btn" title="화면 삭제"><span class="material-icons-outlined" style="font-size:16px;">delete</span></button>
@@ -181,6 +209,15 @@ window.renderScreenList = function(screens, activeName) {
         }
 
         item.onclick = async (e) => {
+            if (e.target.closest('.screen-lib-btn')) {
+                if (window.ScreenLibraryManager && typeof window.ScreenLibraryManager.openRegisterModal === 'function') {
+                    window.ScreenLibraryManager.openRegisterModal({
+                        projectSlug: state.currentProject,
+                        filename: s.name
+                    });
+                }
+                return;
+            }
             if (e.target.closest('.screen-delete-btn')) {
                 if (typeof window.handleDeleteScreen === 'function') {
                     window.handleDeleteScreen(s.name, s.sha).catch(err => {

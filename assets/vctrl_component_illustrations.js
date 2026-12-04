@@ -992,5 +992,61 @@ window.V4_COMPONENT_LIBRARY.illustrations = [
             thumb: 'assets/illustrations/geo_wide_chatgpt_store_app.png',
             previewHtml: `<img src="assets/illustrations/geo_wide_chatgpt_store_app.png" style="width: 100%; height: 100%; object-fit: cover; border-radius: 6px;">`,
             html: `<div class="v4-illustration-container" style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; overflow: hidden; border-radius: 12px; pointer-events: auto;"><img src="assets/illustrations/geo_wide_chatgpt_store_app.png" alt="3D 와이드 ChatGPT 전용 쇼핑 앱 입점" style="width: 100%; height: 100%; object-fit: cover; border-radius: 12px; pointer-events: none; user-select: none;"></div>`
+        },
+        {
+            id: 'v4-ill-refund-wide-3days',
+            name: '[와이드] 반품 3영업일 환불',
+            title: '3D 와이드 배너 - 전자상거래법 제18조 반품 회수 후 3영업일 환급 및 카드취소 (Wide)',
+            koName: '3d 와이드 배너 반품 환불 3영업일 전자상거래법 제18조 카드취소 입고 물류 wide refund',
+            group: '3d_admin',
+            groupTitle: '🏢 3D Admin 시스템',
+            category: 'Illustration',
+            width: '460px',
+            height: '200px',
+            thumb: 'assets/illustrations/refund_law_wide_3days_return.png',
+            previewHtml: `<img src="assets/illustrations/refund_law_wide_3days_return.png" style="width: 100%; height: 100%; object-fit: cover; border-radius: 6px;">`,
+            html: `<div class="v4-illustration-container" style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; overflow: hidden; border-radius: 12px; pointer-events: auto;"><img src="assets/illustrations/refund_law_wide_3days_return.png" alt="3D 와이드 반품 회수 후 3영업일 환불 및 카드 취소" style="width: 100%; height: 100%; object-fit: cover; border-radius: 12px; pointer-events: none; user-select: none;"></div>`
+        },
+        {
+            id: 'v4-ill-refund-wide-interest',
+            name: '[와이드] 연 15% 지연배상금',
+            title: '3D 와이드 배너 - 시행령 제21조의3 환급 지연 연 15% 지연배상금 및 강행규정 (Wide)',
+            koName: '3d 와이드 배너 지연배상금 지연이자 연15% 전자상거래법 시행령 제21조의3 제35조 wide',
+            group: '3d_admin',
+            groupTitle: '🏢 3D Admin 시스템',
+            category: 'Illustration',
+            width: '460px',
+            height: '200px',
+            thumb: 'assets/illustrations/refund_law_wide_delay_interest.png',
+            previewHtml: `<img src="assets/illustrations/refund_law_wide_delay_interest.png" style="width: 100%; height: 100%; object-fit: cover; border-radius: 6px;">`,
+            html: `<div class="v4-illustration-container" style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; overflow: hidden; border-radius: 12px; pointer-events: auto;"><img src="assets/illustrations/refund_law_wide_delay_interest.png" alt="3D 와이드 환불 지연 연 15% 지연배상금 및 강행규정" style="width: 100%; height: 100%; object-fit: cover; border-radius: 12px; pointer-events: none; user-select: none;"></div>`
+        },
+        {
+            id: 'v4-ill-refund-wide-ftc',
+            name: '[와이드] 공정위 표준약관',
+            title: '3D 와이드 배너 - 공정거래위원회 인터넷사이버몰 표준약관 제10023호 (Wide)',
+            koName: '3d 와이드 배너 공정위 공정거래위원회 표준약관 제10023호 제15조 제16조 사이버몰 wide',
+            group: '3d_admin',
+            groupTitle: '🏢 3D Admin 시스템',
+            category: 'Illustration',
+            width: '460px',
+            height: '200px',
+            thumb: 'assets/illustrations/refund_law_wide_ftc_standard.png',
+            previewHtml: `<img src="assets/illustrations/refund_law_wide_ftc_standard.png" style="width: 100%; height: 100%; object-fit: cover; border-radius: 6px;">`,
+            html: `<div class="v4-illustration-container" style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; overflow: hidden; border-radius: 12px; pointer-events: auto;"><img src="assets/illustrations/refund_law_wide_ftc_standard.png" alt="3D 와이드 공정거래위원회 표준약관 제10023호" style="width: 100%; height: 100%; object-fit: cover; border-radius: 12px; pointer-events: none; user-select: none;"></div>`
+        },
+        {
+            id: 'v4-ill-refund-wide-pipeline',
+            name: '[와이드] 패션 반품·검수·환불',
+            title: '3D 와이드 배너 - 패션 이커머스 반품 입고 · 의류 검수 · PG 결제취소 파이프라인 (Wide)',
+            koName: '3d 와이드 배너 패션 쇼핑몰 반품 입고 의류 검수 pg 카드취소 환불 프로세스 wide',
+            group: '3d_admin',
+            groupTitle: '🏢 3D Admin 시스템',
+            category: 'Illustration',
+            width: '500px',
+            height: '230px',
+            thumb: 'assets/illustrations/refund_law_wide_fashion_pipeline.png',
+            previewHtml: `<img src="assets/illustrations/refund_law_wide_fashion_pipeline.png" style="width: 100%; height: 100%; object-fit: cover; border-radius: 6px;">`,
+            html: `<div class="v4-illustration-container" style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; overflow: hidden; border-radius: 12px; pointer-events: auto;"><img src="assets/illustrations/refund_law_wide_fashion_pipeline.png" alt="3D 와이드 패션 쇼핑몰 반품 검수 및 환불 파이프라인" style="width: 100%; height: 100%; object-fit: cover; border-radius: 12px; pointer-events: none; user-select: none;"></div>`
         }
 ];

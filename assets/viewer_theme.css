@@ -4424,3 +4424,656 @@ html[data-theme="light"] body.editor-page .v4-choice-batch-btn:hover {
     border-color: #8b5cf6 !important;
     color: #4c38b0 !important;
 }
+
+/* ==========================================================================
+   Live Source Screen Library (Front / Admin Master Screen System)
+   ========================================================================== */
+
+body.editor-page .panel-header-right-group {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+body.editor-page #sidebar-left.collapsed .panel-header-right-group {
+    flex-direction: column;
+    gap: 6px;
+    width: 100%;
+}
+
+body.editor-page .btn-open-lib-action span.material-icons-outlined {
+    font-size: 16px !important;
+}
+
+body.editor-page.is-readonly #btn-open-screen-library {
+    display: none !important;
+}
+
+body.editor-page .screen-lib-linked-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--ed-accent-solid, #6e56cf);
+    flex-shrink: 0;
+    margin-left: 5px;
+    box-shadow: 0 0 0 2px rgba(110, 86, 207, 0.22);
+}
+
+body.editor-page .screen-actions .screen-lib-btn.is-linked {
+    color: var(--ed-accent, #a78bfa) !important;
+}
+
+html[data-theme="light"] body.editor-page .screen-actions .screen-lib-btn.is-linked {
+    color: var(--ed-accent-solid, #5b46c6) !important;
+}
+
+body.editor-page .screen-actions .screen-lib-btn:hover {
+    background: var(--ed-accent-subtle) !important;
+    border-color: var(--ed-toggle-active-border) !important;
+    color: var(--ed-toggle-active-text) !important;
+}
+
+body.editor-page .screen-hover-flyout {
+    max-width: 390px !important;
+}
+
+body.editor-page .screen-hover-flyout .flyout-btn {
+    white-space: nowrap !important;
+    padding: 5px 8px !important;
+}
+
+body.editor-page .screen-hover-flyout .flyout-btn-lib {
+    background: var(--ed-surface-2) !important;
+    border: 1px solid var(--ed-border) !important;
+    color: var(--ed-text-2) !important;
+}
+
+body.editor-page .screen-hover-flyout .flyout-btn-lib.is-linked {
+    background: var(--ed-accent-subtle) !important;
+    border-color: var(--ed-toggle-active-border) !important;
+    color: var(--ed-toggle-active-text) !important;
+}
+
+body.editor-page .screen-hover-flyout .flyout-btn-lib:hover {
+    background: var(--ed-accent-solid) !important;
+    border-color: var(--ed-accent-solid) !important;
+    color: #ffffff !important;
+}
+
+/* Add-Screen Modal Segmented Source Mode Tabs */
+body.editor-page #add-screen-modal .add-screen-mode-tabs {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px;
+    margin: 4px 0 14px;
+    border-radius: 10px;
+    background: var(--ed-surface-1);
+    border: 1px solid var(--ed-border);
+}
+
+html[data-theme="light"] body.editor-page #add-screen-modal .add-screen-mode-tabs {
+    background: #f1f5f9;
+    border-color: #dce3ef;
+}
+
+body.editor-page #add-screen-modal .add-mode-tab-btn {
+    flex: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    height: 36px;
+    padding: 0 14px;
+    border-radius: 7px;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--ed-text-2);
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+body.editor-page #add-screen-modal .add-mode-tab-btn .material-icons-outlined {
+    font-size: 16px;
+}
+
+body.editor-page #add-screen-modal .add-mode-tab-btn:hover {
+    color: var(--ed-text-1);
+    background: rgba(255, 255, 255, 0.04);
+}
+
+html[data-theme="light"] body.editor-page #add-screen-modal .add-mode-tab-btn:hover {
+    background: rgba(255, 255, 255, 0.65);
+}
+
+body.editor-page #add-screen-modal .add-mode-tab-btn.active {
+    background: var(--ed-accent-subtle);
+    border-color: var(--ed-toggle-active-border);
+    color: var(--ed-toggle-active-text);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.18);
+}
+
+html[data-theme="light"] body.editor-page #add-screen-modal .add-mode-tab-btn.active {
+    background: #ffffff;
+    border-color: #cbd5e1;
+    color: var(--ed-accent-solid);
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.07);
+}
+
+body.editor-page #add-screen-modal .add-mode-count-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 20px;
+    height: 18px;
+    padding: 0 6px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    background: rgba(139, 120, 230, 0.22);
+    color: inherit;
+}
+
+html[data-theme="light"] body.editor-page #add-screen-modal .add-mode-count-badge {
+    background: #ede9fe;
+    color: #5b46c6;
+}
+
+/* Library Filter & Search Toolbar */
+body.editor-page #add-screen-modal .screen-lib-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+body.editor-page #add-screen-modal .screen-lib-cat-pills {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+body.editor-page #add-screen-modal .screen-lib-pill {
+    height: 30px;
+    padding: 0 12px;
+    border-radius: 999px;
+    border: 1px solid var(--ed-border);
+    background: var(--ed-surface-1);
+    color: var(--ed-text-2);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.14s ease;
+}
+
+body.editor-page #add-screen-modal .screen-lib-pill:hover {
+    border-color: var(--ed-accent);
+    color: var(--ed-text-1);
+}
+
+body.editor-page #add-screen-modal .screen-lib-pill.active {
+    background: var(--ed-accent-solid);
+    border-color: var(--ed-accent-solid);
+    color: #ffffff;
+}
+
+body.editor-page #add-screen-modal .screen-lib-toolbar-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: 1;
+    justify-content: flex-end;
+    min-width: 260px;
+}
+
+body.editor-page #add-screen-modal .screen-lib-search-wrap {
+    position: relative;
+    flex: 1;
+    max-width: 260px;
+}
+
+body.editor-page #add-screen-modal .screen-lib-search-icon {
+    position: absolute;
+    left: 9px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 16px;
+    color: var(--ed-text-3);
+    pointer-events: none;
+}
+
+body.editor-page #add-screen-modal .screen-lib-search-input {
+    width: 100%;
+    height: 32px;
+    padding: 0 10px 0 30px;
+    border-radius: 7px;
+    border: 1px solid var(--ed-border);
+    background: var(--ed-surface-1);
+    color: var(--ed-text-1);
+    font-size: 12px;
+    outline: none;
+}
+
+body.editor-page #add-screen-modal .screen-lib-search-input:focus {
+    border-color: var(--ed-accent-solid);
+}
+
+body.editor-page #add-screen-modal .screen-lib-reg-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    height: 32px;
+    padding: 0 11px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+body.editor-page #add-screen-modal .screen-lib-reg-btn .material-icons-outlined {
+    font-size: 15px;
+}
+
+/* Import Pin Exclusion Option Bar */
+body.editor-page #add-screen-modal .screen-lib-import-opts {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 8px 12px;
+    margin-bottom: 12px;
+    border-radius: 8px;
+    background: var(--ed-surface-1);
+    border: 1px solid var(--ed-border-subtle);
+}
+
+html[data-theme="light"] body.editor-page #add-screen-modal .screen-lib-import-opts {
+    background: #f8fafc;
+    border-color: #e2e8f0;
+}
+
+body.editor-page #add-screen-modal .screen-lib-opt-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ed-text-1);
+    cursor: pointer;
+}
+
+body.editor-page #add-screen-modal .screen-lib-opt-hint {
+    font-size: 11.5px;
+    color: var(--ed-text-3);
+}
+
+/* Library Cards Grid */
+body.editor-page #add-screen-modal .screen-library-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    padding: 2px 2px 6px;
+}
+
+@media (max-width: 860px) {
+    body.editor-page #add-screen-modal .screen-library-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 560px) {
+    body.editor-page #add-screen-modal .screen-library-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+body.editor-page #add-screen-modal .screen-lib-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 12px 13px;
+    border-radius: 10px;
+    background: var(--ed-surface-1);
+    border: 1px solid var(--ed-border);
+    color: var(--ed-text-1);
+    box-shadow: var(--ed-card-shadow);
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+}
+
+html[data-theme="light"] body.editor-page #add-screen-modal .screen-lib-card {
+    background: #ffffff;
+    border-color: #dde3ee;
+}
+
+body.editor-page #add-screen-modal .screen-lib-card:hover {
+    background: var(--ed-surface-2);
+    border-color: var(--ed-accent);
+    transform: translateY(-1px);
+}
+
+html[data-theme="light"] body.editor-page #add-screen-modal .screen-lib-card:hover {
+    background: #f8fafc;
+    border-color: #9b8ce8;
+}
+
+body.editor-page #add-screen-modal .screen-lib-card.selected {
+    background: var(--ed-accent-subtle);
+    border-color: var(--ed-accent-solid);
+    box-shadow: 0 0 0 1.5px var(--ed-accent-solid);
+}
+
+html[data-theme="light"] body.editor-page #add-screen-modal .screen-lib-card.selected {
+    background: #f5f3ff;
+    border-color: var(--ed-accent-solid);
+    box-shadow: 0 0 0 1.5px var(--ed-accent-solid), 0 4px 12px rgba(91, 70, 198, 0.1);
+}
+
+body.editor-page #add-screen-modal .screen-lib-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+}
+
+body.editor-page #add-screen-modal .screen-lib-badges {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    flex-wrap: wrap;
+}
+
+body.editor-page #add-screen-modal .screen-lib-cat-badge {
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 4px;
+    letter-spacing: 0.3px;
+}
+
+body.editor-page #add-screen-modal .screen-lib-cat-badge.lib-cat-front {
+    background: rgba(59, 130, 246, 0.18);
+    color: #93c5fd;
+    border: 1px solid rgba(59, 130, 246, 0.35);
+}
+
+html[data-theme="light"] body.editor-page #add-screen-modal .screen-lib-cat-badge.lib-cat-front {
+    background: #eff6ff;
+    color: #1d4ed8;
+    border-color: #bfdbfe;
+}
+
+body.editor-page #add-screen-modal .screen-lib-cat-badge.lib-cat-admin {
+    background: rgba(168, 85, 247, 0.18);
+    color: #d8b4fe;
+    border: 1px solid rgba(168, 85, 247, 0.35);
+}
+
+html[data-theme="light"] body.editor-page #add-screen-modal .screen-lib-cat-badge.lib-cat-admin {
+    background: #faf5ff;
+    color: #7e22ce;
+    border-color: #e9d5ff;
+}
+
+body.editor-page #add-screen-modal .screen-lib-cat-badge.lib-cat-common {
+    background: rgba(16, 185, 129, 0.16);
+    color: #6ee7b7;
+    border: 1px solid rgba(16, 185, 129, 0.32);
+}
+
+html[data-theme="light"] body.editor-page #add-screen-modal .screen-lib-cat-badge.lib-cat-common {
+    background: #ecfdf5;
+    color: #047857;
+    border-color: #a7f3d0;
+}
+
+body.editor-page #add-screen-modal .screen-lib-tpl-badge {
+    font-size: 10px;
+    font-weight: 600;
+    padding: 2px 6px;
+    border-radius: 4px;
+    background: rgba(148, 163, 184, 0.14);
+    color: var(--ed-text-2);
+    border: 1px solid var(--ed-border-subtle);
+}
+
+body.editor-page #add-screen-modal .screen-lib-missing-badge {
+    font-size: 10px;
+    font-weight: 600;
+    padding: 2px 6px;
+    border-radius: 4px;
+    background: rgba(239, 68, 68, 0.16);
+    color: #fca5a5;
+    border: 1px solid rgba(239, 68, 68, 0.35);
+}
+
+html[data-theme="light"] body.editor-page #add-screen-modal .screen-lib-missing-badge {
+    background: #fef2f2;
+    color: #dc2626;
+    border-color: #fecaca;
+}
+
+body.editor-page #add-screen-modal .screen-lib-card-actions {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    opacity: 0;
+    transition: opacity 0.14s ease;
+}
+
+body.editor-page #add-screen-modal .screen-lib-card:hover .screen-lib-card-actions,
+body.editor-page #add-screen-modal .screen-lib-card.selected .screen-lib-card-actions {
+    opacity: 1;
+}
+
+body.editor-page #add-screen-modal .screen-lib-action-btn {
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 5px;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--ed-text-3);
+    cursor: pointer;
+}
+
+body.editor-page #add-screen-modal .screen-lib-action-btn .material-icons-outlined {
+    font-size: 15px;
+}
+
+body.editor-page #add-screen-modal .screen-lib-action-btn:hover {
+    background: var(--ed-surface-3, rgba(255, 255, 255, 0.08));
+    color: var(--ed-text-1);
+}
+
+body.editor-page #add-screen-modal .screen-lib-action-btn.danger:hover {
+    background: rgba(239, 68, 68, 0.16);
+    color: #ef4444;
+}
+
+body.editor-page #add-screen-modal .screen-lib-title-row {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+body.editor-page #add-screen-modal .screen-lib-icon {
+    font-size: 18px;
+    color: var(--ed-accent);
+    flex-shrink: 0;
+}
+
+body.editor-page #add-screen-modal .screen-lib-title {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--ed-text-1);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+body.editor-page #add-screen-modal .screen-lib-note {
+    margin-top: 4px;
+    font-size: 11.5px;
+    color: var(--ed-text-2);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+body.editor-page #add-screen-modal .screen-lib-card-meta {
+    padding-top: 8px;
+    border-top: 1px solid var(--ed-border-subtle);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+body.editor-page #add-screen-modal .screen-lib-source-line {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11px;
+    color: var(--ed-text-2);
+    overflow: hidden;
+}
+
+body.editor-page #add-screen-modal .screen-lib-source-txt {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+body.editor-page #add-screen-modal .screen-lib-foot-line {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 10.5px;
+    color: var(--ed-text-3);
+}
+
+body.editor-page #add-screen-modal .screen-lib-empty {
+    grid-column: 1 / -1;
+    padding: 36px 20px;
+    text-align: center;
+    border-radius: 10px;
+    border: 1px dashed var(--ed-border);
+    color: var(--ed-text-2);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+body.editor-page #add-screen-modal .screen-lib-empty-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ed-text-1);
+}
+
+body.editor-page #add-screen-modal .screen-lib-empty-sub {
+    font-size: 11.5px;
+    color: var(--ed-text-3);
+}
+
+/* Screen Library Register / Edit Modal */
+body.editor-page #screen-library-register-modal .modal-header-between {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+body.editor-page #screen-library-register-modal .lib-reg-source-box {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    margin-bottom: 14px;
+    border-radius: 8px;
+    background: var(--ed-accent-subtle);
+    border: 1px solid var(--ed-toggle-active-border);
+}
+
+body.editor-page #screen-library-register-modal .lib-reg-source-icon {
+    font-size: 18px;
+    color: var(--ed-accent-solid);
+}
+
+body.editor-page #screen-library-register-modal .lib-reg-source-texts {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+
+body.editor-page #screen-library-register-modal .lib-reg-source-caption {
+    font-size: 10.5px;
+    font-weight: 700;
+    color: var(--ed-accent);
+}
+
+html[data-theme="light"] body.editor-page #screen-library-register-modal .lib-reg-source-caption {
+    color: var(--ed-accent-solid);
+}
+
+body.editor-page #screen-library-register-modal .lib-reg-source-val {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ed-text-1);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+body.editor-page #screen-library-register-modal .lib-reg-cat-group {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+}
+
+body.editor-page #screen-library-register-modal .lib-reg-cat-btn {
+    height: 36px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    border-radius: 8px;
+    border: 1px solid var(--ed-border);
+    background: var(--ed-surface-1);
+    color: var(--ed-text-2);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.14s ease;
+}
+
+body.editor-page #screen-library-register-modal .lib-reg-cat-btn .material-icons-outlined {
+    font-size: 16px;
+}
+
+body.editor-page #screen-library-register-modal .lib-reg-cat-btn:hover {
+    border-color: var(--ed-accent);
+    color: var(--ed-text-1);
+}
+
+body.editor-page #screen-library-register-modal .lib-reg-cat-btn.active {
+    background: var(--ed-accent-subtle);
+    border-color: var(--ed-accent-solid);
+    color: var(--ed-toggle-active-text);
+    box-shadow: 0 0 0 1px var(--ed-accent-solid);
+}
+
+html[data-theme="light"] body.editor-page #screen-library-register-modal .lib-reg-cat-btn.active {
+    background: #f5f3ff;
+    color: var(--ed-accent-solid);
+}

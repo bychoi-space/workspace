@@ -874,6 +874,11 @@ function _bindGlobalClickDelegates() {
         if (e.target && e.target.closest('#btn-add-screen-submit')) {
             e.preventDefault();
             const btnSubmit = e.target.closest('#btn-add-screen-submit');
+            const addModalEl = document.getElementById('add-screen-modal');
+            if (addModalEl && addModalEl.dataset.addMode === 'library' && window.ScreenLibraryManager && typeof window.ScreenLibraryManager.handleModalSubmit === 'function') {
+                await window.ScreenLibraryManager.handleModalSubmit(btnSubmit);
+                return;
+            }
 
             const selectedCard = document.querySelector('.template-card.selected');
             if (!selectedCard) {
@@ -1025,7 +1030,7 @@ function _generateCleanTemplateFilename(defaultBase) {
     return `${cleanBase}_${Date.now() % 1000}`;
 }
 
-function _openAddScreenModalClean() {
+function _openAddScreenModalClean(initialMode = 'template') {
     if (state.isReadOnly) return window.showAuthModal?.();
     const realModal = document.getElementById('add-screen-modal');
     if (!realModal) return;
@@ -1057,9 +1062,14 @@ function _openAddScreenModalClean() {
         c.classList.remove('active');
     });
 
+    if (window.ScreenLibraryManager && typeof window.ScreenLibraryManager.onAddModalOpened === 'function') {
+        window.ScreenLibraryManager.onAddModalOpened(realModal, initialMode === 'library' ? 'library' : 'template');
+    }
+
     realModal.classList.add('active');
     setTimeout(() => { if (inputTitle) inputTitle.focus(); }, 40);
 }
+window.openAddScreenModal = _openAddScreenModalClean;
 
 /**
  * Phase 2 Decomposition: Attaches core toolbar, sidebar, and view toggle events

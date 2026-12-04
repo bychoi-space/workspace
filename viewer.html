@@ -424,7 +424,7 @@
                     <div class="artboard-wrapper" id="artboard-wrapper">
                         <iframe id="main-iframe" class="artboard-iframe" allowtransparency="true"
                             style="width: 1600px; height: 900px; display: none;"
-                            sandbox="allow-scripts allow-same-origin allow-forms allow-modals" loading="lazy"></iframe>
+                            sandbox="allow-scripts allow-same-origin allow-forms allow-modals allow-popups allow-popups-to-escape-sandbox" loading="lazy"></iframe>
                         <div class="pins-layer" id="pins-layer"></div>
                         <svg id="guide-layer"
                             style="position:absolute; top:0; left:0; width:100%; height:100%; pointer-events:none; z-index:300000;"></svg>
@@ -729,6 +729,17 @@
                                             </button>
                                         </div>
                                         <div class="selection-inline-pair" id="selection-lock-action-row">
+                                            <button id="btn-link-object-action"
+                                                class="v4-inspector-btn btn-secondary v4-link-toggle-btn quick-icon-btn"
+                                                title="도형·버튼·이미지에 외부 URL 링크 연결">
+                                                <svg class="bychoi-icon" viewBox="0 0 24 24" fill="none"
+                                                    stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                                                    stroke-linejoin="round">
+                                                    <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+                                                    <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+                                                </svg>
+                                                <span id="txt-link-object-action" class="quick-btn-txt">링크</span>
+                                            </button>
                                             <button id="btn-lock-object-action"
                                                 class="v4-inspector-btn btn-secondary v4-lock-toggle-btn quick-icon-btn"
                                                 title="오브젝트 위치·크기·삭제 잠금 토글 (Ctrl + Shift + L)">
@@ -1425,9 +1436,10 @@
     <script src="assets/vctrl_iframe_dimmed_layer.js?v=V450_COMMON_SSOT"></script>
     <script src="assets/vctrl_iframe_layering.js?v=V432_VIEWER_DUAL_THEME"></script>
     <script src="assets/vctrl_iframe_inserter.js?v=V432_VIEWER_DUAL_THEME"></script>
-    <script src="assets/vctrl_iframe_adorner.js?v=V441_INSPECTOR_PART_C"></script>
+    <script src="assets/vctrl_iframe_adorner.js?v=V518_OBJECT_LINK"></script>
     <script src="assets/vctrl_iframe_image_crop.js?v=V432_VIEWER_DUAL_THEME"></script>
-    <script src="assets/vctrl_iframe_script.js?v=V516_MULTI_CHOICE_ATOMS"></script>
+    <script src="assets/vctrl_iframe_link.js?v=V518_OBJECT_LINK"></script>
+    <script src="assets/vctrl_iframe_script.js?v=V518_OBJECT_LINK"></script>
     <script src="assets/vctrl_iframe_grid.js?v=V512_GRID_HEADER_CENTER"></script>
     <script src="assets/vctrl_iframe_accordion.js?v=V432_VIEWER_DUAL_THEME"></script>
     <script src="assets/vctrl_iframe_tab.js?v=V432_VIEWER_DUAL_THEME"></script>
@@ -1457,9 +1469,10 @@
     <script src="assets/vctrl_system_modals.js?v=V500_SUPABASE"></script>
     <script src="assets/inspector/inspector_quill.js?v=V432_VIEWER_DUAL_THEME"></script>
     <script src="assets/inspector/inspector_scroll_pin.js?v=V507_PHASE3_UX"></script>
-    <script src="assets/vctrl_inspector_actionbar.js?v=V509_ACTIONBAR_LAYOUT"></script>
-    <script src="assets/vctrl_inspector_sync.js?v=V516_MULTI_CHOICE_ATOMS"></script>
-    <script src="assets/vctrl_inspector.js?v=V513_LEFT_SIDEBAR_COLLAPSED"></script>
+    <script src="assets/inspector/inspector_object_link.js?v=V518_OBJECT_LINK"></script>
+    <script src="assets/vctrl_inspector_actionbar.js?v=V518_OBJECT_LINK"></script>
+    <script src="assets/vctrl_inspector_sync.js?v=V518_OBJECT_LINK"></script>
+    <script src="assets/vctrl_inspector.js?v=V518_OBJECT_LINK"></script>
     <script src="assets/vctrl_screen_manager.js?v=V517_SCREEN_LIBRARY"></script>
     <script src="assets/vctrl_screen_library.js?v=V517_SCREEN_LIBRARY"></script>
     <script src="assets/vctrl_revision_history.js?v=V506_PHASE2_UX"></script>

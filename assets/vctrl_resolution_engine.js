@@ -733,10 +733,14 @@
                     var deltaX = t ? (t.clientX - touchState.tapStartX) : 0;
                     var deltaY = t ? (t.clientY - touchState.tapStartY) : 0;
 
-                    // Single tap detection (no pinch and no drag movement) to toggle Zen Mode
+                    // Single tap detection (no pinch and no drag movement) to open linked hotspot or toggle Zen Mode
                     // Swipe screen navigation is intentionally disabled so 1-finger panning around zoomed slides is 100% seamless
                     if (!touchState.wasPinching && !touchState.hasMoved && elapsed > 20 && elapsed < 400) {
-                        self.handleSingleTap();
+                        var tapPtX = t ? t.clientX : touchState.tapStartX;
+                        var tapPtY = t ? t.clientY : touchState.tapStartY;
+                        if (!self.tryOpenLinkAtClientPoint(tapPtX, tapPtY)) {
+                            self.handleSingleTap();
+                        }
                     }
 
                     touchState.isTracking = false;
@@ -762,7 +766,9 @@
                 }
                 if (self.currentTier === 'narrow') {
                     if (Date.now() - (touchState.tapStartTime || 0) > 350) {
-                        self.handleSingleTap();
+                        if (!self.tryOpenLinkAtClientPoint(e.clientX, e.clientY)) {
+                            self.handleSingleTap();
+                        }
                     }
                 }
             });
@@ -1480,6 +1486,55 @@
             this._rotationToastTimer = setTimeout(function () {
                 toast.classList.remove('show');
             }, 2600);
+        },
+
+        tryOpenLinkAtClientPoint: function (clientX, clientY) {
+            if (typeof clientX !== 'number' || typeof clientY !== 'number') return false;
+            var st = window.state;
+            if (!st || !Array.isArray(st.linkHotspots) || st.linkHotspots.length === 0) return false;
+            var DOM = window.DOM || {};
+            var iframe = DOM.iframe || document.getElementById('main-iframe');
+            if (!iframe) return false;
+            var rect = iframe.getBoundingClientRect();
+            if (!rect || rect.width <= 0 || rect.height <= 0) return false;
+            if (clientX < rect.left || clientX > rect.right || clientY < rect.top || clientY > rect.bottom) {
+                return false;
+            }
+            var logicalW = parseFloat(iframe.style.width) || iframe.offsetWidth || 1600;
+            var logicalH = parseFloat(iframe.style.height) || iframe.offsetHeight || 900;
+            var ix = ((clientX - rect.left) / rect.width) * logicalW;
+            var iy = ((clientY - rect.top) / rect.height) * logicalH;
+
+            var hit = null;
+            for (var i = 0; i < st.linkHotspots.length; i++) {
+                var h = st.linkHotspots[i];
+                if (!h || !h.url) continue;
+                if (ix >= h.x && ix <= (h.x + h.w) && iy >= h.y && iy <= (h.y + h.h)) {
+                    if (!hit || (h.z || 0) >= (hit.z || 0)) {
+                        hit = h;
+                    }
+                }
+            }
+            if (!hit || !hit.url) return false;
+            try {
+                var a = document.createElement('a');
+                a.href = hit.url;
+                a.target = '_blank';
+                a.rel = 'noopener noreferrer';
+                a.style.display = 'none';
+                document.body.appendChild(a);
+                a.click();
+                setTimeout(function () {
+                    if (a && a.parentNode) a.parentNode.removeChild(a);
+                }, 120);
+                return true;
+            } catch (_) {
+                try {
+                    window.open(hit.url, '_blank', 'noopener,noreferrer');
+                    return true;
+                } catch (_2) { }
+            }
+            return false;
         },
 
         handleSingleTap: function () {

@@ -95,6 +95,15 @@ window.v4SelectionAdornerScript = `
                     lockBadge.innerHTML = '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>';
                     box.appendChild(lockBadge);
                 }
+                var compLinkUrl = comp.getAttribute('data-link-url') || '';
+                if (compLinkUrl && compLinkUrl.trim() !== '') {
+                    var linkBadge = document.createElement('div');
+                    linkBadge.className = 'v4-link-adorner-badge';
+                    var rightOffset = isLocked ? '14px' : '-10px';
+                    linkBadge.style.cssText = 'position:absolute; top:' + (t < 16 ? '4px' : '-10px') + '; right:' + rightOffset + '; width:20px; height:20px; border-radius:999px; background:#2563eb; color:#ffffff; display:flex; align-items:center; justify-content:center; box-shadow:0 2px 6px rgba(37,99,235,0.35); pointer-events:none;';
+                    linkBadge.innerHTML = '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>';
+                    box.appendChild(linkBadge);
+                }
                 layer.appendChild(box);
             });
         },

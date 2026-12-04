@@ -71,7 +71,7 @@
     - **역할**: Supabase Auth 아이디/비밀번호 로그인(`bychoi` -> `bychoi@workspace.local` 매핑), 세션 토큰 자동 갱신, `workspace` RPC/REST 호출, 인라인 래스터 Base64 이미지 SHA-256 중복 제거 후 `workspace-assets` 버킷 자동 업로드(`processHtmlAssetsBeforeSave`), 대시보드·뷰어 통합 인증 모달 UI 제어를 전담합니다 (`window.WorkspaceSupabase`).
   - **`vctrl_core.js` (Core Orchestrator - Parent Side)**:
     - **역할**: 시스템의 '심장'. 전역 상태(`state`) 관리, 스크린 로딩 파이프라인, 내비게이션 보호 및 중앙 생명주기 조율을 전담합니다.
-    - **인라인 엔진 파이프라인 (`ENGINE_SCRIPT_REGISTRY`)**: 스크린 로드 시점에 분리된 34개 iframe 하위 스크립트 모듈들을 `ENGINE_SCRIPT_REGISTRY` 메타데이터 배열 파이프라인을 통해 결합/컴파일하고 iframe `srcdoc`에 안전하게 주입합니다.
+    - **인라인 엔진 파이프라인 (`ENGINE_SCRIPT_REGISTRY`)**: 스크린 로드 시점에 분리된 35개 iframe 하위 스크립트 모듈들을 `ENGINE_SCRIPT_REGISTRY` 메타데이터 배열 파이프라인을 통해 결합/컴파일하고 iframe `srcdoc`에 안전하게 주입합니다.
   - **`vctrl_storage.js` (Storage Engine - Parent Side)**:
     - **역할**: 스크린 직렬화(`getIframeHTML`, 백그라운드 무음 직렬화 `silent: true` 지원), `ScreenSanitizer.cleanDOM` 정제, 버전/리비전 자동 증가, 단일 비행(Single-Flight) 락 기반 무음 클라우드 저장(`performSilentSave`), 변경분(Zero-Diff) 중복 저장 스킵 및 저장 오버레이 UI 생명주기를 전담합니다 (`window.StorageEngine`).
   - **`vctrl_autosave.js` (2-Tier Hybrid Auto-Save Engine - Parent Side)**:
@@ -130,6 +130,7 @@
     - **`inspector_atoms.js` / `inspector_atoms_inputs.js` / `inspector_atoms_advanced.js` (`window.InspectorAtoms`)**: 위젯형 컨트롤(스테퍼, 셀렉트박스, 파일업로드, 알림, 버튼, 토글 및 공통 헬퍼 `window.InspectorAtomsShared`), 폼 입력형 아톰(체크박스/라디오, 텍스트박스/텍스트에어리어, 서치바, 데이트피커), 고급 인터랙티브 아톰(마우스 커서, 웹 에디터)의 인스펙터 속성 동기화 및 이벤트를 3개 도메인 모듈로 분리 전담하는 SSOT입니다.
     - **`inspector_popup.js` (`window.InspectorPopup`)**: 팝업 윈도우 컴포넌트(`v4-atom-popup`)의 크기, 테두리, 배경색, 타이틀, 버튼 텍스트/스타일 등 인스펙터 속성 동기화 및 캔버스 양방향 이벤트 제어 전담 SSOT 모듈.
     - **`inspector_scroll_pin.js` (`window.InspectorScrollPin`)**: 반응형 화면 및 캔버스 요소의 스크롤 핀(상단/하단/커스텀/스티키 상·하), 상단 스티키 하단 정지선(`STOP Y` / `data-scroll-sticky-max-y` 및 `[현위치]` 캡처 `BYCHOI_CAPTURE_STICKY_LIMIT`), 뷰포트 고정 모드 및 이펙트(`data-scroll-effect`) 인스펙터 바인딩과 UI 동기화 전담 SSOT 모듈 (Gateway 7 무결성: `iframe.contentDocument` 직접 접근 없이 `MessageHub` 상태 기반으로 구동).
+    - **`inspector_object_link.js` (`window.InspectorObjectLink`) & `vctrl_iframe_link.js` (`window.v4IframeLinkScript`)**: 도형·버튼·이미지(일러스트)·아이콘·그룹의 외부 URL 링크(`data-link-url`) 연결·수정·해제(`BYCHOI_UPDATE_OBJECT_LINK`, `V4UndoManager` 연동), 선택 아도너 링크 뱃지(`.v4-link-adorner-badge`), 편집 모드 `Ctrl + Click`(`Cmd + Click`) 새 탭 열기, 뷰어(열람 전용)·발표 모드(`F`) 단일 클릭 새 탭 이동(`_blank`, `noopener,noreferrer`) 및 모바일 터치 핫스팟 동기화(`BYCHOI_SYNC_LINK_HOTSPOTS` -> `vctrl_resolution_engine.js`)를 전담합니다.
     - **`vctrl_inspector_actionbar.js` (`window.InspectorActionBar`)**: 다중 선택 액션 바(`#selection-actions-bar`), 그룹/그룹해제, 레이어 순서(앞/뒤), 정렬 및 균등 분배, 서식 복사/붙여넣기, 오브젝트 위치 잠금/해제 토글(`#btn-lock-object-action`, `Ctrl + Shift + L`), 그룹 위치·치수(`#prop-left-group`/`#prop-top-group`, `#group-dim-width`/`#group-dim-height`) 실시간 동기화 및 인스펙터 바디 재배치(`relocate`), 숨김(`hide`) 전담 SSOT 모듈.
     - **`vctrl_inspector_sync.js` (`window.InspectorPropertySync`)**: 컴포넌트 속성 동기화 디스패처 및 15개 컴포넌트 타입(Shape/Pin, Table, Line, Illustration, Icon, Atom, Popup, Accordion, Grid, Admin-Settings, Tab 등) 전용 프로퍼티 바인딩/추출 서브 동기화 전담 SSOT 모듈.
     - **`inspector_text_formatter.js` (`window.InspectorTextFormatter`)**: Quill 에디터와 캔버스 텍스트 셀 간 연속 공백 보존(`preserveConsecutiveSpaces`, 선행/다중 공백 NBSP 변환) 및 폰트 사이즈 인라인 정규화(`normalizeHtmlForQuill`)를 전담합니다.

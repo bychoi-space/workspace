@@ -2700,3 +2700,37 @@
         </div>
     </div>
 </div>
+
+<!-- object-link-inspector-section -->
+<div class="v4-card-section mt-12" id="object-link-inspector-section" style="display: none;">
+    <div class="v4-link-card-header">
+        <div class="v4-link-card-title-wrap">
+            <svg class="v4-svg-icon-13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+                <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+            </svg>
+            <span class="v4-link-card-title">외부 URL 링크 (Link)</span>
+            <span id="badge-object-link-status" class="v4-link-status-badge">NONE</span>
+        </div>
+        <div class="v4-link-card-actions">
+            <button type="button" id="btn-object-link-open" class="v4-inspector-btn v4-btn-xs v4-link-open-btn"
+                title="연결된 URL을 새 탭에서 열기" disabled>
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                    <polyline points="15 3 21 3 21 9"></polyline>
+                    <line x1="10" y1="14" x2="21" y2="3"></line>
+                </svg>
+                <span>열기</span>
+            </button>
+            <button type="button" id="btn-object-link-clear" class="v4-inspector-btn v4-btn-xs danger v4-link-clear-btn"
+                title="링크 해제" style="display: none;">해제</button>
+        </div>
+    </div>
+    <div class="prop-group mt-6 mb-4">
+        <input type="url" id="prop-object-link-url" class="v4-prop-input-base pad-6-10 v4-link-url-input"
+            placeholder="https:// 이동할 외부 URL 입력" autocomplete="off" spellcheck="false">
+    </div>
+    <p class="v4-link-helper-note">뷰어·발표 모드: 클릭 시 새 탭 이동 · 편집 모드: Ctrl+클릭</p>
+</div>

@@ -245,7 +245,11 @@ window.v4Script = `
             }
         }
 
-        if (window.isIframeReadOnly && window.isIframeReadOnly()) {
+        const isPresentOrRO = (window.isIframePresentationOrReadOnly && window.isIframePresentationOrReadOnly()) ||
+            (window.isIframeReadOnly && window.isIframeReadOnly()) ||
+            !!window.__v4_is_fullscreen_mode__;
+
+        if (isPresentOrRO) {
             if (c && c.classList.contains('pin-marker')) {
                 var roPinIdx = parseInt(c.getAttribute('data-index'), 10);
                 if (isNaN(roPinIdx) && c.id) {
@@ -256,6 +260,8 @@ window.v4Script = `
                     c.classList.add('selected');
                     notifyParent({ type: 'BYCHOI_COMP_SELECTED', isDescriptionPin: true, pinIndex: roPinIdx });
                 }
+            } else if (e.target && (e.target.isContentEditable || (e.target.closest && e.target.closest('[contenteditable="true"]')))) {
+                e.preventDefault();
             }
             return;
         }
@@ -464,7 +470,7 @@ window.v4Script = `
             document.activeElement.contains(e.target);
         const isFormInput = e.target.tagName === 'INPUT';
 
-        if (c && !isCurrentlyEditingCell && !isFormInput) { 
+        if (c && !isCurrentlyEditingCell && !isFormInput && !window.__v4_suppress_drag_for_ctrl_link__) { 
             if (window.V4DragResizeEngine) {
                 window.V4DragResizeEngine.handleMouseDown(e, null, null, d, c);
             }
@@ -1635,6 +1641,9 @@ window.v4Script = `
         },
         'BYCHOI_SYNC_READONLY_STATE': function(d) {
             window.__v4_is_readonly__ = !!(d && d.isReadOnly);
+            if (typeof window.syncIframePresentationModeAttr === 'function') {
+                window.syncIframePresentationModeAttr();
+            }
         }
     };
 

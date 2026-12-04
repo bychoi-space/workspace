@@ -96,6 +96,15 @@
                     : '<rect x="4" y="11" width="16" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 7.8-1.2"></path>';
             }
 
+            if (window.InspectorObjectLink && typeof window.InspectorObjectLink.updateQuickActionLinkBtn === 'function') {
+                const canLink = window.InspectorObjectLink.doesSelectionSupportLink(compStyles, window.state ? window.state.editingType : null);
+                const hasLink = !!(compStyles && compStyles.linkUrl && String(compStyles.linkUrl).trim() !== '');
+                window.InspectorObjectLink.updateQuickActionLinkBtn(hasLink, hasSelection && canLink);
+                if (!compStyles && hasSelection && canLink) {
+                    window.InspectorObjectLink.sync(null, 'multi', false);
+                }
+            }
+
             if (groupDimBar) {
                 if (isSingleGroup) {
                     groupDimBar.style.setProperty('display', 'flex', 'important');

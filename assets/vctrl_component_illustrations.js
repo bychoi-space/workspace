@@ -1048,5 +1048,47 @@ window.V4_COMPONENT_LIBRARY.illustrations = [
             thumb: 'assets/illustrations/refund_law_wide_fashion_pipeline.png',
             previewHtml: `<img src="assets/illustrations/refund_law_wide_fashion_pipeline.png" style="width: 100%; height: 100%; object-fit: cover; border-radius: 6px;">`,
             html: `<div class="v4-illustration-container" style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; overflow: hidden; border-radius: 12px; pointer-events: auto;"><img src="assets/illustrations/refund_law_wide_fashion_pipeline.png" alt="3D 와이드 패션 쇼핑몰 반품 검수 및 환불 파이프라인" style="width: 100%; height: 100%; object-fit: cover; border-radius: 12px; pointer-events: none; user-select: none;"></div>`
+        },
+        {
+            id: 'v4-ill-capture-law-ec-art18',
+            name: '[실제캡처] 전자상거래법 제18조',
+            title: '국가법령정보센터 실제 원문 캡처 - 전자상거래법 제18조(청약철회등의 효과 · 3영업일 환급)',
+            koName: '실제 캡처 국가법령정보센터 전자상거래법 제18조 청약철회 환불 3영업일 카드취소 원문 law',
+            group: '3d_admin',
+            groupTitle: '🏢 3D Admin 시스템',
+            category: 'Illustration',
+            width: '460px',
+            height: '260px',
+            thumb: 'assets/illustrations/capture_law_ec_art18.png',
+            previewHtml: `<img src="assets/illustrations/capture_law_ec_art18.png" style="width: 100%; height: 100%; object-fit: contain; background: #ffffff; border-radius: 6px;">`,
+            html: `<div class="v4-illustration-container" style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; overflow: hidden; border-radius: 8px; background: #ffffff; border: 1.6px solid #cbd5e1; box-sizing: border-box; pointer-events: auto;"><img src="assets/illustrations/capture_law_ec_art18.png" alt="국가법령정보센터 전자상거래법 제18조 실제 원문 캡처" style="width: 100%; height: 100%; object-fit: contain; pointer-events: none; user-select: none;"></div>`
+        },
+        {
+            id: 'v4-ill-capture-law-ec-decree-21-3',
+            name: '[실제캡처] 시행령 제21조의3',
+            title: '국가법령정보센터 실제 원문 캡처 - 전자상거래법 시행령 제21조의3(지연배상금 연 15%)',
+            koName: '실제 캡처 국가법령정보센터 전자상거래법 시행령 제21조의3 지연배상금 연15% 제22조 원문 law',
+            group: '3d_admin',
+            groupTitle: '🏢 3D Admin 시스템',
+            category: 'Illustration',
+            width: '460px',
+            height: '260px',
+            thumb: 'assets/illustrations/capture_law_ec_decree_art21_3.png',
+            previewHtml: `<img src="assets/illustrations/capture_law_ec_decree_art21_3.png" style="width: 100%; height: 100%; object-fit: contain; background: #ffffff; border-radius: 6px;">`,
+            html: `<div class="v4-illustration-container" style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; overflow: hidden; border-radius: 8px; background: #ffffff; border: 1.6px solid #cbd5e1; box-sizing: border-box; pointer-events: auto;"><img src="assets/illustrations/capture_law_ec_decree_art21_3.png" alt="국가법령정보센터 전자상거래법 시행령 제21조의3 실제 원문 캡처" style="width: 100%; height: 100%; object-fit: contain; pointer-events: none; user-select: none;"></div>`
+        },
+        {
+            id: 'v4-ill-capture-ftc-standard-10023',
+            name: '[실제캡처] 공정위 표준약관 10023호',
+            title: '공정거래위원회 실제 원문 캡처 - 전자상거래 표준약관 제10023호',
+            koName: '실제 캡처 공정거래위원회 공정위 전자상거래 표준약관 제10023호 제15조 제16조 원문 ftc',
+            group: '3d_admin',
+            groupTitle: '🏢 3D Admin 시스템',
+            category: 'Illustration',
+            width: '460px',
+            height: '260px',
+            thumb: 'assets/illustrations/capture_ftc_standard_10023.png',
+            previewHtml: `<img src="assets/illustrations/capture_ftc_standard_10023.png" style="width: 100%; height: 100%; object-fit: contain; background: #ffffff; border-radius: 6px;">`,
+            html: `<div class="v4-illustration-container" style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; overflow: hidden; border-radius: 8px; background: #ffffff; border: 1.6px solid #cbd5e1; box-sizing: border-box; pointer-events: auto;"><img src="assets/illustrations/capture_ftc_standard_10023.png" alt="공정거래위원회 전자상거래 표준약관 제10023호 실제 캡처" style="width: 100%; height: 100%; object-fit: contain; pointer-events: none; user-select: none;"></div>`
         }
 ];

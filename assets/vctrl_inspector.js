@@ -38,6 +38,7 @@ window.rebindInspectorDOM = function () {
     DOM.tabPropSection = get('tab-inspector-section');
     DOM.cursorPropSection = get('cursor-inspector-section');
     DOM.webeditorPropSection = get('webeditor-inspector-section');
+    DOM.objectLinkPropSection = get('object-link-inspector-section');
 
     DOM.textColorPicker = get('text-color-picker');
     DOM.selectionBar = get('selection-actions-bar');
@@ -87,7 +88,8 @@ window.restorePropertiesSections = function (force) {
         DOM.fileuploadPropSection, DOM.alertPropSection, (DOM.popupPropSection || document.getElementById('popup-inspector-section')), DOM.buttonPropSection,
         DOM.datePickerPropSection, DOM.togglePropSection, DOM.accordionPropSection, DOM.gridPropSection,
         DOM.adminSettingsPropSection, DOM.tabPropSection, DOM.cursorPropSection,
-        ((DOM.webeditorPropSection instanceof Node) ? DOM.webeditorPropSection : document.getElementById('webeditor-inspector-section'))
+        ((DOM.webeditorPropSection instanceof Node) ? DOM.webeditorPropSection : document.getElementById('webeditor-inspector-section')),
+        ((DOM.objectLinkPropSection instanceof Node) ? DOM.objectLinkPropSection : document.getElementById('object-link-inspector-section'))
     ];
 
     sections.forEach(sec => {
@@ -627,6 +629,8 @@ function _hideAllPropertySections(isTypingInAdminProps) {
     if (DOM.cursorPropSection) DOM.cursorPropSection.style.display = 'none';
     const webeditorSecHide = (DOM.webeditorPropSection instanceof Node) ? DOM.webeditorPropSection : document.getElementById('webeditor-inspector-section');
     if (webeditorSecHide) webeditorSecHide.style.display = 'none';
+    const objectLinkSecHide = (DOM.objectLinkPropSection instanceof Node) ? DOM.objectLinkPropSection : document.getElementById('object-link-inspector-section');
+    if (objectLinkSecHide) objectLinkSecHide.style.display = 'none';
     if (DOM.adminSettingsPropSection && !isTypingInAdminProps) DOM.adminSettingsPropSection.style.display = 'none';
 }
 
@@ -792,10 +796,12 @@ function _relocatePropertyPanels(isDocked) {
             }
         }
         const sections = [
-            DOM.shapePropSection, DOM.textPropSection, DOM.tablePropSection,
-            DOM.linePropSection, DOM.illustrationPropSection, DOM.iconPropSection, DOM.checkboxRadioPropSection,
+            DOM.shapePropSection, DOM.buttonPropSection, DOM.illustrationPropSection, DOM.iconPropSection,
+            DOM.objectLinkPropSection || document.getElementById('object-link-inspector-section'),
+            DOM.textPropSection, DOM.tablePropSection,
+            DOM.linePropSection, DOM.checkboxRadioPropSection,
             DOM.textboxTextareaPropSection, DOM.searchbarPropSection, DOM.stepperPropSection, DOM.selectboxPropSection,
-            DOM.fileuploadPropSection, DOM.alertPropSection, (DOM.popupPropSection || document.getElementById('popup-inspector-section')), DOM.buttonPropSection,
+            DOM.fileuploadPropSection, DOM.alertPropSection, (DOM.popupPropSection || document.getElementById('popup-inspector-section')),
             DOM.datePickerPropSection, DOM.togglePropSection, DOM.accordionPropSection, DOM.gridPropSection,
             DOM.adminSettingsPropSection, DOM.tabPropSection,
             DOM.cursorPropSection || document.getElementById('cursor-inspector-section'),
@@ -1320,6 +1326,7 @@ window.initAllInspectorEvents = function () {
     safeRun(() => window.InspectorShapes?.bindEvents?.(), 'InspectorShapes.bindEvents');
     safeRun(window.initCursorEvents || (window.InspectorAtoms && window.InspectorAtoms.initCursorEvents), 'initCursorEvents');
     safeRun(_bindScrollPinEvents, '_bindScrollPinEvents');
+    safeRun(() => window.InspectorObjectLink?.bindEvents?.(), 'InspectorObjectLink.bindEvents');
 };
 
 // Backward-compatible global aliases for atom/domain event triggers

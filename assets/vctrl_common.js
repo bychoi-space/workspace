@@ -254,8 +254,16 @@ window.ResponsiveFrameUtils = {
             });
 
             // 2.2 Clean runtime injected engine styles and scripts to keep saved HTML pure and lightweight
-            if (root.removeAttribute) root.removeAttribute('data-shell-theme');
-            root.querySelectorAll('[data-shell-theme]').forEach(function(el) { el.removeAttribute('data-shell-theme'); });
+            if (root.removeAttribute) {
+                root.removeAttribute('data-shell-theme');
+                root.removeAttribute('data-v4-present-mode');
+                root.removeAttribute('data-ctrl-down');
+            }
+            root.querySelectorAll('[data-shell-theme], [data-v4-present-mode], [data-ctrl-down]').forEach(function(el) {
+                el.removeAttribute('data-shell-theme');
+                el.removeAttribute('data-v4-present-mode');
+                el.removeAttribute('data-ctrl-down');
+            });
             root.querySelectorAll('#v4-inlined-style, #v4-responsive-frame-style, #v4-typography-rules, #v4-scroll-pin-style, #v4-cover-theme-fix, #v4-inlined-script').forEach(function(el) {
                 el.remove();
             });

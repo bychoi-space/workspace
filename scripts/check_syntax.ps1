@@ -14,6 +14,7 @@ $files = @(
     "c:\Users\sisun\ai_work\assets\vctrl_system_modals.js",
     "c:\Users\sisun\ai_work\assets\inspector\inspector_quill.js",
     "c:\Users\sisun\ai_work\assets\inspector\inspector_scroll_pin.js",
+    "c:\Users\sisun\ai_work\assets\inspector\inspector_object_link.js",
     "c:\Users\sisun\ai_work\assets\vctrl_inspector_actionbar.js",
     "c:\Users\sisun\ai_work\assets\vctrl_inspector_sync.js",
     "c:\Users\sisun\ai_work\assets\vctrl_inspector.js",
@@ -26,6 +27,7 @@ $files = @(
     "c:\Users\sisun\ai_work\assets\vctrl_iframe_inserter.js",
     "c:\Users\sisun\ai_work\assets\vctrl_iframe_adorner.js",
     "c:\Users\sisun\ai_work\assets\vctrl_iframe_image_crop.js",
+    "c:\Users\sisun\ai_work\assets\vctrl_iframe_link.js",
     "c:\Users\sisun\ai_work\assets\vctrl_iframe_script.js",
     "c:\Users\sisun\ai_work\assets\vctrl_text_measurer.js",
     "c:\Users\sisun\ai_work\assets\vctrl_iframe_styles.js",
@@ -131,7 +133,7 @@ const scriptsToLoad = [
     'vctrl_iframe_ports.js', 'vctrl_iframe_grid.js', 'vctrl_iframe_accordion.js',
     'vctrl_iframe_tab.js', 'vctrl_responsive_smartguide_math.js', 'vctrl_responsive_smartguide.js', 'vctrl_responsive_pins.js',
     'vctrl_iframe_style_extractor.js', 'vctrl_iframe_dimmed_layer.js', 'vctrl_iframe_layering.js', 'vctrl_iframe_inserter.js',
-    'vctrl_iframe_adorner.js', 'vctrl_iframe_image_crop.js', 'vctrl_iframe_script.js', 'vctrl_responsive_multiselect.js', 'vctrl_iframe_scroll_pin.js'
+    'vctrl_iframe_adorner.js', 'vctrl_iframe_image_crop.js', 'vctrl_iframe_link.js', 'vctrl_iframe_script.js', 'vctrl_responsive_multiselect.js', 'vctrl_iframe_scroll_pin.js'
 ];
 
 scriptsToLoad.forEach(s => {
@@ -150,7 +152,7 @@ const vars = [
     'v4PortConnectorScript', 'v4GridScript', 'v4AccordionScript', 'v4TabScript',
     'v4ResponsiveSmartGuideMathScript', 'v4ResponsiveSmartGuideScript', 'v4ResponsivePinsScript',
     'v4IframeStyleExtractorScript', 'v4IframeDimmedLayerScript', 'v4IframeLayeringScript', 'v4IframeInserterScript',
-    'v4SelectionAdornerScript', 'v4ImageCropScript', 'v4Script', 'v4ResponsiveMultiselectScript', 'v4ScrollPinScript'
+    'v4SelectionAdornerScript', 'v4ImageCropScript', 'v4IframeLinkScript', 'v4Script', 'v4ResponsiveMultiselectScript', 'v4ScrollPinScript'
 ];
 
 let assembled = '';

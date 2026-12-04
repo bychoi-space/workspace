@@ -50,6 +50,9 @@ description: Use when editing V4 components, .bychoi-icon SVG atoms, premium but
   12. **오브젝트 위치 잠금(`Ctrl + Shift + L`, `data-locked="true"`) 및 확장 컨텍스트 인스펙터 규격 보장**:
       - 단축키 `Ctrl + Shift + L` 또는 플로팅 액션바 `#btn-lock-object-action` 토글을 통해 선택된 오브젝트(단일·다중·그룹, 커넥터 제외)의 `data-locked="true"` 상태를 전환하며, 잠금 상태에서는 드래그 이동·8방향 리사이즈 핸들·화살표 Nudge·`Delete`/`Backspace` 삭제가 차단되고 앰버 잠금 아도너(`.v4-locked-adorner-badge`)와 컨텍스트 헤더 `LOCKED` 뱃지가 노출되며 `Ctrl + Z` Undo를 보장한다.
       - 단일 오브젝트(`.v4-prop-input[data-prop="left"]`, `.v4-prop-input[data-prop="top"]`) 및 단일 그룹(`#prop-left-group`, `#prop-top-group`)의 `X/Y` 좌표 제어, 도형 테두리 스타일(`solid`/`dashed`/`dotted`)·두께, 라인 시작/끝 화살촉 마커(`#line-marker-start`, `#line-marker-end`)의 인스펙터 양방향 동기화를 보장한다.
+  13. **오브젝트 외부 URL 링크(`data-link-url`) 연결 및 모드별 클릭 동작 보장**:
+      - 도형·버튼·이미지(일러스트)·아이콘·그룹(커넥터 및 번호 핀 제외)에 인스펙터 `#object-link-inspector-section` 또는 플로팅 액션바 `#btn-link-object-action`을 통해 외부 URL(`https://`, `http://`, `mailto:`, `tel:`)을 설정·수정·해제할 수 있으며 `V4UndoManager.saveState()`를 통한 Undo 및 `Ctrl+C`/`Ctrl+V` 복제를 보장한다.
+      - 편집 모드에서는 선택 아도너 우측 상단에 파란 링크 뱃지(`.v4-link-adorner-badge`)를 표시하고 `Ctrl + Click`(`Cmd + Click`) 시 드래그를 억제하며 새 탭(`_blank`)으로 이동하고, 뷰어(열람 전용) 모드·발표 전체화면(`F`) 모드·모바일 뷰어에서는 단일 클릭/탭으로 즉시 새 탭 이동한다.
 
 - **Unified Marker Structure**: Text markers must include a `.bychoi-drag-handle` (drag handle), `.bychoi-delete-trigger` (delete), and `.v4-editable-cell` (content) inside their `.bychoi-component` wrapper. All markers are aligned to their **Top-Left** corner (0, 0) and use **px** units for consistent coordinate mapping with shapes and atoms.
 - **Zero-Drift Measurement**: 크기 측정(`offsetWidth/Height`) 시에는 반드시 UI 핸들(.bychoi-drag-handle 등)을 일시적으로 숨겨서, 핸들 여백이 논리적인 객체 크기를 왜곡하지 않도록 처리해야 한다.

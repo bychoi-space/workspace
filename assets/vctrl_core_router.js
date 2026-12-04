@@ -476,6 +476,11 @@
                 window.showToast(data.message, data.toastType || 'info');
             }
         },
+        'BYCHOI_SYNC_LINK_HOTSPOTS': function (data) {
+            if (window.state) {
+                window.state.linkHotspots = (data && Array.isArray(data.hotspots)) ? data.hotspots : [];
+            }
+        },
         'BYCHOI_INSERT_IMAGE_COMP': function (data) {
             const state = window.state || {};
             if (state.isReadOnly) return;

@@ -693,6 +693,10 @@
             }
         }
 
+        if (window.InspectorObjectLink && typeof window.InspectorObjectLink.sync === 'function') {
+            window.InspectorObjectLink.sync(compStyles, editingType, isNewComp);
+        }
+
         _syncSliderNumberInputs();
     }
 

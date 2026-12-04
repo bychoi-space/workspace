@@ -40,6 +40,24 @@ body, .page, .bychoi-component {
     position: absolute; cursor: pointer;
     box-sizing: border-box; z-index: 100;
 }
+html[data-v4-present-mode="true"] .bychoi-component:not(.pin-marker):not([data-link-url]) {
+    cursor: default !important;
+}
+html[data-v4-present-mode="true"] .bychoi-component:not(.pin-marker):not([data-link-url]) * {
+    cursor: default !important;
+}
+html[data-v4-present-mode="true"] .bychoi-component[data-link-url]:not([data-link-url=""]),
+html[data-v4-present-mode="true"] .bychoi-component[data-link-url]:not([data-link-url=""]) *,
+html[data-ctrl-down="true"] .bychoi-component[data-link-url]:not([data-link-url=""]),
+html[data-ctrl-down="true"] .bychoi-component[data-link-url]:not([data-link-url=""]) * {
+    cursor: pointer !important;
+}
+html[data-v4-present-mode="true"] .bychoi-component[data-link-url]:not([data-link-url=""]) {
+    transition: filter 0.15s ease;
+}
+html[data-v4-present-mode="true"] .bychoi-component[data-link-url]:not([data-link-url=""]):hover {
+    filter: brightness(0.97);
+}
 .bychoi-component:not([data-scroll-fixed]) {
     transform: none !important; /* Kill legacy centering drift */
 }

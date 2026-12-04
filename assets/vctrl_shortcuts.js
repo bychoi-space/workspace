@@ -625,6 +625,12 @@ window.v4ShortcutsScript = `
         const d = e.data; if (!d) return;
         if (d.type === 'BYCHOI_SYNC_FULLSCREEN_STATE') {
             window.__v4_is_fullscreen_mode__ = !!d.fullscreen;
+            if (typeof window.syncIframePresentationModeAttr === 'function') {
+                window.syncIframePresentationModeAttr();
+            }
+            if (typeof window.syncLinkHotspotsToParent === 'function') {
+                window.syncLinkHotspotsToParent();
+            }
             return;
         }
         if (d.type === 'BYCHOI_RESPONSE_CLIPBOARD') {

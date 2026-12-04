@@ -959,6 +959,22 @@ if (!window.v4IframeStyleExtractorScript) {
             !!c.querySelector('[data-disabled="true"]')
         );
 
+        const rawLinkUrl = c.getAttribute('data-link-url') || '';
+        const isNotPinOrConnector = !isDescriptionPin && !c.classList.contains('pin-marker') && !c.classList.contains('text-marker') && !c.classList.contains('connector-line') && !(shape && shape.classList.contains('v4-shape-line'));
+        const isPrimaryAtomNonLink = !!(
+            inputAtoms.props.isCheckbox || inputAtoms.props.isRadio ||
+            inputAtoms.props.isTextbox || inputAtoms.props.isTextarea ||
+            inputAtoms.props.isSearchBar || inputAtoms.props.isStepper ||
+            inputAtoms.props.isSelectbox || inputAtoms.props.isFileUpload ||
+            inputAtoms.props.isDatePicker || inputAtoms.props.isToggle ||
+            inputAtoms.props.isWebEditor ||
+            widgetAtoms.props.isAlert || widgetAtoms.props.isPopup ||
+            widgetAtoms.props.isAccordion || widgetAtoms.props.isTab ||
+            widgetAtoms.props.isGrid || widgetAtoms.props.isAdminSettings ||
+            widgetAtoms.props.isCursor || (!!table && !isGrid)
+        );
+        const supportsLink = isNotPinOrConnector && (!isPrimaryAtomNonLink || !!rawLinkUrl);
+
         return {
             id: c.id,
             x: parseFloat(c.style.left) || 0,
@@ -968,8 +984,10 @@ if (!window.v4IframeStyleExtractorScript) {
             disabled: disabled,
             ...widgetAtoms.props,
             html: textCell ? textCell.innerHTML : (shape ? (shape.querySelector('.v4-shape-text-content')?.innerHTML ?? shape.querySelector('.v4-shape-text-overlay')?.innerHTML ?? shape.innerHTML) : (table ? table.innerHTML : "")),
-            isGroup: c.classList.contains('bychoi-group'),
+            isGroup: isGroup,
             isLocked: c.getAttribute('data-locked') === 'true',
+            linkUrl: rawLinkUrl,
+            supportsLink: supportsLink,
             isPinMarker: c.classList.contains('pin-marker') || c.classList.contains('text-marker'),
             scrollFixed: c.getAttribute('data-scroll-fixed') || 'none',
             scrollEffect: c.getAttribute('data-scroll-effect') || 'always',

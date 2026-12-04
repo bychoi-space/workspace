@@ -68,6 +68,7 @@ const ENGINE_SCRIPT_REGISTRY = [
     { name: 'IframeInserter', key: 'v4IframeInserterScript' },
     { name: 'SelectionAdorner', key: 'v4SelectionAdornerScript' },
     { name: 'ImageCrop', key: 'v4ImageCropScript' },
+    { name: 'IframeLink', key: 'v4IframeLinkScript' },
     { name: 'CoreScript', key: 'v4Script' },
     { name: 'ResponsiveMultiselect', key: 'v4ResponsiveMultiselectScript' },
     { name: 'ScrollPin', key: 'v4ScrollPinScript' }
@@ -120,6 +121,7 @@ function _prepareScreenViewport(DOM, fileName) {
     }
     if (window.state) {
         window.state.selectedIds = [];
+        window.state.linkHotspots = [];
         window.state.isEditing = false;
         window.state.editingIndex = -1;
         window.state.previousEditingIndex = -1;
@@ -210,6 +212,7 @@ function _compileScreenHtml(content, fileName, isResponsive) {
         'v4GridScript', 'v4AccordionScript', 'v4TabScript', 'v4ResponsivePinsScript', 'spawnResponsiveDualPins',
         'v4IframeDimmedLayerScript', 'V4DimmedLayer',
         'v4ImageCropScript', 'V4ImageCropEngine',
+        'v4IframeLinkScript', 'openExternalUrlInNewTab',
         'BYCHOI_GROUP_SELECTED', 'GroupingManager', 'renderGrid', 'renderTabs'
     ];
     finalContent = finalContent.replace(scriptRegex, (match, scriptBody) => {

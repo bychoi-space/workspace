@@ -94,22 +94,36 @@
         }
     }
 
+    function formatUrlForDisplay(rawUrl) {
+        const clean = String(rawUrl || '').trim();
+        if (!clean) return '';
+        try {
+            return decodeURI(clean);
+        } catch (_) {
+            return clean;
+        }
+    }
+
     function updateCardStatusUI(rawUrl) {
         const clean = String(rawUrl || '').trim();
         const hasLink = clean.length > 0;
         const badge = document.getElementById('badge-object-link-status');
         const btnOpen = document.getElementById('btn-object-link-open');
         const btnClear = document.getElementById('btn-object-link-clear');
+        const inp = document.getElementById('prop-object-link-url');
 
         if (badge) {
-            badge.textContent = hasLink ? 'LINKED' : 'NONE';
             badge.classList.toggle('is-linked', hasLink);
+            badge.title = hasLink ? '외부 링크 연결됨' : '연결된 링크 없음';
         }
         if (btnOpen) {
             btnOpen.disabled = !hasLink;
         }
         if (btnClear) {
             btnClear.style.display = hasLink ? 'inline-flex' : 'none';
+        }
+        if (inp) {
+            inp.title = hasLink ? formatUrlForDisplay(clean) : '';
         }
         updateQuickActionLinkBtn(hasLink);
     }
@@ -210,8 +224,9 @@
 
         sec.style.display = 'block';
         const inp = document.getElementById('prop-object-link-url');
+        const displayVal = formatUrlForDisplay(curUrl);
         if (inp && (isNewComp || document.activeElement !== inp)) {
-            inp.value = curUrl;
+            inp.value = displayVal;
         }
         updateCardStatusUI(curUrl);
     }
@@ -230,8 +245,9 @@
         document.addEventListener('change', function (e) {
             if (e.target && e.target.id === 'prop-object-link-url') {
                 const normalized = dispatchLinkUpdate(e.target.value, true);
-                if (e.target.value !== normalized) {
-                    e.target.value = normalized;
+                const displayVal = formatUrlForDisplay(normalized);
+                if (e.target.value !== displayVal) {
+                    e.target.value = displayVal;
                 }
             }
         });
@@ -240,7 +256,7 @@
             if (e.target && e.target.id === 'prop-object-link-url' && e.key === 'Enter') {
                 e.preventDefault();
                 const normalized = dispatchLinkUpdate(e.target.value, true);
-                e.target.value = normalized;
+                e.target.value = formatUrlForDisplay(normalized);
                 e.target.blur();
                 if (normalized && typeof window.showToast === 'function') {
                     window.showToast('외부 URL 링크가 적용되었습니다.', 'success');
@@ -257,7 +273,8 @@
                 const inp = document.getElementById('prop-object-link-url');
                 const val = inp ? inp.value : ((window.state && window.state.selectedComponentStyles && window.state.selectedComponentStyles.linkUrl) || '');
                 const normalized = dispatchLinkUpdate(val, true);
-                if (inp && inp.value !== normalized) inp.value = normalized;
+                const displayVal = formatUrlForDisplay(normalized);
+                if (inp && inp.value !== displayVal) inp.value = displayVal;
                 openTestUrl(normalized);
                 return;
             }

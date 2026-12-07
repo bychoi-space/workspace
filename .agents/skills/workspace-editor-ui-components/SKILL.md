@@ -67,6 +67,8 @@ description: Use when editing V4 components, .bychoi-icon SVG atoms, premium but
 - Use `stroke-width="1.2"` for SVG atoms (library icons and canvas-inserted SVG atoms) unless existing context requires otherwise.
 - Add `background-image: none !important;` when `.bychoi-icon` is applied to new SVG/custom atoms to avoid sprite interference.
 - **Dual-Theme Icon Library Token Standard**: In `assets/ui_library/icon_cards.html`, sidebar preview SVGs and monochrome brand logos MUST use theme-adaptive `currentColor` or `var(--ed-lib-icon)` instead of hardcoded white (`#ffffff`) so icons remain clearly legible in both Dark and Light themes; after editing `assets/ui_library/icon_cards.html`, immediately run `powershell -ExecutionPolicy Bypass -File scripts/build_ui_fallback.ps1` to recompile `assets/ui_library_fallback.js`.
+- **Vector Icon Outline / Filled Style Toggle (`#icon-fill-style-group`, `BYCHOI_UPDATE_ICON_FILL`)**: Standard SVG icons (`svg.bychoi-icon:not(.v4-logo-img)`) support switching between `[ 선형 ]` (`outline`, `fill="none"`) and `[ 채움 ]` (`filled`, `fill="currentColor"`, `data-icon-fill="filled"`, keeping open `<polyline>`/`<line>` strokes at `fill="none"`). Brand logos (`.v4-logo-img`) and choice atoms automatically hide `#icon-fill-style-group`.
+- **Review Rating Atom (`v4-atom-rating`, `.v4-rating-container`)**: Dedicated e-commerce star rating & average score component managed by `assets/vctrl_ui_atoms_rating.js` (`window.v4UIAtomsRatingScript`) and `assets/inspector/inspector_rating.js` (`window.InspectorRating`, `#rating-inspector-section`). Supports 3 modes (`single`: 1 filled star + score `4.8`, `five`: 5-star fractional gauge + score, `stars`: 5-star fractional gauge only), `0.0~5.0` decimal partial fill via ID-collision-free CSS percentage-clipped dual-SVG slots (`.v4-rating-star-fill-clip`), `[ Y ] [ N ]` review count toggle (`#btn-rating-count-y`/`#btn-rating-count-n`), inline canvas editing (`BYCHOI_RATING_INLINE_SYNC`), Format Painter visual style copy/paste, and zero-drift auto dimension fitting (`fitRatingDimensions`).
 - **Editor Shell Form Control Typography**: Inside `body.editor-page`, native shell controls (`<button>`, `<input>`, `<select>`, `<textarea>`, `.sidebar-tabs .tab-btn`) MUST inherit `font-family: inherit` (`Pretendard Variable`) so they never fall back to OS default UI fonts (`Malgun Gothic`/`Arial`).
 
 ## V4.2 신규 오브젝트 생성 기본값 통일 표준 (Unified Object Creation Defaults - `data-v4-std="2"`)
@@ -78,7 +80,7 @@ description: Use when editing V4 components, .bychoi-icon SVG atoms, premium but
   4. **폰트 크기 (Font Size)**: `13px`
 - **특수 컴포넌트 맞춤 표준**:
   - **계층형 서브 헤더·라벨셀·비활성 탭 배경**: `Table` 헤더(`th`), `Grid UI` 헤더(`th`)/푸터, `Query Item` 라벨셀/그룹헤더, `Popup`/`Alert` 상단 헤더바, `Web Editor` 상단 툴바, 비활성 `Tab`, `Stepper` 경계 비활성 버튼 배경은 무채색 **`#F0F0F0`** 적용.
-  - **선·커넥터**: 일반 직선(`Line`)은 `#C8C8C8`, 포트 연결 플로우차트 선(`Connector`)은 화살촉 시인성을 위해 **`#646464`** 적용.
+  - **선·커넥터**: 일반 직선(`Line`, `.v4-shape-line`)은 `#C8C8C8` 및 기본 두께 **`1px`**(`data-line-width="1"`, `stroke-width: 1`), 포트 연결 플로우차트 선(`Connector`)은 화살촉 시인성을 위해 **`#646464`** (`1.6px`) 적용.
   - **순수 텍스트(`Text` 툴) / 이미지·일러스트 / 아이콘·로고**: 외부 배경·테두리는 `transparent` 유지 (텍스트 `#050505` / `13px`, 단색 아이콘·로고 `color: #050505`).
   - **상태형 폼 아톰**: 체크박스·라디오 선택(ON) 아이콘 박스 `#323232` 배경/테두리 + `#FFFFFF` 마크, 미선택(OFF) `#FFFFFF` 배경 + `#C8C8C8` 테두리; 토글 OFF 트랙 `#E6E6E6` 배경 + `#C8C8C8` 테두리; Placeholder·글자수 카운터 `#969696`.
 
@@ -154,6 +156,7 @@ description: Use when editing V4 components, .bychoi-icon SVG atoms, premium but
 - Preserve or add `MutationObserver` correction only when the component can be mutated live; do not add broad observers speculatively.
 
 ## Line Shape Connector Visual Standard
+- **Line SHAPE Hit-Area & Default Stroke (`.v4-shape-line`)**: Straight line shapes default to `1px` thickness (`data-line-width="1"`, `stroke-width: 1`) and use an edit-mode-only CSS pseudo-element (`html:not([data-v4-present-mode="true"]) .v4-shape-line::before`, `±8px` perpendicular / `-2px` endpoint buffer) to provide an `18px` click hit-area while preserving `2px` logical layout bounds, SmartGuide distances, and Inspector coordinates.
 - **Dual Path Structure**: Connector lines inside `BYCHOI_RENDER_CONNECTORS` are rendered with two SVG paths: an invisible 40px hit-area path (`stroke="transparent" stroke-width="40"`) for easy selection, and a visible path (`stroke-width="1.6"` or `baseWidth + 1` when selected).
 - **Magnetic Port Highlight**: When dragging connector endpoints near a component's port (30px threshold), the target port element (`.bychoi-connector-port`) scales up (`transform: scale(1.8)`) and highlights with a pink background (`#fb7185`).
 

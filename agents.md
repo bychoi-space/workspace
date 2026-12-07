@@ -71,7 +71,7 @@
     - **역할**: Supabase Auth 아이디/비밀번호 로그인(`bychoi` -> `bychoi@workspace.local` 매핑), 세션 토큰 자동 갱신, `workspace` RPC/REST 호출, 인라인 래스터 Base64 이미지 SHA-256 중복 제거 후 `workspace-assets` 버킷 자동 업로드(`processHtmlAssetsBeforeSave`), 대시보드·뷰어 통합 인증 모달 UI 제어를 전담합니다 (`window.WorkspaceSupabase`).
   - **`vctrl_core.js` (Core Orchestrator - Parent Side)**:
     - **역할**: 시스템의 '심장'. 전역 상태(`state`) 관리, 스크린 로딩 파이프라인, 내비게이션 보호 및 중앙 생명주기 조율을 전담합니다.
-    - **인라인 엔진 파이프라인 (`ENGINE_SCRIPT_REGISTRY`)**: 스크린 로드 시점에 분리된 35개 iframe 하위 스크립트 모듈들을 `ENGINE_SCRIPT_REGISTRY` 메타데이터 배열 파이프라인을 통해 결합/컴파일하고 iframe `srcdoc`에 안전하게 주입합니다.
+    - **인라인 엔진 파이프라인 (`ENGINE_SCRIPT_REGISTRY`)**: 스크린 로드 시점에 분리된 36개 iframe 하위 스크립트 모듈들을 `ENGINE_SCRIPT_REGISTRY` 메타데이터 배열 파이프라인을 통해 결합/컴파일하고 iframe `srcdoc`에 안전하게 주입합니다.
   - **`vctrl_storage.js` (Storage Engine - Parent Side)**:
     - **역할**: 스크린 직렬화(`getIframeHTML`, 백그라운드 무음 직렬화 `silent: true` 지원), `ScreenSanitizer.cleanDOM` 정제, 버전/리비전 자동 증가, 단일 비행(Single-Flight) 락 기반 무음 클라우드 저장(`performSilentSave`), 변경분(Zero-Diff) 중복 저장 스킵 및 저장 오버레이 UI 생명주기를 전담합니다 (`window.StorageEngine`).
   - **`vctrl_autosave.js` (2-Tier Hybrid Auto-Save Engine - Parent Side)**:
@@ -92,7 +92,7 @@
   - **`vctrl_theme.js` / `dashboard.css` / `viewer_theme.css` (Dual-Theme UI Shell Engine SSOT - Parent Side)**:
     - **역할**: `index.html`(`body.dashboard-page`) 및 `viewer.html`(`body.editor-page`)의 다크/라이트/시스템(OS `prefers-color-scheme` 실시간 추종 기본값) 3단 듀얼 테마 상태(`localStorage` 키 `bychoi_ui_theme`), `<head>` 무깜빡임(Zero-FOUC) 동기 부트스트랩, 탭 간 `storage` 동기화, 에디터 셸 폼 컨트롤(`body.editor-page button, input, select, textarea`)의 `font-family: inherit`(`Pretendard Variable`) 타이포그래피 상속 표준, `ICON LIBRARY` 단색 테마 토큰(`var(--ed-lib-icon)`), 반응형 프레임 외곽 라벨 가독성 브릿지(`BYCHOI_SYNC_SHELL_THEME`, 저장 시 `ScreenSanitizer.cleanDOM`에서 완전 제거)를 전담하며, `#main-iframe` 내부의 사용자 작성 원본 화면 마크업/색상은 100% 무오염으로 격리 보존합니다 (`window.ThemeManager`).
   - **`vctrl_component_atoms_data.js` (Atoms Definition SSOT - Parent Side)**:
-    - **역할**: V4 아톰 컴포넌트 라이브러리(`window.V4_COMPONENT_LIBRARY.atoms`)의 단일 진실 공급원. 표준 버튼, 뱃지, 텍스트박스, 텍스트에어리어, 스테퍼, 셀렉트박스, 체크박스, 라디오, 토글, 파일업로드, 데이트피커, 서치바, 아코디언, 알림, 팝업, 커서, 웹 에디터 아톰 등의 템플릿 마크업을 전담 정의합니다. 모든 신규 생성 오브젝트는 `data-v4-std="2"` 스코프 하에 공통 기본값(배경 `#FFFFFF` / 계층 헤더 `#F0F0F0`, 테두리 `#C8C8C8`, 텍스트 `#050505`, 폰트 `13px`, 커넥터 `#646464`)을 따르며 기존 저장 화면은 100% 보존됩니다.
+    - **역할**: V4 아톰 컴포넌트 라이브러리(`window.V4_COMPONENT_LIBRARY.atoms`)의 단일 진실 공급원. 표준 버튼, 뱃지, 텍스트박스, 텍스트에어리어, 스테퍼, 셀렉트박스, 체크박스, 라디오, 토글, 파일업로드, 데이트피커, 서치바, 아코디언, 알림, 팝업, 커서, 웹 에디터, 리뷰 별점(`Review Rating`, `v4-atom-rating`) 아톰 등의 템플릿 마크업을 전담 정의합니다. 모든 신규 생성 오브젝트는 `data-v4-std="2"` 스코프 하에 공통 기본값(배경 `#FFFFFF` / 계층 헤더 `#F0F0F0`, 테두리 `#C8C8C8`, 텍스트 `#050505`, 폰트 `13px`, 커넥터 `#646464`)을 따르며 기존 저장 화면은 100% 보존됩니다.
   - **`vctrl_component_data.js` (Component Definition SSOT - Parent Side)**:
     - **역할**: V4 분자/유기체/캔버스배경 컴포넌트 라이브러리(`window.V4_COMPONENT_LIBRARY`)의 단일 진실 공급원. `molecules`, `organisms`, `canvasBackgrounds` 템플릿 마크업 및 카테고리 메타데이터를 전담 정의합니다.
   - **`vctrl_component_logos_templates.js` & `vctrl_component_icons_data.js` (Brand Logos, Atomic Quick Templates & SVG Icons Catalog SSOT - Parent Side)**:
@@ -129,6 +129,7 @@
     - **오브젝트 프로퍼티 3중 판정 및 강제 동기화**: `window.updateProperties(compStyles, isNewSelectionExplicit)` 확장 인터페이스를 통해 신규 컴포넌트 선택 여부를 3중 판정(`isNewSelectionExplicit === true || compStyles.id !== state.previousEditingIndex || compStyles.id !== state._lastInspectorCompId`)하고, 타이핑 중 판정(`isTypingInInspector`) 오작동을 리셋하여 동일 쉐입(Rect ➔ Rect 등) 전환 시에도 가로/세로 크기(`DOM.propWidth`, `DOM.propHeight`)를 100% 즉시 갱신합니다.
     - **`inspector_atoms.js` / `inspector_atoms_inputs.js` / `inspector_atoms_advanced.js` (`window.InspectorAtoms`)**: 위젯형 컨트롤(스테퍼, 셀렉트박스, 파일업로드, 알림, 버튼, 토글 및 공통 헬퍼 `window.InspectorAtomsShared`), 폼 입력형 아톰(체크박스/라디오, 텍스트박스/텍스트에어리어, 서치바, 데이트피커), 고급 인터랙티브 아톰(마우스 커서, 웹 에디터)의 인스펙터 속성 동기화 및 이벤트를 3개 도메인 모듈로 분리 전담하는 SSOT입니다.
     - **`inspector_popup.js` (`window.InspectorPopup`)**: 팝업 윈도우 컴포넌트(`v4-atom-popup`)의 크기, 테두리, 배경색, 타이틀, 버튼 텍스트/스타일 등 인스펙터 속성 동기화 및 캔버스 양방향 이벤트 제어 전담 SSOT 모듈.
+    - **`inspector_rating.js` (`window.InspectorRating`)**: 이커머스 리뷰 별점·평균 평점 아톰(`v4-atom-rating`, `.v4-rating-container`)의 표시 형태(단일 별+점수 / 5개 별 게이지+점수 / 5개 별 단독), 소수점 평균 점수(`0.0~5.0`), 별·폰트 크기, 리뷰 건수 표시(`[Y]/[N]`) 및 3색(별 채움색·빈 별색·점수 글자색) 양방향 동기화 전담 SSOT 모듈.
     - **`inspector_scroll_pin.js` (`window.InspectorScrollPin`)**: 반응형 화면 및 캔버스 요소의 스크롤 핀(상단/하단/커스텀/스티키 상·하), 상단 스티키 하단 정지선(`STOP Y` / `data-scroll-sticky-max-y` 및 `[현위치]` 캡처 `BYCHOI_CAPTURE_STICKY_LIMIT`), 뷰포트 고정 모드 및 이펙트(`data-scroll-effect`) 인스펙터 바인딩과 UI 동기화 전담 SSOT 모듈 (Gateway 7 무결성: `iframe.contentDocument` 직접 접근 없이 `MessageHub` 상태 기반으로 구동).
     - **`inspector_object_link.js` (`window.InspectorObjectLink`) & `vctrl_iframe_link.js` (`window.v4IframeLinkScript`)**: 도형·버튼·이미지(일러스트)·아이콘·그룹의 외부 URL 링크(`data-link-url`) 연결·수정·해제(`BYCHOI_UPDATE_OBJECT_LINK`, `V4UndoManager` 연동), 선택 아도너 링크 뱃지(`.v4-link-adorner-badge`), 편집 모드 `Ctrl + Click`(`Cmd + Click`) 새 탭 열기, 뷰어(열람 전용)·발표 모드(`F`) 단일 클릭 새 탭 이동(`_blank`, `noopener,noreferrer`) 및 모바일 터치 핫스팟 동기화(`BYCHOI_SYNC_LINK_HOTSPOTS` -> `vctrl_resolution_engine.js`)를 전담합니다.
     - **`vctrl_inspector_actionbar.js` (`window.InspectorActionBar`)**: 다중 선택 액션 바(`#selection-actions-bar`), 그룹/그룹해제, 레이어 순서(앞/뒤), 정렬 및 균등 분배, 서식 복사/붙여넣기, 오브젝트 위치 잠금/해제 토글(`#btn-lock-object-action`, `Ctrl + Shift + L`), 그룹 위치·치수(`#prop-left-group`/`#prop-top-group`, `#group-dim-width`/`#group-dim-height`) 실시간 동기화 및 인스펙터 바디 재배치(`relocate`), 숨김(`hide`) 전담 SSOT 모듈.
@@ -162,6 +163,8 @@
     - **역할**: `vctrl_ui_atoms_inputs.js`는 스테퍼(Stepper), 파일업로드, 토글, 셀렉트박스, 데이트피커, 텍스트박스/텍스트에어리어, 검색바 등 사용자 입력 및 폼 컨트롤 아톰 컴포넌트의 이벤트 바인딩·프로퍼티 갱신(`v4UIAtomsInputsScript`)을, `vctrl_ui_atoms_webeditor.js`는 웹 에디터 아톰(`.v4-webeditor-container`)의 상태 동기화·서식 툴바·모드 탭·하단 높이 리사이저 및 `BYCHOI_UPDATE_PROP` 핸들링(`v4UIAtomsWebEditorScript`)을 분리 전담합니다.
   - **`vctrl_ui_atoms_cursor.js` (UI Atoms Cursor Engine - Iframe Side)**:
     - **역할**: 포인터/아이빔(I-Beam) 마우스 커서 아톰 컴포넌트 이벤트 바인딩, 자동 너비 맞춤(`fitCursorWidth`), 배지 스타일 및 프로퍼티 동기화 전담 (`v4UIAtomsCursorScript`).
+  - **`vctrl_ui_atoms_rating.js` (UI Atoms Review Rating Engine - Iframe Side)**:
+    - **역할**: 이커머스 리뷰 별점·평균 평점 아톰(`.v4-rating-container`)의 단일 별 배지 및 5개 별 소수점 부분 채움(CSS 퍼센트 클리핑 기반 듀얼 SVG 스택 — SVG `<clipPath id>` 충돌 0건), 캔버스 인라인 점수·건수 편집(`BYCHOI_RATING_INLINE_SYNC`), 무드리프트 자동 폭/높이 피팅(`fitRatingDimensions`) 및 다중 선택 일괄 갱신(`BYCHOI_UPDATE_RATING_PROPERTIES`)을 전담합니다 (`v4UIAtomsRatingScript`).
   - **`vctrl_clipboard_objects.js` (Canvas Object Clipboard Engine - Iframe Side)**:
     - **역할**: 캔버스 오브젝트 복사/붙여넣기/잘라내기(`Ctrl+C`, `Ctrl+V`, `Ctrl+X`)의 JSON 직렬화 및 크로스 스크린 클립보드(`window.top.__bychoi_global_clipboard__`) 동기화 전담 (`v4ClipboardObjectsScript`). 동일 프레임(우측하단 +15px) 및 다중 프레임 간 이동(뷰포트 정중앙) 스마트 안착, 그룹 내부 컴포넌트 단독 복사 시 부모 그룹 오프셋 누적 절대 좌표 정규화, 잘라내기 시 고아 그룹 자동 정리를 전담합니다.
   - **`vctrl_format_painter.js` (Format Painter Engine - Iframe Side)**:

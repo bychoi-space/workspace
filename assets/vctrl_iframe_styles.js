@@ -237,8 +237,26 @@ img.bychoi-icon { width: 100%; height: 100%; padding: 8px; box-sizing: border-bo
 .v4-directional-shape[data-direction="left"] .v4-editable-cell, .v4-directional-shape[data-direction="left"] .v4-shape-text-overlay { transform: rotate(-270deg) !important; }
 .v4-shape-diamond { border: none !important; }
 .v4-shape-wave { border: none !important; }
-.v4-shape-line { border: none !important; background: transparent !important; overflow: visible !important; }
+.v4-shape-line { position: relative; border: none !important; background: transparent !important; overflow: visible !important; }
 .v4-shape-line svg { width: 100% !important; height: 100% !important; overflow: visible !important; pointer-events: none !important; }
+html:not([data-v4-present-mode="true"]) .v4-shape-line::before {
+    content: "";
+    position: absolute;
+    background: transparent;
+    cursor: pointer;
+}
+html:not([data-v4-present-mode="true"]) .v4-shape-line:not([data-line-dir="vertical"])::before {
+    top: -8px;
+    bottom: -8px;
+    left: -2px;
+    right: -2px;
+}
+html:not([data-v4-present-mode="true"]) .v4-shape-line[data-line-dir="vertical"]::before {
+    left: -8px;
+    right: -8px;
+    top: -2px;
+    bottom: -2px;
+}
 .v4-shape-pattern-grid { 
     background-color: #ffffff !important; 
     background-image: 

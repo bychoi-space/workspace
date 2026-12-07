@@ -309,13 +309,25 @@ window.v4FormatPainterScript = `
             text: textData,
             line: {
                 lineColor: (compStyles && compStyles.lineColor) ? compStyles.lineColor : (cur.border || '#c8c8c8'),
-                lineThickness: (compStyles && compStyles.lineThickness) ? compStyles.lineThickness : 1.6,
+                lineThickness: (compStyles && compStyles.lineThickness) ? compStyles.lineThickness : 1,
                 lineStyle: (compStyles && compStyles.lineStyle) ? compStyles.lineStyle : 'solid',
                 lineDir: (compStyles && compStyles.lineDir) ? compStyles.lineDir : 'horizontal'
             },
             wave: {
                 waveDir: (compStyles && compStyles.waveDir) ? compStyles.waveDir : 'horizontal'
-            }
+            },
+            icon: (compStyles && compStyles.isIcon) ? {
+                iconColor: cur.iconColor || '#050505',
+                iconFillStyle: compStyles.iconFillStyle || 'outline',
+                supportsIconFill: compStyles.supportsIconFill !== false
+            } : null,
+            rating: (compStyles && compStyles.isRating) ? {
+                starColor: compStyles.ratingStarColor || '#323232',
+                emptyColor: compStyles.ratingEmptyColor || '#e5e7eb',
+                textColor: compStyles.ratingTextColor || '#050505',
+                starSize: compStyles.ratingStarSize || 16,
+                fontSize: compStyles.ratingFontSize || 14
+            } : null
         };
 
         _persistCopiedStyleData(styleData);
@@ -508,7 +520,7 @@ window.v4FormatPainterScript = `
         const lineTarget = (shape && shape.classList.contains('v4-shape-line')) ? shape : comp;
         const lineEl = lineTarget.querySelector('line, path') || svgShape;
         const strokeColor = (styleData.line && styleData.line.lineColor) || (styleData.border && styleData.border.color) || (styleData.fill && styleData.fill.bg) || '#c8c8c8';
-        const strokeWidth = (styleData.line && styleData.line.lineThickness) || 1.6;
+        const strokeWidth = (styleData.line && styleData.line.lineThickness) || 1;
         const lineStyle = (styleData.line && styleData.line.lineStyle) || (styleData.border && styleData.border.style) || 'solid';
 
         lineTarget.setAttribute('data-line-color', strokeColor);
@@ -771,6 +783,63 @@ window.v4FormatPainterScript = `
         // 4. Text Box / Marker Target Handling
         if (isTextBox) {
             return _applyTextBoxFormat(comp, styleData);
+        }
+
+        // 5. Review Rating Atom Target Handling (applies visual styling while preserving each item's score/count)
+        const ratingContainer = comp.querySelector('.v4-rating-container') || (comp.classList.contains('v4-rating-container') ? comp : null);
+        if (ratingContainer) {
+            const rData = styleData.rating;
+            if (rData) {
+                if (rData.starColor) ratingContainer.setAttribute('data-star-color', rData.starColor);
+                if (rData.emptyColor) ratingContainer.setAttribute('data-empty-color', rData.emptyColor);
+                if (rData.textColor) ratingContainer.setAttribute('data-text-color', rData.textColor);
+                if (rData.starSize) ratingContainer.setAttribute('data-star-size', String(rData.starSize));
+                if (rData.fontSize) ratingContainer.setAttribute('data-font-size', String(rData.fontSize));
+            } else {
+                if (styleData.icon && styleData.icon.iconColor) {
+                    ratingContainer.setAttribute('data-star-color', styleData.icon.iconColor);
+                } else if (styleData.fill && !styleData.fill.isBgTransparent && styleData.fill.bg) {
+                    ratingContainer.setAttribute('data-star-color', styleData.fill.bg);
+                }
+                if (styleData.text && styleData.text.color) {
+                    ratingContainer.setAttribute('data-text-color', styleData.text.color);
+                }
+                if (styleData.text && styleData.text.fontSize) {
+                    ratingContainer.setAttribute('data-font-size', String(Math.max(13, parseInt(styleData.text.fontSize, 10) || 14)));
+                }
+            }
+            if (typeof window.renderRatingAtom === 'function') window.renderRatingAtom(ratingContainer, false);
+            if (typeof window.fitRatingDimensions === 'function') window.fitRatingDimensions(comp);
+            return true;
+        }
+
+        // 6. Vector Icon Target Handling (iconColor & outline/filled style)
+        const iconEl = comp.querySelector('.bychoi-icon') || (comp.classList.contains('bychoi-icon') ? comp : null);
+        if (iconEl && !comp.querySelector('.v4-checkbox-container, .v4-radio-container, .v4-cursor-container')) {
+            const nextIconColor = (styleData.icon && styleData.icon.iconColor) ||
+                (styleData.rating && styleData.rating.starColor) ||
+                (styleData.text && styleData.text.color) ||
+                ((styleData.fill && !styleData.fill.isBgTransparent && styleData.fill.bg) ? styleData.fill.bg : '');
+            if (nextIconColor) {
+                iconEl.style.color = nextIconColor;
+                comp.style.color = nextIconColor;
+            }
+            if (iconEl.tagName && iconEl.tagName.toLowerCase() === 'svg' && !iconEl.classList.contains('v4-logo-img')) {
+                const nextFillMode = (styleData.icon && styleData.icon.iconFillStyle)
+                    ? styleData.icon.iconFillStyle
+                    : (styleData.rating ? 'filled' : null);
+                if (nextFillMode === 'filled' || nextFillMode === 'outline') {
+                    iconEl.setAttribute('data-icon-fill', nextFillMode);
+                    iconEl.setAttribute('fill', nextFillMode === 'filled' ? 'currentColor' : 'none');
+                    iconEl.style.fill = nextFillMode === 'filled' ? 'currentColor' : 'none';
+                    if (nextFillMode === 'filled') {
+                        iconEl.querySelectorAll('polyline, line').forEach(function(openLine) {
+                            openLine.setAttribute('fill', 'none');
+                        });
+                    }
+                }
+            }
+            return true;
         }
 
         return false;

@@ -582,7 +582,7 @@ window.ConnectorEngine = (function() {
         }
         const dir = compStyles.lineDir || 'horizontal';
         const style = compStyles.lineStyle || 'solid';
-        const thickness = parseFloat(compStyles.lineThickness) || 1.6;
+        const thickness = parseFloat(compStyles.lineThickness) || 1;
         const color = compStyles.lineColor || '#c8c8c8';
         const markerStartEl = document.getElementById('line-marker-start');
         const markerEndEl = document.getElementById('line-marker-end');
@@ -691,7 +691,8 @@ window.ConnectorEngine = (function() {
 
     const handleLineEditorInputEvent = (e) => {
         if (e.target.id === 'line-stroke-width') {
-            const val = parseFloat(e.target.value) || 1.6;
+            const fallbackWidth = selectedConnectorIds.length > 0 ? 1.6 : 1;
+            const val = parseFloat(e.target.value) || fallbackWidth;
             const txt = document.getElementById('txt-line-stroke-width');
             if (txt) txt.innerText = val;
             if (selectedConnectorIds.length > 0 && typeof window.updateSelectedStyle === 'function') {

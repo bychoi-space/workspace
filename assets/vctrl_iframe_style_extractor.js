@@ -458,6 +458,28 @@ if (!window.v4IframeStyleExtractorScript) {
         const showCursorText = cursorContainer ? (cursorContainer.getAttribute('data-show-text') !== 'false') : true;
         const cursorBadgeStyle = cursorContainer ? (cursorContainer.getAttribute('data-badge-style') || 'dark') : 'dark';
 
+        // Review Rating Atom Detection
+        const isRating = isGroup ? false : (!!c.querySelector('.v4-rating-container') || c.classList.contains('v4-rating-container'));
+        const ratingContainer = isGroup ? null : (c.querySelector('.v4-rating-container') || (isRating ? c : null));
+        const ratingMode = ratingContainer ? (ratingContainer.getAttribute('data-rating-mode') || 'single') : 'single';
+        const rawRatingScore = ratingContainer ? parseFloat(ratingContainer.getAttribute('data-score')) : NaN;
+        const ratingScore = !isNaN(rawRatingScore) ? Math.max(0, Math.min(5, rawRatingScore)) : 4.8;
+        const ratingScoreEl = ratingContainer ? ratingContainer.querySelector('.v4-rating-score') : null;
+        const ratingScoreText = ratingContainer
+            ? (ratingContainer.getAttribute('data-score-text') || (ratingScoreEl ? (ratingScoreEl.innerText || '').trim() : '') || ratingScore.toFixed(1))
+            : '4.8';
+        const ratingShowCount = ratingContainer ? (ratingContainer.getAttribute('data-show-count') === 'true') : false;
+        const ratingCountEl = ratingContainer ? ratingContainer.querySelector('.v4-rating-count') : null;
+        const ratingCountText = ratingContainer
+            ? (ratingContainer.getAttribute('data-count-text') !== null ? ratingContainer.getAttribute('data-count-text') : ((ratingCountEl ? (ratingCountEl.innerText || '').trim() : '') || '(128)'))
+            : '(128)';
+        const ratingStarColor = ratingContainer ? (ratingContainer.getAttribute('data-star-color') || '#323232') : '#323232';
+        const ratingEmptyColor = ratingContainer ? (ratingContainer.getAttribute('data-empty-color') || '#e5e7eb') : '#e5e7eb';
+        const ratingTextColor = ratingContainer ? (ratingContainer.getAttribute('data-text-color') || '#050505') : '#050505';
+        const ratingCountColor = ratingContainer ? (ratingContainer.getAttribute('data-count-color') || '#64748b') : '#64748b';
+        const ratingStarSize = ratingContainer ? (parseInt(ratingContainer.getAttribute('data-star-size'), 10) || 16) : 16;
+        const ratingFontSize = ratingContainer ? (parseInt(ratingContainer.getAttribute('data-font-size'), 10) || 14) : 14;
+
         // Admin Settings Atom Detection
         const isAdminSettings = isGroup ? false : (!!c.querySelector('.v4-admin-settings-container') || c.classList.contains('v4-admin-settings-container'));
         const adminSettingsContainer = isGroup ? null : (c.querySelector('.v4-admin-settings-container') || (isAdminSettings ? c : null));
@@ -480,7 +502,7 @@ if (!window.v4IframeStyleExtractorScript) {
         }
 
         return {
-            refs: { alertContainer, popupContainer, accordionContainer, tabContainer, gridContainer, cursorContainer, adminSettingsContainer, isGrid },
+            refs: { alertContainer, popupContainer, accordionContainer, tabContainer, gridContainer, cursorContainer, ratingContainer, adminSettingsContainer, isGrid },
             props: {
                 isPopup, popupTitle, popupShowClose, popupHeaderBg, popupHeaderColor, popupBodyBg, popupBorderColor, popupRadius,
                 isAlert, alertMessage, alertBtnCount, alertBtnText1, alertBtnText2, alertBtnText3, alertBtnStyle1, alertBtnStyle2, alertBtnStyle3, alertShowDesc, alertDesc,
@@ -490,7 +512,9 @@ if (!window.v4IframeStyleExtractorScript) {
                 isAdminSettings, adminRowCount, adminShowGroupHeader, adminGroupHeaderTitle, adminGroupHeaderBg, adminGroupHeaderColor, adminLabelWidth,
                 ...adminRowData,
                 adminRowHeight: adminSettingsContainer ? parseInt(adminSettingsContainer.getAttribute('data-row-height')) || 44 : 44,
-                isCursor, cursorType, cursorText, showText: showCursorText, badgeStyle: cursorBadgeStyle
+                isCursor, cursorType, cursorText, showText: showCursorText, badgeStyle: cursorBadgeStyle,
+                isRating, ratingMode, ratingScore, ratingScoreText, ratingShowCount, ratingCountText,
+                ratingStarColor, ratingEmptyColor, ratingTextColor, ratingCountColor, ratingStarSize, ratingFontSize
             }
         };
     };
@@ -511,15 +535,15 @@ if (!window.v4IframeStyleExtractorScript) {
             lineMarkerStart: shape && shape.classList.contains('v4-shape-line') ? (shape.getAttribute('data-marker-start') || '') : '',
             lineMarkerEnd: shape && shape.classList.contains('v4-shape-line') ? (shape.getAttribute('data-marker-end') || '') : '',
             lineThickness: (function() {
-                if (!shape || !shape.classList.contains('v4-shape-line')) return 1.6;
+                if (!shape || !shape.classList.contains('v4-shape-line')) return 1;
                 const attrWidth = shape.getAttribute('data-line-width');
-                if (attrWidth) return parseFloat(attrWidth) || 1.6;
+                if (attrWidth) return parseFloat(attrWidth) || 1;
                 const lineEl = shape.querySelector('line');
                 if (lineEl) {
                     const sw = lineEl.style.strokeWidth || lineEl.getAttribute('stroke-width');
-                    if (sw) return parseFloat(sw) || 1.6;
+                    if (sw) return parseFloat(sw) || 1;
                 }
-                return 1.6;
+                return 1;
             })(),
             lineColor: (function() {
                 if (!shape || !shape.classList.contains('v4-shape-line')) return '#c8c8c8';
@@ -551,6 +575,14 @@ if (!window.v4IframeStyleExtractorScript) {
             isMotion: isMotion,
             isMedia: isMedia,
             isIcon: !!icon,
+            supportsIconFill: !!(icon && icon.tagName && icon.tagName.toLowerCase() === 'svg' && !icon.classList.contains('v4-logo-img') && !c.querySelector('.v4-checkbox-container, .v4-radio-container, .v4-cursor-container, .v4-rating-container')),
+            iconFillStyle: (function() {
+                if (!icon || !icon.tagName || icon.tagName.toLowerCase() !== 'svg' || icon.classList.contains('v4-logo-img')) return 'outline';
+                const attrMode = icon.getAttribute('data-icon-fill');
+                if (attrMode === 'filled' || attrMode === 'outline') return attrMode;
+                const rawFill = icon.style.fill || icon.getAttribute('fill') || '';
+                return (rawFill && rawFill !== 'none' && rawFill !== 'transparent') ? 'filled' : 'outline';
+            })(),
             isImage: isImage,
             isImageShape: !!((shape && shape.classList.contains('v4-shape-image')) || c.classList.contains('v4-shape-image')),
             isCropped: (function() {
@@ -835,7 +867,8 @@ if (!window.v4IframeStyleExtractorScript) {
         const isIllustration = isGroup ? false : !!c.querySelector('.v4-illustration-container');
         const isMotion = isGroup ? false : !!c.querySelector('.v4-motion-container');
         const isMedia = isIllustration || isMotion;
-        const icon = isGroup ? null : (c.querySelector('.bychoi-icon') || (!isMedia && !shape && !table && c.querySelector('img')));
+        const isRatingEarly = isGroup ? false : (!!c.querySelector('.v4-rating-container') || c.classList.contains('v4-rating-container'));
+        const icon = (isGroup || isRatingEarly) ? null : (c.querySelector('.bychoi-icon') || (!isMedia && !shape && !table && c.querySelector('img')));
         const textCell = isGroup ? null : c.querySelector('.v4-editable-cell');
         const isPin = isGroup ? false : (c.classList.contains('text-marker') || c.classList.contains('pin-marker') || c.classList.contains('v4-text-box') || c.classList.contains('v4-text-shape'));
         const isImage = isGroup ? false : (
@@ -878,12 +911,13 @@ if (!window.v4IframeStyleExtractorScript) {
         if (icon) {
             const poly = icon.querySelector('polyline, path, line, polygon, rect, circle');
             const dot = icon.querySelector('.v4-radio div, .v4-radio-dot');
+            const cleanCol = (v) => (v && v !== 'currentColor' && v !== 'none' && v !== 'inherit') ? v : '';
             if (poly) {
-                detectedIconColor = poly.style.stroke || poly.getAttribute('stroke') || icon.style.color || _getVal(icon, "color") || "";
+                detectedIconColor = cleanCol(poly.style.stroke) || cleanCol(poly.getAttribute('stroke')) || cleanCol(icon.style.color) || cleanCol(_getVal(icon, "color")) || "";
             } else if (dot) {
                 detectedIconColor = dot.style.backgroundColor || _getVal(dot, "backgroundColor") || "";
             } else {
-                detectedIconColor = icon.style.color || icon.getAttribute('stroke') || _getVal(icon, "color") || "";
+                detectedIconColor = cleanCol(icon.style.color) || cleanCol(icon.getAttribute('stroke')) || cleanCol(_getVal(icon, "color")) || "";
             }
         }
 

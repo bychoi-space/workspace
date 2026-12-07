@@ -46,6 +46,7 @@ const ENGINE_SCRIPT_REGISTRY = [
     { name: 'UIAtomsInputs', key: 'v4UIAtomsInputsScript' },
     { name: 'UIAtomsWebEditor', key: 'v4UIAtomsWebEditorScript' },
     { name: 'UIAtomsCursor', key: 'v4UIAtomsCursorScript' },
+    { name: 'UIAtomsRating', key: 'v4UIAtomsRatingScript' },
     { name: 'DesignSystemAtoms', key: 'v4DesignSystemAtomsScript' },
     { name: 'DesignSystemShapesTables', key: 'v4DesignSystemShapesTablesScript' },
     { name: 'DesignSystem', key: 'v4DesignSystemScript' },

@@ -124,7 +124,7 @@ window.v4ObjectShapeScript = `
             const curW = s.offsetWidth || parseFloat(s.style.width) || 200;
             const curH = s.offsetHeight || parseFloat(s.style.height) || 2;
             const curLen = Math.max(curW, curH, 10);
-            const th = parseFloat(t.getAttribute('data-line-width')) || 1.6;
+            const th = parseFloat(t.getAttribute('data-line-width')) || 1;
             if (style.lineDir === 'vertical') {
                 s.style.width = Math.max(th, 2) + 'px';
                 s.style.height = curLen + 'px';
@@ -160,7 +160,7 @@ window.v4ObjectShapeScript = `
         }
 
         if (style.lineThickness !== undefined) {
-            const th = parseFloat(style.lineThickness) || 1.6;
+            const th = parseFloat(style.lineThickness) || 1;
             t.setAttribute('data-line-width', th);
             if (lineEl) {
                 lineEl.style.strokeWidth = th;
@@ -409,7 +409,7 @@ window.v4ObjectShapeScript = `
     function _syncSvgAndWebpageStrokeFill(t, shape, svgShape, isSvgContainer, style) {
         if (svgShape) {
             if (t.classList.contains('v4-shape-line')) {
-                const curLineWidth = t.getAttribute('data-line-width') || '1.6';
+                const curLineWidth = t.getAttribute('data-line-width') || '1';
                 const lineStyleColor = style && (style.lineColor !== undefined ? style.lineColor : (style.stroke !== undefined ? style.stroke : style.borderColor));
                 const curLineColor = lineStyleColor !== undefined ? lineStyleColor : (t.getAttribute('data-line-color') || '#c8c8c8');
                 svgShape.style.strokeWidth = curLineWidth;

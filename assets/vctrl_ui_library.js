@@ -57,6 +57,7 @@
             if (typeof window.initCursorEvents === 'function') window.initCursorEvents();
             if (typeof window.initWebEditorEvents === 'function') window.initWebEditorEvents();
             else if (window.InspectorAtoms && typeof window.InspectorAtoms.bindWebEditorEvents === 'function') window.InspectorAtoms.bindWebEditorEvents();
+            if (window.InspectorRating && typeof window.InspectorRating.init === 'function') window.InspectorRating.init();
             if (window.InspectorPopup && typeof window.InspectorPopup.init === 'function') window.InspectorPopup.init();
             if (typeof window.initV4AddonEventListeners === 'function') window.initV4AddonEventListeners();
         }
@@ -93,7 +94,7 @@
         }
 
         // Try to load HTML blocks asynchronously
-        const uiVer = '?v=V516_MULTI_CHOICE_ATOMS';
+        const uiVer = '?v=V520_REVIEW_RATING';
         const res1 = await loadUIBlock('assets/ui_library/inspector_panels.html' + uiVer, 'inspector-panels-storage', false);
         const res2 = await loadUIBlock('assets/ui_library/atomic_cards.html' + uiVer, 'atomic-library-container', false);
         const res3 = await loadUIBlock('assets/ui_library/icon_cards.html' + uiVer, 'icon-library-container', false);

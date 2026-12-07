@@ -386,5 +386,27 @@ window.V4_COMPONENT_LIBRARY.atoms = [
                     </div>
                 </div>
             </div>`
+        },
+        {
+            id: 'v4-atom-rating',
+            name: 'Review Rating',
+            koName: '리뷰 별점 평균점수 평점 별표 후기 star rating score',
+            category: 'Atoms',
+            width: '56px',
+            height: '24px',
+            previewHtml: `<div style="display:inline-flex; align-items:center; gap:3px; font-family:inherit;"><svg viewBox="0 0 24 24" width="13" height="13" fill="#323232"><path d="M12 2.2c.38 0 .73.21.9.55l2.38 4.82 5.32.77c.38.06.69.32.81.68.12.36.02.76-.25 1.03l-3.85 3.75.91 5.3c.06.37-.09.75-.4.97-.31.22-.71.25-1.05.07L12 17.64l-4.77 2.5c-.34.18-.74.15-1.05-.07-.31-.22-.46-.6-.4-.97l.91-5.3-3.85-3.75c-.27-.27-.37-.67-.25-1.03.12-.36.43-.62.81-.68l5.32-.77 2.38-4.82c.17-.34.52-.55.9-.55z"></path></svg><span style="font-size:11px; font-weight:700; color:#050505;">4.8</span></div>`,
+            html: `
+            <div class="v4-rating-container" data-rating-mode="single" data-score="4.8" data-score-text="4.8" data-show-count="false" data-count-text="(128)" data-star-color="#323232" data-empty-color="#e5e7eb" data-text-color="#050505" data-count-color="#64748b" data-star-size="16" data-font-size="14" style="display: inline-flex; align-items: center; gap: 4px; width: 100%; height: 100%; box-sizing: border-box; font-family: inherit; pointer-events: auto; user-select: none; white-space: nowrap;">
+                <div class="v4-rating-stars" style="display: inline-flex; align-items: center; gap: 2px; flex-shrink: 0; pointer-events: none;">
+                    <span class="v4-rating-star-slot" style="position: relative; width: 16px; height: 16px; display: inline-flex; flex-shrink: 0;">
+                        <svg class="v4-rating-star-svg v4-rating-star-base" viewBox="0 0 24 24" style="width: 16px; height: 16px; display: block; flex-shrink: 0;"><path d="M12 2.2c.38 0 .73.21.9.55l2.38 4.82 5.32.77c.38.06.69.32.81.68.12.36.02.76-.25 1.03l-3.85 3.75.91 5.3c.06.37-.09.75-.4.97-.31.22-.71.25-1.05.07L12 17.64l-4.77 2.5c-.34.18-.74.15-1.05-.07-.31-.22-.46-.6-.4-.97l.91-5.3-3.85-3.75c-.27-.27-.37-.67-.25-1.03.12-.36.43-.62.81-.68l5.32-.77 2.38-4.82c.17-.34.52-.55.9-.55z" fill="#e5e7eb"></path></svg>
+                        <span class="v4-rating-star-fill-clip" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; overflow: hidden; display: block;">
+                            <svg class="v4-rating-star-svg v4-rating-star-fg" viewBox="0 0 24 24" style="width: 16px; height: 16px; display: block; flex-shrink: 0;"><path d="M12 2.2c.38 0 .73.21.9.55l2.38 4.82 5.32.77c.38.06.69.32.81.68.12.36.02.76-.25 1.03l-3.85 3.75.91 5.3c.06.37-.09.75-.4.97-.31.22-.71.25-1.05.07L12 17.64l-4.77 2.5c-.34.18-.74.15-1.05-.07-.31-.22-.46-.6-.4-.97l.91-5.3-3.85-3.75c-.27-.27-.37-.67-.25-1.03.12-.36.43-.62.81-.68l5.32-.77 2.38-4.82c.17-.34.52-.55.9-.55z" fill="#323232"></path></svg>
+                        </span>
+                    </span>
+                </div>
+                <span contenteditable="true" class="v4-editable-cell v4-rating-score" style="font-size: 14px; font-weight: 600; color: #050505; line-height: 1.2; outline: none; font-family: inherit; font-variant-numeric: tabular-nums; white-space: nowrap; flex-shrink: 0; user-select: text; -webkit-user-select: text;">4.8</span>
+                <span contenteditable="true" class="v4-editable-cell v4-rating-count" style="display: none; font-size: 13px; font-weight: 400; color: #64748b; line-height: 1.2; outline: none; font-family: inherit; font-variant-numeric: tabular-nums; white-space: nowrap; flex-shrink: 0; user-select: text; -webkit-user-select: text;">(128)</span>
+            </div>`
         }
 ];

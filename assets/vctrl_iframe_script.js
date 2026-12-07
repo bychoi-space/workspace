@@ -764,6 +764,7 @@ window.v4Script = `
             if (el.querySelector('.v4-tab-container') || el.classList.contains('v4-tab-container')) return 'tab';
             if (el.querySelector('.v4-admin-settings-container') || el.classList.contains('v4-admin-settings-container')) return 'admin-settings';
             if (el.querySelector('.v4-cursor-container') || el.classList.contains('v4-cursor-container')) return 'cursor';
+            if (el.querySelector('.v4-rating-container') || el.classList.contains('v4-rating-container')) return 'rating';
             if (el.querySelector('table')) return 'table';
             if (el.querySelector('.bychoi-icon') || el.querySelector('svg') || el.classList.contains('bychoi-icon')) return 'icon';
             return 'other';
@@ -1374,6 +1375,57 @@ window.v4Script = `
         'BYCHOI_UPDATE_STYLE': function(d) {
             if (typeof window.v4GlobalStyleHandler === 'function') {
                 window.v4GlobalStyleHandler(d);
+            }
+        },
+
+        'BYCHOI_UPDATE_ICON_FILL': function(d) {
+            if (!d) return;
+            var targetEls = [];
+            if (d.ids && Array.isArray(d.ids) && d.ids.length > 0) {
+                d.ids.forEach(function(id) {
+                    var el = document.getElementById(id);
+                    if (el && el.classList.contains('bychoi-component')) targetEls.push(el);
+                });
+            }
+            if (targetEls.length === 0) {
+                var single = (d.id ? document.getElementById(d.id) : null) || document.querySelector('.bychoi-component.selected');
+                if (single) targetEls.push(single);
+            }
+            if (targetEls.length === 0) return;
+
+            var nextMode = (d.fillStyle === 'filled') ? 'filled' : 'outline';
+            if (window.V4UndoManager) window.V4UndoManager.saveState();
+
+            targetEls.forEach(function(compEl) {
+                var svg = compEl.querySelector('svg.bychoi-icon:not(.v4-logo-img)') || ((compEl.tagName && compEl.tagName.toLowerCase() === 'svg') ? compEl : null);
+                if (!svg) return;
+                svg.setAttribute('data-icon-fill', nextMode);
+                if (nextMode === 'filled') {
+                    svg.setAttribute('fill', 'currentColor');
+                    svg.style.fill = 'currentColor';
+                    svg.querySelectorAll('polygon, path, rect, circle').forEach(function(part) {
+                        if (part.getAttribute('fill') === 'none') part.removeAttribute('fill');
+                        if (part.style && part.style.fill === 'none') part.style.fill = '';
+                    });
+                    svg.querySelectorAll('polyline, line').forEach(function(openLine) {
+                        openLine.setAttribute('fill', 'none');
+                    });
+                } else {
+                    svg.setAttribute('fill', 'none');
+                    svg.style.fill = 'none';
+                    svg.querySelectorAll('polygon, path, rect, circle, polyline, line').forEach(function(part) {
+                        if (part.getAttribute('fill') === 'currentColor') part.removeAttribute('fill');
+                        if (part.style && part.style.fill === 'currentColor') part.style.fill = '';
+                    });
+                }
+                if (typeof window.updateHandles === 'function') window.updateHandles(compEl);
+            });
+
+            markDirty();
+            if (targetEls.length > 0 && typeof window._getCompStyles === 'function') {
+                notifyParent(Object.assign({
+                    type: 'BYCHOI_COMP_RESIZED'
+                }, window._getCompStyles(targetEls[0])));
             }
         },
 

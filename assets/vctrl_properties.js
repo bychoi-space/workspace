@@ -373,7 +373,7 @@
     function syncAllColors(s) {
         const colorInputs = document.querySelectorAll('.v4-color-input');
         colorInputs.forEach(input => {
-            if (input.id === 'prop-admin-group-header-bg' || input.id === 'prop-admin-group-header-color' || input.id === 'line-stroke-color') {
+            if (input.id === 'prop-admin-group-header-bg' || input.id === 'prop-admin-group-header-color' || input.id === 'line-stroke-color' || input.closest('#rating-inspector-section')) {
                 return;
             }
             const prop = input.dataset.prop;
@@ -634,8 +634,9 @@
             return;
         }
         if (e.target.classList.contains('v4-color-input')) {
-            if (e.target.id === 'shape-bg-color' || e.target.id === 'shape-bg-opacity') return;
+            if (e.target.id === 'shape-bg-color' || e.target.id === 'shape-bg-opacity' || e.target.closest('#rating-inspector-section')) return;
             const prop = e.target.dataset.prop;
+            if (!prop) return;
             const value = e.target.value;
             const wrapper = e.target.closest('.v4-color-wrapper');
             if (wrapper) wrapper.classList.remove('transparent-active');
@@ -714,6 +715,33 @@
                 if (wrapper) wrapper.classList.add('transparent-active');
             }
             applyStyle(prop, 'transparent');
+            return;
+        }
+
+        const iconFillBtn = e.target.closest('#btn-icon-style-outline, #btn-icon-style-filled');
+        if (iconFillBtn) {
+            const targetIds = getActiveTargetIds();
+            const iframeWin = (window.DOM && window.DOM.iframe && window.DOM.iframe.contentWindow) || (document.getElementById('main-iframe') || document.getElementById('screen-iframe'))?.contentWindow;
+            if (targetIds.length === 0 || !iframeWin) return;
+            const nextMode = iconFillBtn.dataset.fillMode === 'filled' ? 'filled' : 'outline';
+            const btnOutline = document.getElementById('btn-icon-style-outline');
+            const btnFilled = document.getElementById('btn-icon-style-filled');
+            if (typeof window.highlightActive === 'function') {
+                if (btnOutline) window.highlightActive(btnOutline, nextMode === 'outline');
+                if (btnFilled) window.highlightActive(btnFilled, nextMode === 'filled');
+            } else {
+                if (btnOutline) btnOutline.classList.toggle('active', nextMode === 'outline');
+                if (btnFilled) btnFilled.classList.toggle('active', nextMode === 'filled');
+            }
+            if (window.state && window.state.selectedComponentStyles) {
+                window.state.selectedComponentStyles.iconFillStyle = nextMode;
+            }
+            MessageHub.send(iframeWin, 'BYCHOI_UPDATE_ICON_FILL', {
+                id: targetIds[0],
+                ids: targetIds,
+                fillStyle: nextMode
+            });
+            if (window.markAsDirty) window.markAsDirty();
             return;
         }
 

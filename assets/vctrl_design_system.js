@@ -69,6 +69,7 @@ window.v4DesignSystemScript = `
         try { if (window.bindAdminSettingsEvents) window.bindAdminSettingsEvents(); } catch (e) { console.error("Error in bindAdminSettingsEvents:", e); }
         try { if (window.bindToggleEvents) window.bindToggleEvents(); } catch (e) { console.error("Error in bindToggleEvents:", e); }
         try { if (window.bindCursorEvents) window.bindCursorEvents(); } catch (e) { console.error("Error in bindCursorEvents:", e); }
+        try { if (window.bindRatingEvents) window.bindRatingEvents(); } catch (e) { console.error("Error in bindRatingEvents:", e); }
         try { if (window.bindWebEditorEvents) window.bindWebEditorEvents(); } catch (e) { console.error("Error in bindWebEditorEvents:", e); }
         try { if (window.bindSelectboxEvents) window.bindSelectboxEvents(); } catch (e) { console.error("Error in bindSelectboxEvents:", e); }
         try { if (window.bindIaTreeTables) window.bindIaTreeTables(); } catch (e) { console.error("Error in bindIaTreeTables:", e); }

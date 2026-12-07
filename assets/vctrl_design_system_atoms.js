@@ -47,7 +47,7 @@ window.v4DesignSystemAtomsScript = `
             '.v4-alert-container', '.v4-btn-container',
             '.v4-datepicker-container', '.v4-accordion-container',
             '.v4-grid-container', '.v4-admin-settings-container',
-            '.v4-toggle-container', '.v4-tab-container'
+            '.v4-toggle-container', '.v4-tab-container', '.v4-rating-container'
         ].join(', ');
 
         document.querySelectorAll('.bychoi-component').forEach(function(c) {

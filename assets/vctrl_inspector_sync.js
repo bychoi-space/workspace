@@ -24,7 +24,8 @@
         datepicker: { sec: 'datePickerPropSection', method: 'syncDatePicker', legacy: '_syncDatePickerProps' },
         toggle: { sec: 'togglePropSection', method: 'syncToggle', legacy: '_syncToggleProps' },
         cursor: { sec: 'cursorPropSection', secId: 'cursor-inspector-section', method: 'syncCursor', legacy: '_syncCursorProps' },
-        webeditor: { sec: 'webeditorPropSection', secId: 'webeditor-inspector-section', method: 'syncWebEditor', legacy: '_syncWebEditorProps' }
+        webeditor: { sec: 'webeditorPropSection', secId: 'webeditor-inspector-section', method: 'syncWebEditor', legacy: '_syncWebEditorProps' },
+        rating: { sec: 'ratingPropSection', secId: 'rating-inspector-section', method: 'syncRating', legacy: '_syncRatingProps' }
     };
 
     function _detectComponentType(compStyles) {
@@ -54,6 +55,7 @@
         if (compStyles.isAdminSettings) return 'admin-settings';
         if (compStyles.isTab) return 'tab';
         if (compStyles.isCursor) return 'cursor';
+        if (compStyles.isRating || compStyles.id === 'v4-atom-rating' || (compStyles.id && String(compStyles.id).indexOf('v4-atom-rating') === 0)) return 'rating';
         if (compStyles.isIllustration || compStyles.isMotion || compStyles.isMedia) return 'illustration';
         if (compStyles.isIcon) return 'icon';
         return 'comp';
@@ -164,7 +166,25 @@
     function _syncIconTypeProps(compStyles) {
         const DOM = window.DOM || {};
         if (DOM.iconPropSection) DOM.iconPropSection.style.display = 'block';
-        if (compStyles.isCheckbox || compStyles.isRadio) {
+        const fillGroup = document.getElementById('icon-fill-style-group');
+        const isChoice = !!(compStyles && (compStyles.isCheckbox || compStyles.isRadio));
+        const canFill = !isChoice && !!(compStyles && compStyles.supportsIconFill !== false);
+        if (fillGroup) {
+            fillGroup.style.display = canFill ? 'flex' : 'none';
+            if (canFill) {
+                const curMode = (compStyles && compStyles.iconFillStyle === 'filled') ? 'filled' : 'outline';
+                const btnOutline = document.getElementById('btn-icon-style-outline');
+                const btnFilled = document.getElementById('btn-icon-style-filled');
+                if (typeof window.highlightActive === 'function') {
+                    if (btnOutline) window.highlightActive(btnOutline, curMode === 'outline');
+                    if (btnFilled) window.highlightActive(btnFilled, curMode === 'filled');
+                } else {
+                    if (btnOutline) btnOutline.classList.toggle('active', curMode === 'outline');
+                    if (btnFilled) btnFilled.classList.toggle('active', curMode === 'filled');
+                }
+            }
+        }
+        if (isChoice) {
             if (DOM.checkboxRadioPropSection) DOM.checkboxRadioPropSection.style.display = 'block';
             if (!_isTypingInCheckboxRadioInspector() && typeof _syncCheckboxRadioProps === 'function') {
                 _syncCheckboxRadioProps(compStyles);
@@ -404,7 +424,8 @@
         'admin-settings': { title: '조회 조건 테이블', badge: 'QUERY' },
         'tab': { title: '탭 컨트롤러', badge: 'TAB' },
         'cursor': { title: '마우스 커서', badge: 'CURSOR' },
-        'webeditor': { title: '웹 에디터', badge: 'EDITOR' }
+        'webeditor': { title: '웹 에디터', badge: 'EDITOR' },
+        'rating': { title: '리뷰 별점 (평점)', badge: 'RATING' }
     };
 
     function _resolveShapeSubMeta(compStyles) {
@@ -798,6 +819,14 @@
         }
     }
 
+    function _syncRatingProps(comp) {
+        if (window.InspectorRating && typeof window.InspectorRating.sync === 'function') {
+            window.InspectorRating.sync(comp);
+        } else if (window.InspectorAtoms && typeof window.InspectorAtoms.syncRating === 'function') {
+            window.InspectorAtoms.syncRating(comp);
+        }
+    }
+
     // Expose Modular InspectorPropertySync Interface
     window.InspectorPropertySync = {
         detectComponentType: _detectComponentType,
@@ -827,6 +856,7 @@
         syncToggle: _syncToggleProps,
         syncDatePicker: _syncDatePickerProps,
         syncWebEditor: _syncWebEditorProps,
+        syncRating: _syncRatingProps,
         syncSliderNumberInputs: _syncSliderNumberInputs,
         resolveInspectorHeaderMeta: _resolveInspectorHeaderMeta,
         syncInspectorContextHeader: _syncInspectorContextHeader
@@ -854,4 +884,5 @@
     window._syncCheckboxRadioProps = _syncCheckboxRadioProps;
     window._syncDatePickerProps = _syncDatePickerProps;
     window._syncWebEditorProps = _syncWebEditorProps;
+    window._syncRatingProps = _syncRatingProps;
 })();

@@ -97,10 +97,16 @@ window.VCTRL_UI_FALLBACK_ATOMIC = `
             <span class="v4-card-atom-label">Mouse Cursor</span>
         </div>
 
-        <!-- Row 7: Rich Text Editor -->
+        <!-- Row 7: Rich Text Editor & Commerce Review Rating -->
         <div class="component-item v4-card v4-card-atom" onclick="insertV4ComponentById('v4-atom-webeditor')" data-ko="웹에디터 스마트에디터 리치텍스트 에디터 wysiwyg webeditor editor texteditor 게시판 글쓰기 본문">
             <span class="material-icons-outlined v4-card-atom-icon">edit_note</span>
             <span class="v4-card-atom-label">Web Editor</span>
+        </div>
+        <div class="component-item v4-card v4-card-atom" onclick="insertV4ComponentById('v4-atom-rating')" data-ko="별점 리뷰 평점 리뷰별점 평균점수 별표 후기점수 review rating star score">
+            <svg class="v4-card-atom-svg" viewBox="0 0 24 24" fill="var(--accent-light, #9e8cfc)" stroke="var(--accent-light, #9e8cfc)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2.2c.38 0 .73.21.9.55l2.38 4.82 5.32.77c.38.06.69.32.81.68.12.36.02.76-.25 1.03l-3.85 3.75.91 5.3c.06.37-.09.75-.4.97-.31.22-.71.25-1.05.07L12 17.64l-4.77 2.5c-.34.18-.74.15-1.05-.07-.31-.22-.46-.6-.4-.97l.91-5.3-3.85-3.75c-.27-.27-.37-.67-.25-1.03.12-.36.43-.62.81-.68l5.32-.77 2.38-4.82c.17-.34.52-.55.9-.55z"></path>
+            </svg>
+            <span class="v4-card-atom-label">Review Rating</span>
         </div>
 `;
 
@@ -783,7 +789,7 @@ window.VCTRL_UI_FALLBACK_ICON = `
         Rv</span>
 </div>
 <div class="component-item v4-card" onclick="insertAtomicComponent('icon', 'My Rv')"
-    data-ko="내 리뷰 내리뷰 후기목록 내가쓴리뷰 my review star"
+    data-ko="별 별표 별점 평점 내 리뷰 내리뷰 후기목록 내가쓴리뷰 my review star rating"
     style="background: rgba(56, 189, 248, 0.05); border: 1.6px solid rgba(56, 189, 248, 0.1) !important; border-radius: 8px; padding: 10px 4px; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; box-sizing: border-box; height: 76px; text-align: center;">
     <div
         style="width: 24px; height: 24px; display: flex; align-items: center; justify-content: center; overflow: visible;">
@@ -1543,9 +1549,9 @@ window.VCTRL_UI_FALLBACK_INSPECTOR = `
             </div>
         </div>
         <div class="prop-group">
-            <label class="v4-prop-label">선 두께 (Stroke)<span id="txt-line-stroke-width" class="d-none">1.6</span></label>
+            <label class="v4-prop-label">선 두께 (Stroke)<span id="txt-line-stroke-width" class="d-none">1</span></label>
             <div class="v4-prop-input-wrap">
-                <input type="number" id="line-stroke-width" min="0.5" max="20" step="0.5" value="1.6"
+                <input type="number" id="line-stroke-width" min="0.5" max="20" step="0.5" value="1"
                     class="v4-prop-input v4-prop-input-styled">
                 <span class="v4-prop-unit">px</span>
             </div>
@@ -1685,6 +1691,13 @@ window.VCTRL_UI_FALLBACK_INSPECTOR = `
                     <span class="v4-prop-unit">px</span>
                 </div>
             </div>
+        </div>
+    </div>
+    <div class="prop-group v4-section-header mb-10" id="icon-fill-style-group">
+        <label class="v4-prop-label mb-0">채움 스타일 (Style)</label>
+        <div class="v4-flex-gap-4" style="width: 112px;">
+            <button type="button" id="btn-icon-style-outline" class="v4-inspector-btn v4-inspector-toggle-btn active" data-fill-mode="outline" title="외곽선 아이콘 (Outline)">선형</button>
+            <button type="button" id="btn-icon-style-filled" class="v4-inspector-btn v4-inspector-toggle-btn" data-fill-mode="filled" title="내부 채움 아이콘 (Filled)">채움</button>
         </div>
     </div>
     <div class="prop-group">
@@ -3650,6 +3663,114 @@ window.VCTRL_UI_FALLBACK_INSPECTOR = `
             inputmode="url" placeholder="https:// 이동할 외부 URL 입력" autocomplete="off" spellcheck="false">
     </div>
     <p class="v4-link-helper-note">뷰어·발표: 클릭 시 새 탭 이동 · 편집: Ctrl+클릭</p>
+</div>
+
+<!-- rating-inspector-section -->
+<div class="v4-card-section mt-12" id="rating-inspector-section" style="display: none;">
+    <div class="v4-section-header">
+        <span class="v4-section-header-title">REVIEW RATING PROPERTIES</span>
+    </div>
+    <!-- Unified Position & Dimensions -->
+    <div class="v4-dimensions-group prop-group v4-prop-group-divider">
+        <div class="v4-prop-grid-2 mb-8 v4-position-row">
+            <div class="prop-subgroup">
+                <label class="v4-unified-label v4-prop-label bold" data-prop="left">가로 위치 (X)</label>
+                <div class="v4-prop-input-wrap">
+                    <input type="number" id="prop-left-rating" class="v4-prop-input v4-prop-input-styled" data-prop="left" value="0" placeholder="0">
+                    <span class="v4-prop-unit">px</span>
+                </div>
+            </div>
+            <div class="prop-subgroup">
+                <label class="v4-unified-label v4-prop-label bold" data-prop="top">세로 위치 (Y)</label>
+                <div class="v4-prop-input-wrap">
+                    <input type="number" id="prop-top-rating" class="v4-prop-input v4-prop-input-styled" data-prop="top" value="0" placeholder="0">
+                    <span class="v4-prop-unit">px</span>
+                </div>
+            </div>
+        </div>
+        <div class="v4-prop-grid-2">
+            <div class="prop-subgroup">
+                <label class="v4-unified-label v4-prop-label bold" data-prop="width">가로 크기 (W)</label>
+                <div class="v4-prop-input-wrap">
+                    <input type="number" id="prop-width-rating" class="v4-prop-input v4-prop-input-styled" data-prop="width" value="56" min="1" placeholder="Auto">
+                    <span class="v4-prop-unit">px</span>
+                </div>
+            </div>
+            <div class="prop-subgroup">
+                <label class="v4-unified-label v4-prop-label bold" data-prop="height">세로 크기 (H)</label>
+                <div class="v4-prop-input-wrap">
+                    <input type="number" id="prop-height-rating" class="v4-prop-input v4-prop-input-styled" data-prop="height" value="24" min="1" placeholder="Auto">
+                    <span class="v4-prop-unit">px</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Display Mode -->
+    <div class="prop-group mb-10">
+        <label class="v4-prop-label">표시 형태 (Display Mode)</label>
+        <select id="prop-rating-mode" class="v4-prop-select">
+            <option value="single">단일 별 + 평균 점수 (4.8)</option>
+            <option value="five">5개 별 게이지 + 평균 점수</option>
+            <option value="stars">5개 별 게이지 단독</option>
+        </select>
+    </div>
+
+    <!-- Average Score (0.0 ~ 5.0, Partial Decimal Fill) -->
+    <div class="prop-group mb-10 top-divider-sm">
+        <div class="v4-section-header mb-6">
+            <label class="v4-prop-label mb-0">평균 점수 (<span id="txt-rating-score">4.8</span> / 5.0)</label>
+            <input type="number" id="prop-rating-score" class="v4-prop-input-base" style="width: 64px; height: 26px; padding: 2px 6px; text-align: center;" min="0" max="5" step="0.1" value="4.8">
+        </div>
+        <input type="range" id="prop-rating-score-slider" class="v4-range-slider" min="0" max="5" step="0.1" value="4.8">
+    </div>
+
+    <!-- Star Size & Font Size -->
+    <div class="v4-prop-grid-2 mb-10 top-divider-sm">
+        <div class="prop-subgroup">
+            <label class="v4-prop-label">별 크기 (<span id="txt-rating-star-size">16</span>px)</label>
+            <input type="number" id="prop-rating-star-size" class="v4-prop-input-base pad-6-10" min="12" max="48" step="1" value="16">
+        </div>
+        <div class="prop-subgroup">
+            <label class="v4-prop-label">점수 폰트 (<span id="txt-rating-font-size">14</span>px)</label>
+            <input type="number" id="prop-rating-font-size" class="v4-prop-input-base pad-6-10" min="13" max="48" step="1" value="14">
+        </div>
+    </div>
+
+    <!-- Review Count Toggle ([Y] [N]) -->
+    <div class="prop-group v4-section-header mb-8 top-divider-sm">
+        <label class="v4-prop-label mb-0">리뷰 건수 표시 (Count)</label>
+        <div class="v4-flex-gap-4 w-84">
+            <button type="button" id="btn-rating-count-y" class="v4-inspector-btn v4-inspector-toggle-btn">Y</button>
+            <button type="button" id="btn-rating-count-n" class="v4-inspector-btn v4-inspector-toggle-btn active">N</button>
+        </div>
+    </div>
+    <div class="prop-group mb-10" id="rating-count-text-group" style="display: none;">
+        <label class="v4-prop-label">건수 텍스트 (Count Text)</label>
+        <input type="text" id="prop-rating-count-text" class="v4-prop-input-base pad-6-10" value="(128)" placeholder="예: (128) 또는 리뷰 128개">
+    </div>
+
+    <!-- 3-Column Color Controls -->
+    <div class="v4-prop-grid-3 gap-8 top-divider-sm">
+        <div class="prop-group mb-0">
+            <label class="v4-prop-label">별 채움색</label>
+            <div class="v4-color-wrapper v4-checkerboard-bg v4-prop-input-h26" id="rating-star-color-wrapper">
+                <input type="color" id="prop-rating-star-color" class="v4-color-input" value="#323232">
+            </div>
+        </div>
+        <div class="prop-group mb-0">
+            <label class="v4-prop-label">빈 별색</label>
+            <div class="v4-color-wrapper v4-checkerboard-bg v4-prop-input-h26" id="rating-empty-color-wrapper">
+                <input type="color" id="prop-rating-empty-color" class="v4-color-input" value="#e5e7eb">
+            </div>
+        </div>
+        <div class="prop-group mb-0">
+            <label class="v4-prop-label">점수 글자색</label>
+            <div class="v4-color-wrapper v4-checkerboard-bg v4-prop-input-h26" id="rating-text-color-wrapper">
+                <input type="color" id="prop-rating-text-color" class="v4-color-input" value="#050505">
+            </div>
+        </div>
+    </div>
 </div>
 `;
 

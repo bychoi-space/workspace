@@ -152,6 +152,14 @@ window.v4DesignSystemShapesTablesScript = `
                 if (!s.classList.contains('v4-shape-wave') && !s.classList.contains('v4-shape-line')) {
                     s.style.setProperty('border-width', '0px', 'important');
                 }
+                if (s.classList.contains('v4-shape-line') && !s.hasAttribute('data-line-dir')) {
+                    const comp = s.closest('.bychoi-component') || s;
+                    const cw = parseFloat(comp.style.width) || comp.offsetWidth || 0;
+                    const ch = parseFloat(comp.style.height) || comp.offsetHeight || 0;
+                    if (cw > 0 || ch > 0) {
+                        s.setAttribute('data-line-dir', ch > cw ? 'vertical' : 'horizontal');
+                    }
+                }
                 if (s.classList.contains('v4-shape-arrow')) {
                     const svg = s.querySelector('svg');
                     const comp = s.closest('.bychoi-component') || s;

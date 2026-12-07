@@ -418,7 +418,7 @@ window.v4DragResizeScript = `
                 
                 if (shapeLine) {
                     const isVert = shapeLine.getAttribute('data-line-dir') === 'vertical';
-                    const th = parseFloat(shapeLine.getAttribute('data-line-width')) || 1.6;
+                    const th = parseFloat(shapeLine.getAttribute('data-line-width')) || 1;
                     if (isVert) {
                         nw = Math.max(th, 2);
                     } else {

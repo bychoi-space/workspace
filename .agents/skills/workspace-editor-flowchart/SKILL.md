@@ -19,7 +19,8 @@ description: Use when creating or editing Workspace Editor process screens, flow
 - **Line Components (`.v4-shape-line`)**:
   - **Direction**: `data-line-dir="horizontal"` (default) or `"vertical"`.
   - **Styles**: `data-line-style="solid"` (default), `"dashed"` (`stroke-dasharray: 6 4`), or `"dotted"` (`stroke-dasharray: 1 5; stroke-linecap: round`).
-  - **Standard Thickness**: `data-line-width="1.6"` (`stroke-width: 1.6`) default.
+  - **Standard Thickness**: `data-line-width="1"` (`stroke-width: 1`) default.
+  - **Edit-Mode Hit Area**: `html:not([data-v4-present-mode="true"]) .v4-shape-line::before` expands perpendicular click hit-area by `±8px` (`18px` total click span) without mutating logical `2px` layout dimensions.
 - **Dedicated Shapes (`.v4-shape-diamond`, `.v4-shape-arrow`, `.v4-shape-triangle`)**:
   - Keep all shape borders at the standard **`1.6px`**.
   - Internal text must be encapsulated inside `.v4-shape-text-content` or `.v4-shape-text-overlay` with `.v4-editable-cell` to protect SVG paths from editor destruction.

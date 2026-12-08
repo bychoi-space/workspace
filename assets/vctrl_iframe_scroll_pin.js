@@ -27,9 +27,39 @@ window.v4ScrollPinScript = `
 
     var ScrollPinEngine = {
         boundContainers: new Set(),
+        boundInputs: new Set(),
         scrollAreaStates: new WeakMap(),
         isRafPending: false,
         observer: null,
+
+        resolveMaxScrollTop: function(el, scrollArea) {
+            if (!scrollArea || scrollArea === window || scrollArea === document.body || scrollArea === document.documentElement || scrollArea === document.scrollingElement) {
+                return Infinity;
+            }
+            var inner = (el && el.closest) ? el.closest('.mobile-content-inner, .pc-content-inner') : null;
+            if (!inner && scrollArea.querySelector) {
+                inner = scrollArea.querySelector('.mobile-content-inner, .pc-content-inner');
+            }
+            if (!inner) return Infinity;
+
+            var viewportH = scrollArea.clientHeight || 810;
+            var configuredH = 0;
+            var col = inner.closest ? inner.closest('.frame-column') : null;
+            if (col) {
+                var hInput = col.querySelector('.mobile-height-input, .pc-height-input, .frame-label-input');
+                if (hInput) {
+                    var rawVal = (hInput.value !== undefined && hInput.value !== '') ? hInput.value : hInput.getAttribute('value');
+                    var parsedInput = parseInt(rawVal, 10);
+                    if (!isNaN(parsedInput) && parsedInput > 0) {
+                        configuredH = Math.max(viewportH, parsedInput) + 2;
+                    }
+                }
+            }
+            var inlineMinH = parseFloat(inner.style && inner.style.minHeight) || 0;
+            var boxH = inner.offsetHeight || 0;
+            var frameH = configuredH > 0 ? configuredH : (inlineMinH || boxH || viewportH);
+            return Math.max(0, frameH - viewportH);
+        },
 
         getScrollAreaState: function(container) {
             if (!container || (typeof container !== 'object' && typeof container !== 'function')) {
@@ -67,7 +97,13 @@ window.v4ScrollPinScript = `
 
         onContainerScroll: function(container) {
             var state = this.getScrollAreaState(container);
-            var currentScrollTop = container.scrollTop || 0;
+            var rawScrollTop = container.scrollTop || 0;
+            var maxScroll = this.resolveMaxScrollTop(null, container);
+            if (isFinite(maxScroll) && rawScrollTop > maxScroll + 0.5) {
+                try { container.scrollTop = maxScroll; } catch(e) {}
+                rawScrollTop = maxScroll;
+            }
+            var currentScrollTop = Math.max(0, isFinite(maxScroll) ? Math.min(rawScrollTop, maxScroll) : rawScrollTop);
             var delta = currentScrollTop - state.lastScrollTop;
 
             if (currentScrollTop <= 30) {
@@ -126,6 +162,17 @@ window.v4ScrollPinScript = `
                         self.onContainerScroll(container);
                         self.scheduleUpdate();
                     }, { passive: true });
+                }
+            });
+            var heightInputs = document.querySelectorAll('.mobile-height-input, .pc-height-input, .frame-label-input');
+            heightInputs.forEach(function(inp) {
+                if (!self.boundInputs.has(inp)) {
+                    self.boundInputs.add(inp);
+                    var onHeightChange = function() {
+                        self.scheduleUpdate();
+                    };
+                    inp.addEventListener('input', onHeightChange, { passive: true });
+                    inp.addEventListener('change', onHeightChange, { passive: true });
                 }
             });
             if (!self.boundContainers.has(window)) {
@@ -202,7 +249,13 @@ window.v4ScrollPinScript = `
                     scrollArea = document.scrollingElement || document.documentElement || document.body || window;
                 }
 
-                var scrollTop = scrollArea.scrollTop || 0;
+                var rawScrollTop = scrollArea.scrollTop || 0;
+                var maxScrollTop = self.resolveMaxScrollTop(el, scrollArea);
+                if (isFinite(maxScrollTop) && rawScrollTop > maxScrollTop + 0.5) {
+                    try { scrollArea.scrollTop = maxScrollTop; } catch(e) {}
+                    rawScrollTop = maxScrollTop;
+                }
+                var scrollTop = Math.max(0, isFinite(maxScrollTop) ? Math.min(rawScrollTop, maxScrollTop) : rawScrollTop);
                 var dy = 0;
                 var isActivelyFixed = false;
                 var effect = el.getAttribute('data-scroll-effect') || 'always';
@@ -394,7 +447,9 @@ window.v4ScrollPinScript = `
                         ? window.ResponsiveFrameUtils.getScrollArea(p)
                         : p.closest('.mobile-content-area, .mobile-content, .pc-content-area, .pc-content');
                     if (!scrollArea) scrollArea = document.scrollingElement || document.documentElement || document.body || window;
-                    var scrollTop = scrollArea.scrollTop || 0;
+                    var rawPinScrollTop = scrollArea.scrollTop || 0;
+                    var maxPinScrollTop = self.resolveMaxScrollTop(p, scrollArea);
+                    var scrollTop = Math.max(0, isFinite(maxPinScrollTop) ? Math.min(rawPinScrollTop, maxPinScrollTop) : rawPinScrollTop);
                     var transformStr = 'translate3d(0px, ' + Math.round(scrollTop) + 'px, 0px)';
                     if (p.style.transform !== transformStr) {
                         p.style.setProperty('transform', transformStr, 'important');
@@ -872,7 +927,9 @@ window.v4ScrollPinScript = `
             scrollArea = document.scrollingElement || document.documentElement || document.body || window;
         }
 
-        var scrollTop = scrollArea.scrollTop || 0;
+        var rawCaptureScroll = scrollArea.scrollTop || 0;
+        var maxCaptureScroll = ScrollPinEngine.resolveMaxScrollTop(firstEl, scrollArea);
+        var scrollTop = Math.max(0, isFinite(maxCaptureScroll) ? Math.min(rawCaptureScroll, maxCaptureScroll) : rawCaptureScroll);
         var domTop = parseFloat(firstEl.style.top) || 0;
         var elH = firstEl.offsetHeight || parseFloat(firstEl.style.height) || 0;
         var rawStickyTop = firstEl.getAttribute('data-scroll-sticky-top');

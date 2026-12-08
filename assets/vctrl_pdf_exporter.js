@@ -534,6 +534,7 @@ function compileScreenHtmlForPdf(rawHtml, screenFileName = '', dynamicContentH =
         .pc-content-inner, .mobile-content-inner {
             min-height: 100% !important;
             height: auto !important;
+            overflow: visible !important;
             background-color: #ffffff !important;
         }
         ` : ''}

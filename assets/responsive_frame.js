@@ -246,6 +246,7 @@ body {
     width: 1160px;
     min-height: calc(100% + 2px);
     position: relative;
+    overflow: hidden;
     background-color: #ffffff;
     background-image: linear-gradient(rgba(0,0,0,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(0,0,0,0.03) 1px, transparent 1px);
     background-size: 20px 20px;
@@ -256,6 +257,7 @@ body {
     width: 360px;
     min-height: calc(100% + 2px);
     position: relative;
+    overflow: hidden;
     background-color: #ffffff;
     background-image: linear-gradient(rgba(0,0,0,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(0,0,0,0.03) 1px, transparent 1px);
     background-size: 20px 20px;

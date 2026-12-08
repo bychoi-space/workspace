@@ -101,7 +101,7 @@ html[data-v4-present-mode="true"] .bychoi-component[data-link-url]:not([data-lin
 .bychoi-component[data-scroll-fixed="bottom"].selected::after,
 .bychoi-group[data-scroll-fixed="bottom"].selected::after {
     content: 'PIN BOTTOM';
-    bottom: -18px;
+    top: -18px;
 }
 .bychoi-component[data-scroll-fixed="custom"].selected::after,
 .bychoi-component[data-scroll-fixed="floating"].selected::after,
@@ -118,7 +118,7 @@ html[data-v4-present-mode="true"] .bychoi-component[data-link-url]:not([data-lin
 .bychoi-component[data-scroll-fixed="sticky-bottom"].selected::after,
 .bychoi-group[data-scroll-fixed="sticky-bottom"].selected::after {
     content: 'STICKY BOTTOM';
-    bottom: -18px;
+    top: -18px;
 }
 /* --- Scroll Pin Divider Separation Lines (Zero-Reflow Box-Shadow, Active When Pinned) --- */
 .bychoi-component[data-scroll-divider="bottom"][data-scroll-divider-active="true"],

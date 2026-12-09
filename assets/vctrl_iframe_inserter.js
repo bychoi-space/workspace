@@ -37,8 +37,12 @@ if (!window.v4IframeInserterScript) {
 
         if (isResponsiveTemplate) {
             const currentlySelected = document.querySelector('.bychoi-component.selected');
-            const isCanvasTarget = (window.lastActiveFrame === 'canvas') || 
-                                   (currentlySelected && !currentlySelected.closest('.frame-column, .pc-browser-frame, .mobile-browser-frame, .pc-content-inner, .mobile-content-inner'));
+            const mobileInnerCount = document.querySelectorAll('.mobile-content-inner').length;
+            const allowCanvasMount = !pcInner && mobileInnerCount !== 1;
+            const isCanvasTarget = allowCanvasMount && (
+                (window.lastActiveFrame === 'canvas') ||
+                (currentlySelected && !currentlySelected.closest('.frame-column, .pc-browser-frame, .mobile-browser-frame, .pc-content-inner, .mobile-content-inner'))
+            );
 
             if (isCanvasTarget) {
                 host = document.querySelector('.page, .canvas, #canvas-page, #canvas') || document.body;
@@ -71,10 +75,13 @@ if (!window.v4IframeInserterScript) {
                             centerLeft = Math.max(15, Math.round((hostW - compW) / 2));
                             centerTop = Math.max(15, Math.round(sTop + (vHeight / 2) - (compH / 2)));
                         }
+                        if (typeof window.detectFrameType === 'function') {
+                            window.lastActiveFrame = window.detectFrameType(targetCol);
+                        }
                         if (typeof window.updateActiveFrameUI === 'function') window.updateActiveFrameUI(targetCol);
                     }
                 } else {
-                    let activeFrame = window.lastActiveFrame;
+                    let activeFrame = (!allowCanvasMount && window.lastActiveFrame === 'canvas') ? null : window.lastActiveFrame;
                     if (!mobileScrollArea && pcScrollArea) activeFrame = 'pc';
                     if (!pcScrollArea && mobileScrollArea) activeFrame = 'mobile';
                     if (!activeFrame) {
@@ -111,6 +118,7 @@ if (!window.v4IframeInserterScript) {
                             centerLeft = Math.max(15, Math.round((hostW - compW) / 2));
                             centerTop = Math.max(15, Math.round(sTop + (vHeight / 2) - (compH / 2)));
                         }
+                        window.lastActiveFrame = 'mobile';
                         if (typeof window.updateActiveFrameUI === 'function') window.updateActiveFrameUI('mobile');
                     } else if (pcScrollArea || pcInner) {
                         host = pcInner || pcScrollArea;
@@ -128,6 +136,7 @@ if (!window.v4IframeInserterScript) {
                             centerLeft = Math.max(15, Math.round((hostW - compW) / 2));
                             centerTop = Math.max(15, Math.round(sTop + (vHeight / 2) - (compH / 2)));
                         }
+                        window.lastActiveFrame = 'pc';
                         if (typeof window.updateActiveFrameUI === 'function') window.updateActiveFrameUI('pc');
                     }
                 }

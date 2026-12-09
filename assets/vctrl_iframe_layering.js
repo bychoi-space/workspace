@@ -44,10 +44,19 @@ if (!window.v4IframeLayeringScript) {
         }
     }
 
+    function resolveActiveInnerMountHost(inn) {
+        if (!inn) return inn;
+        if (window.V4DimmedLayer && typeof window.V4DimmedLayer.resolveActiveMountHost === 'function') {
+            return window.V4DimmedLayer.resolveActiveMountHost(inn) || inn;
+        }
+        return inn;
+    }
+
     function healLeakedComponentsForInner(inn) {
         if (!inn || !inn.classList) return false;
         if (!inn.classList.contains('pc-content-inner') && !inn.classList.contains('mobile-content-inner')) return false;
         var healed = false;
+        var mountHost = resolveActiveInnerMountHost(inn);
         var anc = inn.parentElement;
         while (anc && anc !== document.body) {
             var isWrapper = anc.classList && (
@@ -66,7 +75,7 @@ if (!window.v4IframeLayeringScript) {
             });
             if (leakedInAnc.length > 0) {
                 leakedInAnc.forEach(function(lc) {
-                    insertBeforeTrailingRef(inn, lc);
+                    insertBeforeTrailingRef(mountHost, lc);
                 });
                 healed = true;
             }
@@ -94,9 +103,9 @@ if (!window.v4IframeLayeringScript) {
                     });
                     var curZ = parseInt(tc.style.zIndex, 10);
                     if (isNaN(curZ) || curZ <= V4_Z_TIERS.CONTENT_MIN + 20) {
-                        tc.style.zIndex = String(typeof window.getNextTopZIndex === 'function' ? window.getNextTopZIndex(inn) : (V4_Z_TIERS.CONTENT_MIN + 100));
+                        tc.style.zIndex = String(typeof window.getNextTopZIndex === 'function' ? window.getNextTopZIndex(mountHost) : (V4_Z_TIERS.CONTENT_MIN + 100));
                     }
-                    insertBeforeTrailingRef(inn, tc);
+                    insertBeforeTrailingRef(mountHost, tc);
                 });
                 healed = true;
             }
@@ -113,18 +122,49 @@ if (!window.v4IframeLayeringScript) {
         if (host.querySelectorAll && (!host.classList || (!host.classList.contains('mobile-content-inner') && !host.classList.contains('pc-content-inner') && !host.classList.contains('v4-dimmed-overlay-layer')))) {
             var inners = host.querySelectorAll('.mobile-content-inner, .pc-content-inner');
             if (inners.length > 0) {
-                // [Self-Healing Defense] Reparent any normal .bychoi-component mistakenly placed directly on .page/body into the inner frame
-                var leakedComps = Array.from(host.children || []).filter(function(c) {
+                var isDualMobilePage = !!(host.classList && host.classList.contains('mobile-compare-page')) || !!(host.querySelector && host.querySelector('.mobile-compare-page'));
+                // [Self-Healing Defense] Reparent any normal .bychoi-component mistakenly placed directly on .page/body into the appropriate inner frame/overlay
+                var leakedComps = isDualMobilePage ? [] : Array.from(host.children || []).filter(function(c) {
                     return c.classList && c.classList.contains('bychoi-component') && !c.classList.contains('pin-marker') && !c.classList.contains('text-marker') && !c.classList.contains('frame-column');
                 });
                 var healedRoot = false;
                 if (leakedComps.length > 0) {
-                    var targetFrame = host.querySelector('.pc-content-inner') || host.querySelector('.mobile-content-inner');
-                    if (targetFrame) {
-                        leakedComps.forEach(function(lc) {
-                            insertBeforeTrailingRef(targetFrame, lc);
-                        });
+                    var pcInnerCandidate = host.querySelector('.pc-content-inner');
+                    var mobInnerCandidate = host.querySelector('.mobile-content-inner');
+                    var mobFrameCandidate = host.querySelector('.mobile-frame, .mobile-browser-frame');
+                    var mobFrameRect = (mobFrameCandidate && typeof mobFrameCandidate.getBoundingClientRect === 'function') ? mobFrameCandidate.getBoundingClientRect() : null;
+
+                    leakedComps.forEach(function(lc) {
+                        var targetFrame = pcInnerCandidate || mobInnerCandidate;
+                        var lcRect = (typeof lc.getBoundingClientRect === 'function') ? lc.getBoundingClientRect() : null;
+                        if (pcInnerCandidate && mobInnerCandidate && mobFrameRect && lcRect && lcRect.width > 0) {
+                            var lcCenterX = lcRect.left + lcRect.width / 2;
+                            if (lcCenterX >= mobFrameRect.left) {
+                                targetFrame = mobInnerCandidate;
+                            }
+                        }
+                        if (!targetFrame) return;
+                        if (lcRect && lcRect.width > 0 && typeof targetFrame.getBoundingClientRect === 'function') {
+                            var tfRect = targetFrame.getBoundingClientRect();
+                            var tfW = targetFrame.offsetWidth || (targetFrame === mobInnerCandidate ? 360 : 1160);
+                            var maxLeft = Math.max(0, tfW - (lc.offsetWidth || lcRect.width || 100));
+                            var relL = Math.max(0, Math.min(maxLeft, Math.round(lcRect.left - tfRect.left)));
+                            var relT = Math.max(0, Math.round(lcRect.top - tfRect.top));
+                            lc.style.left = relL + 'px';
+                            lc.style.top = relT + 'px';
+                        }
+                        var targetMount = resolveActiveInnerMountHost(targetFrame);
+                        var isFixedComp = !!(lc.hasAttribute && lc.hasAttribute('data-scroll-fixed') && lc.getAttribute('data-scroll-fixed') !== 'none');
+                        if (typeof window.getNextTopZIndex === 'function') {
+                            lc.style.zIndex = String(window.getNextTopZIndex(targetMount, isFixedComp));
+                        }
+                        insertBeforeTrailingRef(targetMount, lc);
                         healedRoot = true;
+                    });
+                    if (healedRoot) {
+                        if (window.V4DimmedLayer && typeof window.V4DimmedLayer.syncStateToParent === 'function') {
+                            window.V4DimmedLayer.syncStateToParent();
+                        }
                         if (typeof markDirty === 'function') markDirty();
                     }
                 }

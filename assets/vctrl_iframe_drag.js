@@ -44,6 +44,44 @@ window.v4DragResizeScript = `
         return 0;
     }
 
+    function _resolveFrameMountHost(innerEl) {
+        if (!innerEl) return innerEl;
+        if (window.V4DimmedLayer && typeof window.V4DimmedLayer.resolveActiveMountHost === 'function') {
+            return window.V4DimmedLayer.resolveActiveMountHost(innerEl) || innerEl;
+        }
+        return innerEl;
+    }
+
+    function _appendBeforeTrailingLayers(hostEl, el) {
+        if (!hostEl || !el) return;
+        var trailingRef = Array.from(hostEl.children || []).find(function(c) {
+            if (!c) return false;
+            if (c.classList && (
+                c.classList.contains('v4-dimmed-overlay-layer') ||
+                c.classList.contains('v4-pin-layer') ||
+                c.classList.contains('v4-selection-adorner-layer') ||
+                c.classList.contains('v4-responsive-guide-layer')
+            )) {
+                return true;
+            }
+            return (!c.classList || !c.classList.contains('bychoi-component')) && (c.tagName === 'SCRIPT' || c.id === 'v4-inlined-script');
+        });
+        if (trailingRef && trailingRef.parentNode === hostEl) {
+            hostEl.insertBefore(el, trailingRef);
+        } else {
+            hostEl.appendChild(el);
+        }
+    }
+
+    function _promoteToMountHostTopZ(hostEl, el) {
+        if (!hostEl || !el) return;
+        var isTargetFixed = !!(el.hasAttribute && el.hasAttribute('data-scroll-fixed') && el.getAttribute('data-scroll-fixed') !== 'none');
+        var nextZ = (typeof window.getNextTopZIndex === 'function')
+            ? window.getNextTopZIndex(hostEl, isTargetFixed)
+            : (isTargetFixed ? 100010 : 1010);
+        el.style.zIndex = String(nextZ);
+    }
+
     function _handleResponsiveCrossFrameDrop(activeEl, isResp) {
         if (!activeEl || activeEl.classList.contains('pin-marker') || activeEl.classList.contains('text-marker')) return;
         var pcFrame = document.querySelector('.pc-browser-frame, .pc-frame');
@@ -52,19 +90,24 @@ window.v4DragResizeScript = `
         var mobileInner = document.querySelector('.mobile-content-inner');
 
         var isInsideGroup = !!(activeEl.parentElement && activeEl.parentElement.closest('.bychoi-group'));
-        if (isResp && pcFrame && mobileFrame && pcInner && mobileInner && !isInsideGroup) {
+        var isPcMobilePair = !!(pcFrame && mobileFrame && pcInner && mobileInner);
+        var isSinglePcOnly = !!(pcFrame && pcInner && !mobileFrame && !mobileInner);
+
+        if (isResp && (isPcMobilePair || isSinglePcOnly) && !isInsideGroup) {
             var compRect = activeEl.getBoundingClientRect();
             var compCenterX = compRect.left + compRect.width / 2;
-            var mobileRect = mobileFrame.getBoundingClientRect();
+            var mobileRect = mobileFrame ? mobileFrame.getBoundingClientRect() : null;
             var compW = activeEl.offsetWidth || 100;
 
-            var isCurrentlyInMobile = mobileInner.contains(activeEl);
+            var isCurrentlyInMobile = mobileInner ? mobileInner.contains(activeEl) : false;
             var isCurrentlyInPc = pcInner.contains(activeEl);
-            var isDroppedOnMobile = compCenterX >= mobileRect.left;
+            var isDroppedOnMobile = !!(isPcMobilePair && mobileRect && compCenterX >= mobileRect.left);
+            var didReparent = false;
 
-            if (isDroppedOnMobile) {
+            if (isDroppedOnMobile && mobileInner) {
                 var mobileMaxW = Math.max(0, (mobileInner.offsetWidth || 360) - compW);
                 if (!isCurrentlyInMobile) {
+                    var targetMobileHost = _resolveFrameMountHost(mobileInner);
                     var mobileInnerRect = mobileInner.getBoundingClientRect();
                     var relTop = compRect.top - mobileInnerRect.top;
                     var relLeft = compRect.left - mobileInnerRect.left;
@@ -73,7 +116,9 @@ window.v4DragResizeScript = `
 
                     activeEl.style.top = clampedTop + 'px';
                     activeEl.style.left = clampedLeft + 'px';
-                    mobileInner.appendChild(activeEl);
+                    _promoteToMountHostTopZ(targetMobileHost, activeEl);
+                    _appendBeforeTrailingLayers(targetMobileHost, activeEl);
+                    didReparent = true;
                 } else {
                     var curL = parseFloat(activeEl.style.left) || 0;
                     var curT = parseFloat(activeEl.style.top) || 0;
@@ -86,6 +131,7 @@ window.v4DragResizeScript = `
                 var pcFrameWidth = pcInner.offsetWidth || 1160;
                 var pcMaxW = Math.max(0, pcFrameWidth - compW);
                 if (!isCurrentlyInPc) {
+                    var targetPcHost = _resolveFrameMountHost(pcInner);
                     var pcInnerRect = pcInner.getBoundingClientRect();
                     var relTop = compRect.top - pcInnerRect.top;
                     var relLeft = compRect.left - pcInnerRect.left;
@@ -94,7 +140,9 @@ window.v4DragResizeScript = `
 
                     activeEl.style.top = clampedTop + 'px';
                     activeEl.style.left = clampedLeft + 'px';
-                    pcInner.appendChild(activeEl);
+                    _promoteToMountHostTopZ(targetPcHost, activeEl);
+                    _appendBeforeTrailingLayers(targetPcHost, activeEl);
+                    didReparent = true;
                 } else {
                     var curL = parseFloat(activeEl.style.left) || 0;
                     var curT = parseFloat(activeEl.style.top) || 0;
@@ -103,6 +151,10 @@ window.v4DragResizeScript = `
                 }
                 window.lastActiveFrame = 'pc';
                 if (typeof window.updateActiveFrameUI === 'function') window.updateActiveFrameUI('pc');
+            }
+
+            if (didReparent && window.V4DimmedLayer && typeof window.V4DimmedLayer.syncStateToParent === 'function') {
+                window.V4DimmedLayer.syncStateToParent();
             }
 
             if (activeEl && activeEl.getAttribute) {

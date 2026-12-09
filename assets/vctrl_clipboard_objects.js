@@ -326,6 +326,10 @@ window.v4ClipboardObjectsScript = `
                 }
             }
 
+            if (targetFrame === 'canvas' && !isDualMobile) {
+                targetFrame = pcCol ? 'pc' : 'mobile';
+            }
+
             if (targetFrame === 'canvas') {
                 targetHost = document.querySelector('.mobile-compare-page, .page, .canvas, #canvas-page, #canvas') || document.body;
             } else {

@@ -217,8 +217,21 @@ window.v4Script = `
         } else {
             const isBaseCanvas = e.target.closest('.page, .canvas, .artboard, .responsive-compare-container, body');
             if (isBaseCanvas) {
-                window.lastActiveFrame = 'canvas';
-                if (typeof window.updateActiveFrameUI === 'function') window.updateActiveFrameUI('canvas');
+                const hasPcInner = !!document.querySelector('.pc-content-inner');
+                const mobileInnerCount = document.querySelectorAll('.mobile-content-inner').length;
+                const allowCanvasTarget = !hasPcInner && mobileInnerCount !== 1;
+                if (allowCanvasTarget) {
+                    window.lastActiveFrame = 'canvas';
+                    if (typeof window.updateActiveFrameUI === 'function') window.updateActiveFrameUI('canvas');
+                } else if (!window.lastActiveFrame || window.lastActiveFrame === 'canvas') {
+                    const activeCol = document.querySelector('.frame-column.active-column');
+                    if (activeCol && typeof detectFrameType === 'function') {
+                        window.lastActiveFrame = detectFrameType(activeCol);
+                    } else {
+                        window.lastActiveFrame = hasPcInner ? 'pc' : 'mobile';
+                    }
+                    if (typeof window.updateActiveFrameUI === 'function') window.updateActiveFrameUI(window.lastActiveFrame);
+                }
             }
         }
         if (window.lastActiveFrame !== prevActiveFrame && window.V4DimmedLayer && typeof window.V4DimmedLayer.onActiveFrameChanged === 'function') {
@@ -1319,13 +1332,19 @@ window.v4Script = `
         },
 
         'BYCHOI_INSERT_COMPONENTS': function(d) {
-            const host = document.querySelector('.canvas, .page, #canvas-page, #canvas') || document.body;
+            let baseHost = document.querySelector('.pc-column.active-column .pc-content-inner, .mobile-column.active-column .mobile-content-inner') ||
+                           document.querySelector('.pc-content-inner, .mobile-content-inner') ||
+                           document.querySelector('.canvas, .page, #canvas-page, #canvas') ||
+                           document.body;
+            const host = (window.V4DimmedLayer && typeof window.V4DimmedLayer.resolveActiveMountHost === 'function')
+                ? (window.V4DimmedLayer.resolveActiveMountHost(baseHost) || baseHost)
+                : baseHost;
             const comps = d.components || [];
             document.querySelectorAll('.bychoi-component').forEach(x => x.classList.remove('selected'));
             
             if (window.V4UndoManager) window.V4UndoManager.saveState();
             let currentTopZ = (typeof window.getNextTopZIndex === 'function') ? window.getNextTopZIndex(host) : 1010;
-            const trailingRef = Array.from(host.children).find(c => !c.classList.contains('bychoi-component') && (c.tagName === 'SCRIPT' || c.id === 'v4-inlined-script'));
+            const trailingRef = Array.from(host.children).find(c => (c.classList && (c.classList.contains('v4-dimmed-overlay-layer') || c.classList.contains('v4-pin-layer') || c.classList.contains('v4-selection-adorner-layer') || c.classList.contains('v4-responsive-guide-layer'))) || (!c.classList.contains('bychoi-component') && (c.tagName === 'SCRIPT' || c.id === 'v4-inlined-script')));
             comps.forEach(c => {
                 const v = document.createElement('div');
                 v.id = c.id || ('v4-comp-' + Date.now() + Math.random());

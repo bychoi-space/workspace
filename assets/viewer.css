@@ -1593,9 +1593,11 @@ body.fullscreen-mode #btn-fullscreen-exit {
 }
 
 #sidebar-left.collapsed #btn-show-history {
-    display: flex !important;
+    display: inline-flex !important;
     margin: 0 auto !important;
     width: 28px !important;
+    min-width: 28px !important;
+    max-width: 28px !important;
     height: 28px !important;
     border-radius: 6px !important;
     align-items: center !important;
@@ -1604,6 +1606,12 @@ body.fullscreen-mode #btn-fullscreen-exit {
     border: 1px solid rgba(255, 255, 255, 0.1) !important;
     color: #cbd5e1 !important;
     padding: 0 !important;
+    gap: 0 !important;
+    overflow: hidden !important;
+}
+
+#sidebar-left.collapsed #btn-show-history .btn-history-label {
+    display: none !important;
 }
 
 #sidebar-left.collapsed #btn-show-history:hover {
@@ -2041,6 +2049,8 @@ body.fullscreen-mode .stage {
     display: flex;
     align-items: center;
     gap: 6px;
+    flex: 1;
+    min-width: 0;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -2063,7 +2073,7 @@ body.fullscreen-mode .stage {
 .btn-show-history {
     width: 24px;
     height: 24px;
-    border-radius: 50%;
+    border-radius: 6px;
     padding: 0;
     display: flex;
     align-items: center;

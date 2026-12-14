@@ -785,11 +785,22 @@ body.drawing-line-active .bychoi-component.near-connector > .bychoi-connector-po
     background: #475569 !important;
 }
 
-/* Active Frame Highlight (Unified 2px Cyan Aqua Line) */
+/* Active Frame Highlight & Studio Sharp Wireframe Radius Standard (PC 8px / Mobile 12px) */
 .pc-browser-frame,
 .mobile-frame,
 .mobile-browser-frame {
     transition: border-color 0.15s ease, box-shadow 0.15s ease !important;
+}
+.pc-browser-frame {
+    border-radius: 8px !important;
+}
+.mobile-frame,
+.mobile-browser-frame {
+    border-radius: 12px !important;
+}
+.mobile-header-notch {
+    border-bottom-left-radius: 8px !important;
+    border-bottom-right-radius: 8px !important;
 }
 .pc-browser-frame.active-frame,
 .mobile-frame.active-frame,

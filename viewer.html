@@ -39,7 +39,7 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
     <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
     <script src="https://cdn.jsdelivr.net/npm/flatpickr/dist/l10n/ko.js"></script>
-    <link rel="stylesheet" href="assets/viewer.css?v=V510_WCAG_CONTRAST">
+    <link rel="stylesheet" href="assets/viewer.css?v=V520_HISTORY_BTN_FIX">
     <link rel="stylesheet" href="assets/ui_library.css?v=V504_MODAL_CONTRAST_FIX">
     <!-- PWA & Mobile Web App Meta Tags -->
     <script>
@@ -59,7 +59,7 @@
     <link rel="icon" type="image/png" sizes="512x512" href="assets/icon-512.png?v=V402_TRANSPARENT_FAVICON">
 
     <link rel="stylesheet" href="assets/responsive_workspace.css?v=V505_PHASE1_UX">
-    <link rel="stylesheet" href="assets/viewer_theme.css?v=V519_LINK_SELECT_POLISH">
+    <link rel="stylesheet" href="assets/viewer_theme.css?v=V520_HISTORY_BTN_FIX">
     <!-- Shared Utilities SSOT & PDF Exporter Libraries (html2canvas & jsPDF) -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
@@ -409,8 +409,12 @@
                         <span class="material-icons-outlined meta-history-icon">history</span>
                         <span id="meta-updated-txt" class="meta-updated-txt">최종 업데이트: -</span>
                     </div>
-                    <button id="btn-show-history" class="btn-secondary btn-show-history" title="프로젝트 재개정 이력 보기 및 관리">
-                        <span class="material-icons-outlined meta-visibility-icon">history_edu</span>
+                    <button id="btn-show-history" class="btn-secondary btn-show-history" type="button" title="프로젝트 재개정 이력 보기 및 관리" aria-label="프로젝트 재개정 이력 보기">
+                        <svg class="meta-visibility-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+                            <path d="M3 3v5h5"></path>
+                            <path d="M12 7v5l3 2"></path>
+                        </svg>
                         <span class="btn-history-label">이력</span>
                     </button>
                 </div>
@@ -1411,7 +1415,7 @@
     <!-- Dynamic UI Library for Inspectors, Library Icons & Modals -->
     <script src="assets/ui_library_fallback.js?v=V520_REVIEW_RATING"></script>
     <script src="assets/vctrl_ui_library.js?v=V520_REVIEW_RATING"></script>
-    <script src="assets/templates.js?v=V432_VIEWER_DUAL_THEME"></script>
+    <script src="assets/templates.js?v=V520_FRAME_RADIUS_8_12"></script>
     <script src="assets/vctrl_clipboard.js?v=V508_STABILITY_GUARD"></script>
     <script src="assets/vctrl_supabase.js?v=V517_SCREEN_LIBRARY"></script>
     <script src="assets/app.js?v=V516_EMPTY_FALLBACK_GUARD"></script>
@@ -1431,8 +1435,8 @@
     <script src="assets/vctrl_shortcuts.js?v=V519_LINK_SELECT_POLISH"></script>
     <script src="assets/vctrl_object_shape.js?v=V441_INSPECTOR_PART_C"></script>
     <script src="assets/vctrl_object_connector.js?v=V441_INSPECTOR_PART_C"></script>
-    <script src="assets/responsive_frame.js?v=V435_CLEAN_INPUTS"></script>
-    <script src="assets/vctrl_iframe_styles.js?v=V519_LINK_SELECT_POLISH"></script>
+    <script src="assets/responsive_frame.js?v=V520_FRAME_RADIUS_8_12"></script>
+    <script src="assets/vctrl_iframe_styles.js?v=V520_FRAME_RADIUS_8_12"></script>
     <script src="assets/vctrl_iframe_style_extractor.js?v=V520_REVIEW_RATING"></script>
     <script src="assets/vctrl_iframe_dimmed_layer.js?v=V450_COMMON_SSOT"></script>
     <script src="assets/vctrl_iframe_layering.js?v=V432_VIEWER_DUAL_THEME"></script>
